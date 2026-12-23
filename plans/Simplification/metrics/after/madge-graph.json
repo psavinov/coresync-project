@@ -1,0 +1,1045 @@
+{
+  "../scripts/check-budget.mjs": [],
+  "../scripts/check-no-pseudo.mjs": [],
+  "../scripts/i18n-check.mjs": [],
+  "../scripts/i18n-transfer.mjs": [],
+  "../scripts/markdown.mjs": [],
+  "App.js": [
+    "components/CookieConsent.js",
+    "components/EmailVerification.js",
+    "components/Footer.js",
+    "components/Header.js",
+    "components/NotificationToasts.js",
+    "components/PasswordReset.js",
+    "components/ReConsent.js",
+    "components/StaffMfaBanner.js",
+    "components/common/Skeleton.js",
+    "components/feedback/FeedbackProvider.js",
+    "components/shell/Shell.module.css",
+    "components/shell/SkipLink.js",
+    "context/AuthContext.js",
+    "context/NotificationsContext.js",
+    "context/ScrollContext.js",
+    "i18n.js",
+    "icons/IconPreview.js",
+    "routes/Accessibility.js",
+    "routes/AdminKpis.js",
+    "routes/CanvasRoute.js",
+    "routes/Help.js",
+    "routes/Landing.js",
+    "routes/Legal.js",
+    "routes/LoginLink.js",
+    "routes/NotFound.js",
+    "routes/RequireAuth.js",
+    "routes/WhatsNew.js",
+    "routes/routeTitles.js",
+    "theme/ThemeContext.js",
+    "util/ScrollHandler.js"
+  ],
+  "analytics/client.js": [
+    "analytics/events.js",
+    "privacy/cookieConsent.js",
+    "util/api/client.js"
+  ],
+  "analytics/events.js": [
+    "analytics/events.json"
+  ],
+  "analytics/events.json": [],
+  "canvas/ActionEditor.js": [
+    "canvas/ActionSuggestions.js",
+    "canvas/repeatRules.js",
+    "components/common/Combobox.js",
+    "components/common/DateField.js",
+    "components/common/DismissibleError.js",
+    "components/common/EditorSurface.js",
+    "components/common/FieldHelp.js",
+    "components/common/FormErrors.js",
+    "components/common/LoadingOverlay.js",
+    "components/common/WithGoogle.js",
+    "components/feedback/FeedbackProvider.js",
+    "context/AuthContext.js",
+    "context/useEntitlement.js",
+    "i18n.js",
+    "util/api/suggestions.api.js",
+    "util/constants/common.js",
+    "util/dates.js",
+    "util/googleCalendar.js"
+  ],
+  "canvas/ActionSuggestions.js": [
+    "canvas/canvas.module.css",
+    "canvas/repeatRules.js",
+    "components/common/Icon.js",
+    "components/feedback/FeedbackProvider.js",
+    "context/AuthContext.js",
+    "context/useEntitlement.js",
+    "i18n.js",
+    "util/api/suggestions.api.js",
+    "util/dates.js"
+  ],
+  "canvas/GoalDetail.js": [
+    "canvas/ActionEditor.js",
+    "canvas/ActionSuggestions.js",
+    "canvas/GoalDetail.module.css",
+    "canvas/GoalEditor.js",
+    "canvas/repeatRules.js",
+    "components/common/Icon.js",
+    "components/feedback/FeedbackProvider.js",
+    "context/AuthContext.js",
+    "util/api/actionLog.api.js",
+    "util/api/notification.api.js",
+    "util/dates.js"
+  ],
+  "canvas/GoalDetail.module.css": [],
+  "canvas/GoalEditor.js": [
+    "analytics/client.js",
+    "canvas/GoalInspiration.js",
+    "canvas/GoalSharpen.js",
+    "components/common/DateField.js",
+    "components/common/DismissibleError.js",
+    "components/common/EditorSurface.js",
+    "components/common/FieldHelp.js",
+    "components/common/FormErrors.js",
+    "components/common/LoadingOverlay.js",
+    "context/AuthContext.js",
+    "i18n.js",
+    "util/api/suggestions.api.js",
+    "util/dates.js"
+  ],
+  "canvas/GoalInspiration.js": [
+    "canvas/canvas.module.css",
+    "components/ai/AiResult.js",
+    "components/ai/useAiAvailable.js",
+    "components/common/Icon.js",
+    "context/AuthContext.js",
+    "i18n.js",
+    "util/api/suggestions.api.js"
+  ],
+  "canvas/GoalSharpen.js": [
+    "analytics/client.js",
+    "canvas/canvas.module.css",
+    "components/ai/AiResult.js",
+    "components/ai/useAiAvailable.js",
+    "components/common/Icon.js",
+    "components/common/UpgradePrompt.js",
+    "context/AuthContext.js",
+    "util/api/ai.api.js",
+    "util/api/errorMessages.js"
+  ],
+  "canvas/GoalTree.js": [
+    "canvas/GoalTree.module.css",
+    "components/common/Icon.js",
+    "util/dates.js"
+  ],
+  "canvas/GoalTree.module.css": [],
+  "canvas/MapView.js": [
+    "canvas/MapView.module.css",
+    "components/common/Icon.js",
+    "theme/ThemeContext.js",
+    "theme/valuePalette.js"
+  ],
+  "canvas/MapView.module.css": [],
+  "canvas/MyCoreSync.js": [
+    "canvas/GoalDetail.js",
+    "canvas/GoalEditor.js",
+    "canvas/GoalTree.js",
+    "canvas/MapView.js",
+    "canvas/OnboardingWizard.js",
+    "canvas/TodayView.js",
+    "canvas/ValueEditor.js",
+    "canvas/ValuesGrid.js",
+    "canvas/canvas.module.css",
+    "components/common/Icon.js",
+    "components/common/Skeleton.js",
+    "context/AuthContext.js",
+    "context/CanvasContext.js",
+    "report/ReportHistory.js",
+    "report/ReportPage.js",
+    "report/ReviewPage.js"
+  ],
+  "canvas/OnboardingWizard.js": [
+    "analytics/client.js",
+    "canvas/ActionSuggestions.js",
+    "canvas/GoalInspiration.js",
+    "canvas/ValueCatalogue.js",
+    "components/common/Icon.js",
+    "components/feedback/FeedbackProvider.js",
+    "context/AuthContext.js",
+    "util/api/user.api.js",
+    "util/dates.js"
+  ],
+  "canvas/TodayView.js": [
+    "canvas/TodayView.module.css",
+    "components/common/Icon.js",
+    "components/feedback/FeedbackProvider.js",
+    "context/AuthContext.js",
+    "context/NotificationsContext.js",
+    "context/useFlag.js",
+    "report/insightText.js",
+    "report/reviewState.js",
+    "theme/ThemeContext.js",
+    "theme/valuePalette.js",
+    "util/api/actionLog.api.js",
+    "util/api/notification.api.js",
+    "util/api/report.api.js",
+    "util/dates.js",
+    "util/offlineQueue.js",
+    "util/useOnline.js"
+  ],
+  "canvas/TodayView.module.css": [],
+  "canvas/ValueCatalogue.js": [
+    "canvas/canvas.module.css",
+    "components/common/Icon.js",
+    "i18n.js",
+    "icons/categories.js",
+    "util/api/value.api.js"
+  ],
+  "canvas/ValueEditor.js": [
+    "canvas/ValueCatalogue.js",
+    "components/common/ColorPicker.js",
+    "components/common/DismissibleError.js",
+    "components/common/EditorSurface.js",
+    "components/common/FieldHelp.js",
+    "components/common/FormErrors.js",
+    "components/common/LoadingOverlay.js",
+    "components/common/UpgradePrompt.js",
+    "context/AuthContext.js",
+    "context/useEntitlement.js"
+  ],
+  "canvas/ValuesGrid.js": [
+    "canvas/ValueEditor.js",
+    "canvas/ValuesGrid.module.css",
+    "components/common/Icon.js",
+    "components/feedback/FeedbackProvider.js",
+    "context/AuthContext.js",
+    "context/useFlag.js",
+    "theme/ThemeContext.js",
+    "theme/valuePalette.js",
+    "util/api/actionLog.api.js",
+    "util/numbers.js"
+  ],
+  "canvas/ValuesGrid.module.css": [],
+  "canvas/canvas.module.css": [],
+  "canvas/repeatRules.js": [],
+  "components/About.js": [
+    "components/common/Reveal.js",
+    "landing/landing.module.css"
+  ],
+  "components/AccountSecurity.js": [
+    "components/CalendarFeed.js",
+    "components/ImportData.js",
+    "components/Passkeys.js",
+    "components/TwoStepVerification.js",
+    "components/common/DialogShell.js",
+    "components/common/PasswordStrengthMeter.js",
+    "components/reauth/useReauth.js",
+    "context/AuthContext.js",
+    "util/api/errorMessages.js",
+    "util/api/user.api.js",
+    "util/dates.js"
+  ],
+  "components/CalendarFeed.js": [
+    "components/feedback/FeedbackProvider.js",
+    "context/AuthContext.js",
+    "util/api/calendar.api.js",
+    "util/api/errorMessages.js"
+  ],
+  "components/Contact.js": [
+    "components/common/Icon.js",
+    "landing/landing.module.css",
+    "privacy/cookieConsent.js"
+  ],
+  "components/CookieConsent.js": [
+    "components/CookieConsent.module.css",
+    "legal/pages.js",
+    "privacy/cookieConsent.js"
+  ],
+  "components/CookieConsent.module.css": [],
+  "components/EmailVerification.js": [
+    "context/AuthContext.js",
+    "util/api/user.api.js"
+  ],
+  "components/Footer.js": [
+    "components/Footer.module.css",
+    "legal/pages.js",
+    "privacy/cookieConsent.js",
+    "whatsnew/index.js"
+  ],
+  "components/Footer.module.css": [],
+  "components/Header.js": [
+    "components/Header.module.css",
+    "components/InboxPopover.js",
+    "components/LanguageSelector.js",
+    "components/Login.js",
+    "components/ProfileBar.js",
+    "components/Settings.js",
+    "components/Signup.js",
+    "components/common/Icon.js",
+    "components/common/Logo.js",
+    "components/community/CountBadge.js",
+    "components/shell/navItems.js",
+    "components/support/FeedbackDialog.js",
+    "context/AuthContext.js",
+    "context/NotificationsContext.js",
+    "context/ScrollContext.js",
+    "context/useSocialBadge.js",
+    "routes/routeTitles.js",
+    "theme/ThemeSwitcher.js",
+    "util/a11y.js",
+    "util/api/inbox.api.js"
+  ],
+  "components/Header.module.css": [],
+  "components/ImportData.js": [
+    "context/AuthContext.js",
+    "util/api/errorMessages.js",
+    "util/api/import.api.js"
+  ],
+  "components/InboxPopover.js": [
+    "components/Header.module.css",
+    "components/common/Icon.js",
+    "i18n.js"
+  ],
+  "components/LanguageSelector.js": [
+    "components/LanguageSync.js",
+    "components/common/Icon.js",
+    "i18n.js"
+  ],
+  "components/LanguageSync.js": [
+    "components/feedback/FeedbackProvider.js",
+    "context/AuthContext.js",
+    "i18n.js"
+  ],
+  "components/Login.js": [
+    "components/PasswordReset.js",
+    "components/common/DialogShell.js",
+    "components/common/DismissibleError.js",
+    "components/common/Icon.js",
+    "components/common/WithGoogle.js",
+    "context/AuthContext.js",
+    "theme/ThemeContext.js",
+    "util/a11y.js",
+    "util/webauthn.js"
+  ],
+  "components/Main.js": [
+    "components/Login.js",
+    "components/Signup.js",
+    "context/AuthContext.js",
+    "landing/landing.module.css"
+  ],
+  "components/NotificationToasts.js": [
+    "components/InboxPopover.js",
+    "components/feedback/FeedbackProvider.js",
+    "context/AuthContext.js",
+    "context/NotificationsContext.js",
+    "util/api/inbox.api.js"
+  ],
+  "components/Passkeys.js": [
+    "components/feedback/FeedbackProvider.js",
+    "components/reauth/useReauth.js",
+    "context/AuthContext.js",
+    "util/api/errorMessages.js",
+    "util/api/passkey.api.js",
+    "util/webauthn.js"
+  ],
+  "components/PasswordReset.js": [
+    "components/common/DialogShell.js",
+    "components/common/PasswordStrengthMeter.js",
+    "util/api/user.api.js"
+  ],
+  "components/PrivacySettings.js": [
+    "context/AuthContext.js",
+    "legal/pages.js",
+    "privacy/cookieConsent.js",
+    "privacy/useConsentSwitch.js"
+  ],
+  "components/ProfileBar.js": [
+    "components/ProfileBar.module.css",
+    "components/common/Avatar.js",
+    "components/common/Icon.js",
+    "context/AuthContext.js",
+    "help/pages.js",
+    "whatsnew/index.js"
+  ],
+  "components/ProfileBar.module.css": [],
+  "components/ReConsent.js": [
+    "context/AuthContext.js",
+    "legal/pages.js",
+    "util/api/user.api.js"
+  ],
+  "components/Settings.js": [
+    "components/AccountSecurity.js",
+    "components/LanguageSelector.js",
+    "components/LanguageSync.js",
+    "components/PrivacySettings.js",
+    "components/StaffLinks.js",
+    "components/ai/AiSettings.js",
+    "components/common/DateField.js",
+    "components/common/DialogShell.js",
+    "components/common/Icon.js",
+    "components/common/LoadingOverlay.js",
+    "components/profile/AvatarSetting.js",
+    "components/profile/SocialPrivacySettings.js",
+    "components/reauth/useReauth.js",
+    "context/AuthContext.js",
+    "i18n.js",
+    "theme/ThemeContext.js",
+    "util/api/user.api.js",
+    "util/dates.js",
+    "util/motion.js"
+  ],
+  "components/Signup.js": [
+    "components/common/BotCheck.js",
+    "components/common/DialogShell.js",
+    "components/common/DismissibleError.js",
+    "components/common/Icon.js",
+    "components/common/LoadingOverlay.js",
+    "components/common/PasswordStrengthMeter.js",
+    "components/common/WithGoogle.js",
+    "context/AuthContext.js",
+    "i18n.js",
+    "legal/pages.js",
+    "theme/ThemeContext.js",
+    "util/a11y.js",
+    "util/dates.js"
+  ],
+  "components/StaffLinks.js": [
+    "context/useEntitlement.js"
+  ],
+  "components/StaffMfaBanner.js": [
+    "context/AuthContext.js"
+  ],
+  "components/TwoStepVerification.js": [
+    "components/common/DialogShell.js",
+    "components/feedback/FeedbackProvider.js",
+    "components/reauth/useReauth.js",
+    "context/AuthContext.js",
+    "util/api/errorMessages.js",
+    "util/api/user.api.js"
+  ],
+  "components/ai/AiFeedback.js": [
+    "analytics/client.js",
+    "components/common/Icon.js"
+  ],
+  "components/ai/AiLabel.js": [
+    "components/common/Icon.js"
+  ],
+  "components/ai/AiResult.js": [
+    "components/ai/AiFeedback.js",
+    "components/ai/AiLabel.js"
+  ],
+  "components/ai/AiSettings.js": [
+    "components/common/UpgradePrompt.js",
+    "context/AuthContext.js",
+    "context/useEntitlement.js",
+    "context/useFlag.js",
+    "privacy/useConsentSwitch.js"
+  ],
+  "components/ai/useAiAvailable.js": [
+    "analytics/client.js",
+    "context/AuthContext.js",
+    "context/useEntitlement.js",
+    "context/useFlag.js"
+  ],
+  "components/common/Avatar.js": [
+    "theme/ThemeContext.js",
+    "theme/valuePalette.js"
+  ],
+  "components/common/BotCheck.js": [
+    "components/common/altchaWidget.js",
+    "util/api/client.js"
+  ],
+  "components/common/ColorPicker.js": [
+    "components/common/ColorPicker.module.css",
+    "styles/palette.js",
+    "util/colorUtil.js"
+  ],
+  "components/common/ColorPicker.module.css": [],
+  "components/common/Combobox.js": [
+    "components/common/Combobox.module.css",
+    "components/common/Icon.js"
+  ],
+  "components/common/Combobox.module.css": [],
+  "components/common/DateField.js": [
+    "util/dates.js"
+  ],
+  "components/common/DialogShell.js": [],
+  "components/common/DismissibleError.js": [
+    "components/common/Icon.js"
+  ],
+  "components/common/EditorSurface.js": [
+    "components/common/DialogShell.js",
+    "components/common/EditorSurface.module.css"
+  ],
+  "components/common/EditorSurface.module.css": [],
+  "components/common/FieldHelp.js": [
+    "components/common/EditorSurface.module.css",
+    "components/common/Icon.js",
+    "help/pages.js"
+  ],
+  "components/common/FormErrors.js": [],
+  "components/common/Icon.js": [
+    "icons/index.js"
+  ],
+  "components/common/LoadingOverlay.js": [],
+  "components/common/Logo.js": [],
+  "components/common/PasswordStrengthMeter.js": [
+    "util/passwordStrength.js"
+  ],
+  "components/common/Reveal.js": [],
+  "components/common/Skeleton.js": [
+    "components/common/Skeleton.module.css"
+  ],
+  "components/common/Skeleton.module.css": [],
+  "components/common/UpgradePrompt.js": [
+    "components/common/Icon.js",
+    "components/common/UpgradePrompt.module.css",
+    "context/AuthContext.js",
+    "help/pages.js",
+    "util/api/errorMessages.js"
+  ],
+  "components/common/UpgradePrompt.module.css": [],
+  "components/common/WithGoogle.js": [],
+  "components/common/altchaWidget.js": [],
+  "components/community/Chat.js": [
+    "components/common/Avatar.js",
+    "components/common/UpgradePrompt.js",
+    "components/community/ContactActions.js",
+    "components/community/SafetyTips.js",
+    "components/feedback/FeedbackProvider.js",
+    "context/AuthContext.js",
+    "context/NotificationsContext.js",
+    "context/useSocialBadge.js",
+    "i18n.js",
+    "util/api/social.api.js"
+  ],
+  "components/community/Community.js": [
+    "components/community/Chat.js",
+    "components/community/Contacts.js",
+    "components/community/CountBadge.js",
+    "components/community/Discover.js",
+    "components/community/Invites.js",
+    "context/useSocialBadge.js"
+  ],
+  "components/community/ContactActions.js": [
+    "components/common/DialogShell.js",
+    "components/common/Icon.js",
+    "components/feedback/FeedbackProvider.js",
+    "context/AuthContext.js",
+    "util/api/social.api.js"
+  ],
+  "components/community/Contacts.js": [
+    "components/InboxPopover.js",
+    "components/common/Avatar.js",
+    "components/community/ContactActions.js",
+    "components/community/CountBadge.js",
+    "context/AuthContext.js",
+    "context/useSocialBadge.js",
+    "util/api/social.api.js"
+  ],
+  "components/community/CountBadge.js": [],
+  "components/community/Discover.js": [
+    "components/common/Avatar.js",
+    "components/common/UpgradePrompt.js",
+    "components/community/InviteDialog.js",
+    "components/community/SafetyTips.js",
+    "components/feedback/FeedbackProvider.js",
+    "context/AuthContext.js",
+    "util/api/social.api.js"
+  ],
+  "components/community/InviteDialog.js": [
+    "components/common/DialogShell.js",
+    "components/common/UpgradePrompt.js",
+    "context/AuthContext.js",
+    "util/api/social.api.js"
+  ],
+  "components/community/Invites.js": [
+    "components/common/Avatar.js",
+    "components/common/UpgradePrompt.js",
+    "components/community/Discover.js",
+    "components/feedback/FeedbackProvider.js",
+    "context/AuthContext.js",
+    "context/useSocialBadge.js",
+    "util/api/social.api.js"
+  ],
+  "components/community/SafetyTips.js": [
+    "context/AuthContext.js",
+    "help/pages.js",
+    "util/api/profile.api.js"
+  ],
+  "components/feedback/Feedback.module.css": [],
+  "components/feedback/FeedbackProvider.js": [
+    "components/common/Icon.js",
+    "components/feedback/Feedback.module.css",
+    "i18n.js"
+  ],
+  "components/profile/AvatarSetting.js": [
+    "components/common/Avatar.js",
+    "context/AuthContext.js",
+    "util/api/avatar.api.js"
+  ],
+  "components/profile/CityPicker.js": [
+    "util/api/places.api.js"
+  ],
+  "components/profile/CitySetting.js": [
+    "components/profile/CityPicker.js",
+    "context/AuthContext.js",
+    "util/api/profile.api.js"
+  ],
+  "components/profile/CommunitySetup.js": [
+    "components/LanguageSelector.js",
+    "components/profile/PreviewCard.js",
+    "components/profile/socialOptions.js",
+    "context/AuthContext.js",
+    "util/api/profile.api.js",
+    "util/api/user.api.js"
+  ],
+  "components/profile/PreviewCard.js": [
+    "components/common/Avatar.js"
+  ],
+  "components/profile/SocialPrivacySettings.js": [
+    "components/LanguageSelector.js",
+    "components/profile/CitySetting.js",
+    "components/profile/CommunitySetup.js",
+    "components/profile/PreviewCard.js",
+    "components/profile/socialOptions.js",
+    "context/AuthContext.js",
+    "util/api/profile.api.js",
+    "util/api/user.api.js"
+  ],
+  "components/profile/socialOptions.js": [],
+  "components/reauth/ReauthDialog.js": [
+    "components/common/DialogShell.js",
+    "components/common/WithGoogle.js",
+    "context/AuthContext.js",
+    "util/api/errorMessages.js",
+    "util/api/user.api.js"
+  ],
+  "components/reauth/useReauth.js": [
+    "components/reauth/ReauthDialog.js",
+    "context/AuthContext.js"
+  ],
+  "components/shell/AddFab.js": [
+    "components/common/Icon.js",
+    "components/shell/Shell.module.css",
+    "components/shell/navItems.js"
+  ],
+  "components/shell/BottomTabBar.js": [
+    "components/common/Icon.js",
+    "components/community/CountBadge.js",
+    "components/shell/Shell.module.css",
+    "components/shell/navItems.js",
+    "context/useSocialBadge.js"
+  ],
+  "components/shell/EmailBanner.js": [
+    "components/common/Icon.js",
+    "context/AuthContext.js"
+  ],
+  "components/shell/InstallPrompt.js": [
+    "components/common/Icon.js"
+  ],
+  "components/shell/OfflineBanner.js": [
+    "components/common/Icon.js",
+    "context/AuthContext.js",
+    "util/useOnline.js"
+  ],
+  "components/shell/Shell.module.css": [],
+  "components/shell/SkipLink.js": [
+    "components/shell/Shell.module.css"
+  ],
+  "components/shell/ValuesSidebar.js": [
+    "components/common/Icon.js",
+    "components/shell/Shell.module.css",
+    "theme/ThemeContext.js",
+    "theme/valuePalette.js"
+  ],
+  "components/shell/navItems.js": [
+    "context/useFlag.js"
+  ],
+  "components/support/FeedbackDialog.js": [
+    "components/common/DialogShell.js",
+    "components/common/FormErrors.js",
+    "components/feedback/FeedbackProvider.js",
+    "context/AuthContext.js",
+    "util/api/client.js",
+    "util/api/support.api.js"
+  ],
+  "components/survey/MicroSurvey.js": [
+    "context/AuthContext.js",
+    "util/api/survey.api.js"
+  ],
+  "context/AuthContext.js": [
+    "analytics/client.js",
+    "util/api/client.js",
+    "util/api/passkey.api.js",
+    "util/api/user.api.js",
+    "util/offlineQueue.js",
+    "util/serviceWorker.js"
+  ],
+  "context/CanvasContext.js": [
+    "components/feedback/FeedbackProvider.js",
+    "i18n.js",
+    "util/api/action.api.js",
+    "util/api/client.js",
+    "util/api/goal.api.js",
+    "util/api/value.api.js"
+  ],
+  "context/NotificationsContext.js": [
+    "context/AuthContext.js",
+    "context/useFlag.js",
+    "util/api/inbox.api.js",
+    "util/sse.js"
+  ],
+  "context/ScrollContext.js": [
+    "util/motion.js"
+  ],
+  "context/useEntitlement.js": [
+    "context/AuthContext.js"
+  ],
+  "context/useFlag.js": [
+    "context/AuthContext.js"
+  ],
+  "context/useSocialBadge.js": [
+    "context/AuthContext.js",
+    "context/NotificationsContext.js",
+    "context/useFlag.js",
+    "util/api/social.api.js"
+  ],
+  "help/pages.js": [],
+  "i18n-dev/pseudo.js": [],
+  "i18n.js": [
+    "i18n-dev/pseudo.js"
+  ],
+  "icons/IconPreview.js": [
+    "components/common/Icon.js",
+    "icons/index.js"
+  ],
+  "icons/categories.js": [],
+  "icons/index.js": [],
+  "illustrations/Illustration.js": [
+    "illustrations/Illustration.module.css"
+  ],
+  "illustrations/Illustration.module.css": [],
+  "index.js": [
+    "App.js",
+    "styles/base.css",
+    "styles/bootstrap.scss",
+    "styles/fonts.css",
+    "styles/tokens.css",
+    "styles/utilities.css",
+    "styles/vendor.css",
+    "util/errorReporter.js",
+    "util/motion.js",
+    "util/serviceWorker.js"
+  ],
+  "landing/landing.module.css": [],
+  "legal/pages.js": [],
+  "locales/en/common.json": [],
+  "locales/es/common.json": [],
+  "locales/ru/common.json": [],
+  "privacy/cookieConsent.js": [
+    "legal/pages.js"
+  ],
+  "privacy/useConsentSwitch.js": [
+    "context/AuthContext.js",
+    "util/api/user.api.js"
+  ],
+  "report/Compare.js": [
+    "components/common/Icon.js",
+    "context/AuthContext.js",
+    "report/ReportPage.module.css",
+    "util/api/report.api.js",
+    "util/dates.js",
+    "util/numbers.js"
+  ],
+  "report/ExplainValue.js": [
+    "components/ai/AiResult.js",
+    "components/ai/useAiAvailable.js",
+    "components/common/UpgradePrompt.js",
+    "context/AuthContext.js",
+    "util/api/ai.api.js",
+    "util/api/errorMessages.js"
+  ],
+  "report/FocusAndWins.js": [
+    "components/common/Icon.js",
+    "report/ReportPage.module.css"
+  ],
+  "report/HealthChecklist.js": [
+    "components/common/Icon.js",
+    "report/ReportPage.module.css"
+  ],
+  "report/HowCalculated.js": [
+    "help/pages.js",
+    "report/ReportPage.module.css",
+    "util/dates.js",
+    "util/numbers.js"
+  ],
+  "report/ReportHistory.js": [
+    "components/common/Icon.js",
+    "context/AuthContext.js",
+    "report/ReportPage.module.css",
+    "util/api/report.api.js",
+    "util/dates.js"
+  ],
+  "report/ReportPage.js": [
+    "canvas/TodayView.js",
+    "components/common/Icon.js",
+    "components/common/UpgradePrompt.js",
+    "components/feedback/FeedbackProvider.js",
+    "context/AuthContext.js",
+    "context/useEntitlement.js",
+    "context/useFlag.js",
+    "report/Compare.js",
+    "report/FocusAndWins.js",
+    "report/HealthChecklist.js",
+    "report/HowCalculated.js",
+    "report/ReportPage.module.css",
+    "report/ValueCards.js",
+    "report/WeeklyAiSummary.js",
+    "report/insightText.js",
+    "util/api/actionLog.api.js",
+    "util/api/report.api.js",
+    "util/dates.js",
+    "util/numbers.js"
+  ],
+  "report/ReportPage.module.css": [],
+  "report/ReviewPage.js": [
+    "components/common/Icon.js",
+    "components/feedback/FeedbackProvider.js",
+    "components/survey/MicroSurvey.js",
+    "context/AuthContext.js",
+    "report/ReportPage.module.css",
+    "report/reviewState.js",
+    "util/api/actionLog.api.js",
+    "util/api/report.api.js",
+    "util/dates.js"
+  ],
+  "report/ValueCards.js": [
+    "components/common/Icon.js",
+    "report/ExplainValue.js",
+    "report/ReportPage.module.css",
+    "theme/ThemeContext.js",
+    "theme/valuePalette.js",
+    "util/dates.js",
+    "util/numbers.js"
+  ],
+  "report/WeeklyAiSummary.js": [
+    "components/ai/AiResult.js",
+    "components/ai/useAiAvailable.js",
+    "context/AuthContext.js",
+    "report/ReportPage.module.css",
+    "util/api/ai.api.js"
+  ],
+  "report/insightText.js": [],
+  "report/reviewState.js": [
+    "util/dates.js"
+  ],
+  "routes/Accessibility.js": [
+    "routes/Accessibility.module.css",
+    "util/dates.js"
+  ],
+  "routes/Accessibility.module.css": [],
+  "routes/AdminKpis.js": [
+    "components/AccountSecurity.js",
+    "context/AuthContext.js",
+    "context/useEntitlement.js",
+    "util/api/user.api.js",
+    "util/dates.js"
+  ],
+  "routes/CanvasRoute.js": [
+    "canvas/MyCoreSync.js",
+    "components/Settings.js",
+    "components/community/Community.js",
+    "components/shell/AddFab.js",
+    "components/shell/BottomTabBar.js",
+    "components/shell/EmailBanner.js",
+    "components/shell/InstallPrompt.js",
+    "components/shell/OfflineBanner.js",
+    "components/shell/Shell.module.css",
+    "components/shell/ValuesSidebar.js",
+    "components/survey/MicroSurvey.js",
+    "context/CanvasContext.js",
+    "context/useFlag.js",
+    "routes/routeTitles.js"
+  ],
+  "routes/Help.js": [
+    "help/pages.js",
+    "routes/Accessibility.module.css",
+    "routes/NotFound.js"
+  ],
+  "routes/Landing.js": [
+    "components/About.js",
+    "components/Contact.js",
+    "components/Main.js"
+  ],
+  "routes/Legal.js": [
+    "legal/pages.js",
+    "routes/Accessibility.module.css",
+    "routes/Help.js",
+    "routes/NotFound.js"
+  ],
+  "routes/LoginLink.js": [
+    "context/AuthContext.js"
+  ],
+  "routes/NotFound.js": [],
+  "routes/RequireAuth.js": [
+    "components/common/Skeleton.js",
+    "context/AuthContext.js"
+  ],
+  "routes/WhatsNew.js": [
+    "routes/Accessibility.module.css",
+    "routes/Help.js",
+    "whatsnew/index.js"
+  ],
+  "routes/routeTitles.js": [
+    "i18n.js"
+  ],
+  "security/headers.js": [
+    "theme/headScript.js"
+  ],
+  "setupTests.js": [
+    "i18n.js"
+  ],
+  "styles/base.css": [],
+  "styles/bootstrap.scss": [],
+  "styles/contrast.js": [],
+  "styles/fonts.css": [],
+  "styles/palette.js": [],
+  "styles/tokens.css": [],
+  "styles/utilities.css": [],
+  "styles/vendor.css": [],
+  "theme/ThemeContext.js": [
+    "context/AuthContext.js",
+    "theme/headScript.js"
+  ],
+  "theme/ThemeSwitcher.js": [
+    "components/common/Icon.js",
+    "theme/ThemeContext.js"
+  ],
+  "theme/headScript.js": [],
+  "theme/valuePalette.js": [
+    "styles/contrast.js",
+    "util/colorUtil.js"
+  ],
+  "util/ScrollHandler.js": [
+    "context/ScrollContext.js"
+  ],
+  "util/a11y.js": [],
+  "util/api/__typecheck__/misuse.js": [
+    "util/api/typed.js"
+  ],
+  "util/api/action.api.js": [
+    "util/api/client.js",
+    "util/api/typed.js"
+  ],
+  "util/api/actionLog.api.js": [
+    "util/api/client.js",
+    "util/api/typed.js"
+  ],
+  "util/api/ai.api.js": [
+    "util/api/client.js",
+    "util/api/typed.js"
+  ],
+  "util/api/avatar.api.js": [
+    "util/api/client.js",
+    "util/api/typed.js"
+  ],
+  "util/api/calendar.api.js": [
+    "util/api/typed.js"
+  ],
+  "util/api/client.js": [
+    "i18n.js",
+    "util/api/errorMessages.js",
+    "util/dates.js"
+  ],
+  "util/api/errorMessages.js": [
+    "i18n.js"
+  ],
+  "util/api/goal.api.js": [
+    "util/api/client.js",
+    "util/api/typed.js"
+  ],
+  "util/api/import.api.js": [
+    "util/api/client.js",
+    "util/api/typed.js"
+  ],
+  "util/api/inbox.api.js": [
+    "util/api/client.js",
+    "util/api/typed.js"
+  ],
+  "util/api/notification.api.js": [
+    "util/api/client.js",
+    "util/api/typed.js"
+  ],
+  "util/api/passkey.api.js": [
+    "util/api/client.js",
+    "util/api/typed.js",
+    "util/webauthn.js"
+  ],
+  "util/api/places.api.js": [
+    "util/api/typed.js"
+  ],
+  "util/api/profile.api.js": [
+    "util/api/typed.js"
+  ],
+  "util/api/report.api.js": [
+    "util/api/client.js",
+    "util/api/typed.js"
+  ],
+  "util/api/social.api.js": [
+    "util/api/client.js",
+    "util/api/typed.js"
+  ],
+  "util/api/suggestions.api.js": [
+    "util/api/client.js",
+    "util/api/typed.js"
+  ],
+  "util/api/support.api.js": [
+    "util/api/typed.js"
+  ],
+  "util/api/survey.api.js": [
+    "util/api/client.js",
+    "util/api/typed.js"
+  ],
+  "util/api/typed.js": [
+    "util/api/client.js"
+  ],
+  "util/api/user.api.js": [
+    "util/api/client.js",
+    "util/api/typed.js"
+  ],
+  "util/api/value.api.js": [
+    "util/api/client.js",
+    "util/api/typed.js"
+  ],
+  "util/colorUtil.js": [
+    "styles/contrast.js"
+  ],
+  "util/constants/common.js": [],
+  "util/constants/popularActionQuotes.js": [],
+  "util/constants/popularGoalQuotes.js": [],
+  "util/constants/popularValueQuotes.js": [],
+  "util/dates.js": [
+    "i18n.js"
+  ],
+  "util/errorReporter.js": [
+    "util/api/client.js"
+  ],
+  "util/googleCalendar.js": [],
+  "util/motion.js": [],
+  "util/numbers.js": [
+    "i18n.js"
+  ],
+  "util/offlineQueue.js": [
+    "util/api/actionLog.api.js",
+    "util/api/client.js",
+    "util/useOnline.js"
+  ],
+  "util/passwordStrength.js": [],
+  "util/screenUtil.js": [],
+  "util/serviceWorker.js": [],
+  "util/sse.js": [
+    "util/api/client.js"
+  ],
+  "util/useOnline.js": [],
+  "util/webauthn.js": [],
+  "whatsnew/index.js": []
+}

@@ -1,4 +1,4 @@
-"""Contextual tips (DS-20, plans/2026-Improvements/Design/UX-Hints.md §4–§5): which tips the user dismissed for good
+"""Contextual tips (DS-20, plans/Design/UX-Hints.md §4–§5): which tips the user dismissed for good
 and whether tips are off. Stored on the user as `ui_hints: {off, dismissed[]}`; absent on older documents.
 
 HINT_IDS is the closed catalogue; the SPA registry (frontend/coresync/src/hints/registry.js) must list the same ids

@@ -1,0 +1,95 @@
+{
+  "duplicates": [
+    {
+      "firstFile": {
+        "end": 21,
+        "endLoc": {
+          "column": 64,
+          "line": 21,
+          "position": 816
+        },
+        "name": "test_social_discover.py",
+        "start": 16,
+        "startLoc": {
+          "column": 36,
+          "line": 16,
+          "position": 417
+        }
+      },
+      "format": "python",
+      "fragment": "def member(db, uid, show_values=True):\n    insert_user(db, user_id=uid, email=f\"{uid}@x.io\", name=f\"Name {uid}\", date_of_birth=dt.datetime(1990, 1, 1),\n                email_verified=True, create_date=dt.datetime(2026, 1, 1), last_active_at=dt.datetime.utcnow())\n    ensure_profile(db, db.users.find_one({\"_id\": uid}))\n    db.profiles.update_one({\"_id\": uid}, {\"$set\": {\n        \"handle\": f\"handle_{uid}\", \"handle_lc\": f\"handle_{uid}\", \"display_name\": f\"Display {uid}\",",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 26,
+        "endLoc": {
+          "column": 64,
+          "line": 26,
+          "position": 1053
+        },
+        "name": "test_social_invites.py",
+        "start": 21,
+        "startLoc": {
+          "column": 28,
+          "line": 21,
+          "position": 654
+        }
+      },
+      "tokens": 103
+    }
+  ],
+  "statistics": {
+    "detectionDate": "",
+    "formats": {
+      "python": {
+        "clones": 1,
+        "duplicatedLines": 6,
+        "duplicatedTokens": 103,
+        "lines": 20914,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.028688916515252943,
+        "percentageTokens": 0.04968524637611249,
+        "sources": 188,
+        "tokens": 207305
+      },
+      "txt": {
+        "clones": 0,
+        "duplicatedLines": 0,
+        "duplicatedTokens": 0,
+        "lines": 7,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.0,
+        "percentageTokens": 0.0,
+        "sources": 1,
+        "tokens": 181
+      },
+      "yaml": {
+        "clones": 0,
+        "duplicatedLines": 0,
+        "duplicatedTokens": 0,
+        "lines": 104,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.0,
+        "percentageTokens": 0.0,
+        "sources": 1,
+        "tokens": 2226
+      }
+    },
+    "total": {
+      "clones": 1,
+      "duplicatedLines": 6,
+      "duplicatedTokens": 103,
+      "lines": 21025,
+      "newClones": 0,
+      "newDuplicatedLines": 0,
+      "percentage": 0.028537455410225922,
+      "percentageTokens": 0.049114976729991607,
+      "sources": 190,
+      "tokens": 209712
+    }
+  }
+}

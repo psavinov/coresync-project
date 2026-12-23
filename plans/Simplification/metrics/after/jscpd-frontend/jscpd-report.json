@@ -1,0 +1,387 @@
+{
+  "duplicates": [
+    {
+      "firstFile": {
+        "end": 247,
+        "endLoc": {
+          "column": 13,
+          "line": 247,
+          "position": 10421
+        },
+        "name": "canvas/ActionEditor.js",
+        "start": 240,
+        "startLoc": {
+          "column": 137,
+          "line": 240,
+          "position": 10053
+        }
+      },
+      "format": "javascript",
+      "fragment": "        <Modal.Title as=\"h2\" id=\"action-editor-title\" className=\"h4 text-truncate\">{action ? action.summary : t('action.editor.title_new')}</Modal.Title>\n      </Modal.Header>\n      <Modal.Body>\n        <ErrorSummary problems={validation.summary} />\n        {errorMessage && <DismissibleError message={errorMessage} onClose={() => setErrorMessage('')} />}\n        <div className=\"d-flex justify-content-center\">\n          <Form className=\"w-90 \" onSubmit={(event) => event.preventDefault()}>\n            <Row>",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 174,
+        "endLoc": {
+          "column": 13,
+          "line": 174,
+          "position": 7269
+        },
+        "name": "canvas/GoalEditor.js",
+        "start": 167,
+        "startLoc": {
+          "column": 116,
+          "line": 167,
+          "position": 6901
+        }
+      },
+      "tokens": 87
+    },
+    {
+      "firstFile": {
+        "end": 390,
+        "endLoc": {
+          "column": 14,
+          "line": 390,
+          "position": 17456
+        },
+        "name": "canvas/ActionEditor.js",
+        "start": 381,
+        "startLoc": {
+          "column": 6,
+          "line": 381,
+          "position": 17125
+        }
+      },
+      "format": "javascript",
+      "fragment": "      </Modal.Body>\n      <Modal.Footer>\n        <Button variant=\"secondary\" onClick={() => setOpen(false)} disabled={loading}>{t('common:action.close')}</Button>\n        <Button variant=\"primary\" onClick={handleSave} disabled={loading}>{t('common:action.save')}</Button>\n      </Modal.Footer>\n    </EditorSurface>\n  );\n}\n\nexport default ActionEditor;",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 10,
+      "secondFile": {
+        "end": 296,
+        "endLoc": {
+          "column": 14,
+          "line": 296,
+          "position": 13270
+        },
+        "name": "canvas/GoalEditor.js",
+        "start": 287,
+        "startLoc": {
+          "column": 6,
+          "line": 287,
+          "position": 12939
+        }
+      },
+      "tokens": 89
+    },
+    {
+      "firstFile": {
+        "end": 296,
+        "endLoc": {
+          "column": 14,
+          "line": 296,
+          "position": 13270
+        },
+        "name": "canvas/GoalEditor.js",
+        "start": 283,
+        "startLoc": {
+          "column": 18,
+          "line": 283,
+          "position": 12897
+        }
+      },
+      "format": "javascript",
+      "fragment": "            </Tabs>\n          </Form>\n        </div>\n\n      </Modal.Body>\n      <Modal.Footer>\n        <Button variant=\"secondary\" onClick={() => setOpen(false)} disabled={loading}>{t('common:action.close')}</Button>\n        <Button variant=\"primary\" onClick={handleSave} disabled={loading}>{t('common:action.save')}</Button>\n      </Modal.Footer>\n    </EditorSurface>\n  );\n}\n\nexport default GoalEditor;",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 14,
+      "secondFile": {
+        "end": 211,
+        "endLoc": {
+          "column": 14,
+          "line": 211,
+          "position": 10429
+        },
+        "name": "canvas/ValueEditor.js",
+        "start": 198,
+        "startLoc": {
+          "column": 17,
+          "line": 198,
+          "position": 10056
+        }
+      },
+      "tokens": 101
+    },
+    {
+      "firstFile": {
+        "end": 203,
+        "endLoc": {
+          "column": 1,
+          "line": 203,
+          "position": 3871
+        },
+        "name": "components/Header.module.css",
+        "start": 189,
+        "startLoc": {
+          "column": 9,
+          "line": 189,
+          "position": 3606
+        }
+      },
+      "format": "css",
+      "fragment": ".btn-top {\n  text-transform: uppercase;\n  font-weight: 500;\n  font-size: 12px;\n  letter-spacing: 1px;\n  display: inline-block;\n  padding: 5px 10px;\n  border-radius: 50px;\n  transition: 0.5s;\n  margin: 10px;\n  border: 2px solid var(--cs-white);\n  color: var(--cs-white);\n}\n\n.btn-top:hover {",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 15,
+      "secondFile": {
+        "end": 94,
+        "endLoc": {
+          "column": 1,
+          "line": 94,
+          "position": 2024
+        },
+        "name": "landing/landing.module.css",
+        "start": 80,
+        "startLoc": {
+          "column": 23,
+          "line": 80,
+          "position": 1759
+        }
+      },
+      "tokens": 84
+    },
+    {
+      "firstFile": {
+        "end": 41,
+        "endLoc": {
+          "column": 27,
+          "line": 41,
+          "position": 2100
+        },
+        "name": "components/community/Discover.js",
+        "start": 36,
+        "startLoc": {
+          "column": 17,
+          "line": 36,
+          "position": 1883
+        }
+      },
+      "format": "javascript",
+      "fragment": "  const cardRefs = useRef({});\n  const languageNames = useMemo(() => {\n    try { return new Intl.DisplayNames([i18n.language || 'en'], { type: 'language' }); } catch { return null; }\n  }, [i18n.language]);\n\n  const load = useCallback(async (next) => {",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 32,
+        "endLoc": {
+          "column": 27,
+          "line": 32,
+          "position": 1682
+        },
+        "name": "components/community/Invites.js",
+        "start": 27,
+        "startLoc": {
+          "column": 13,
+          "line": 27,
+          "position": 1465
+        }
+      },
+      "tokens": 60
+    },
+    {
+      "firstFile": {
+        "end": 146,
+        "endLoc": {
+          "column": 7,
+          "line": 146,
+          "position": 7352
+        },
+        "name": "context/CanvasContext.js",
+        "start": 139,
+        "startLoc": {
+          "column": 56,
+          "line": 139,
+          "position": 6889
+        }
+      },
+      "format": "javascript",
+      "fragment": "    updateValueAPICall(userId, valueId, token, valueData,\n      (response) => { done(); change.commit(response); successCallback(response); },\n      (error) => { done(); change.rollback(); offerReload(error, userId, token); errorCallback(error); }, { ifMatch });\n  }, [optimisticUpdate, offerReload, guard]);\n\n  // Deletes are soft (I-04.06): the item is archived with its children and `successCallback(response, undo)`\n  // gets an `undo(onDone, onError)` that restores it on the server and reloads the canvas.\n  const undoWith = useCallback((restoreCall, userId, id, token) => (onDone = () => {}, onError = () => {}) => {",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 180,
+        "endLoc": {
+          "column": 7,
+          "line": 180,
+          "position": 9342
+        },
+        "name": "context/CanvasContext.js",
+        "start": 175,
+        "startLoc": {
+          "column": 53,
+          "line": 175,
+          "position": 9081
+        }
+      },
+      "tokens": 72
+    },
+    {
+      "firstFile": {
+        "end": 146,
+        "endLoc": {
+          "column": 7,
+          "line": 146,
+          "position": 7352
+        },
+        "name": "context/CanvasContext.js",
+        "start": 139,
+        "startLoc": {
+          "column": 56,
+          "line": 139,
+          "position": 6889
+        }
+      },
+      "format": "javascript",
+      "fragment": "    updateValueAPICall(userId, valueId, token, valueData,\n      (response) => { done(); change.commit(response); successCallback(response); },\n      (error) => { done(); change.rollback(); offerReload(error, userId, token); errorCallback(error); }, { ifMatch });\n  }, [optimisticUpdate, offerReload, guard]);\n\n  // Deletes are soft (I-04.06): the item is archived with its children and `successCallback(response, undo)`\n  // gets an `undo(onDone, onError)` that restores it on the server and reloads the canvas.\n  const undoWith = useCallback((restoreCall, userId, id, token) => (onDone = () => {}, onError = () => {}) => {",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 228,
+        "endLoc": {
+          "column": 7,
+          "line": 228,
+          "position": 11915
+        },
+        "name": "context/CanvasContext.js",
+        "start": 223,
+        "startLoc": {
+          "column": 59,
+          "line": 223,
+          "position": 11654
+        }
+      },
+      "tokens": 72
+    },
+    {
+      "firstFile": {
+        "end": 127,
+        "endLoc": {
+          "column": 10,
+          "line": 127,
+          "position": 5899
+        },
+        "name": "report/Compare.js",
+        "start": 122,
+        "startLoc": {
+          "column": 102,
+          "line": 122,
+          "position": 5692
+        }
+      },
+      "format": "javascript",
+      "fragment": "            <select id=\"compare-a\" className=\"form-select form-select-sm\" value={a} onChange={pick('a')}>\n              <option value=\"\">{t('compare.choose')}</option>\n              {snapshots.map((s) => <option key={s.id} value={s.id}>{label(s)}</option>)}\n            </select>\n          </label>\n          <label className=\"form-label\" htmlFor=\"compare-b\">{t('compare.to')}",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 133,
+        "endLoc": {
+          "column": 8,
+          "line": 133,
+          "position": 6274
+        },
+        "name": "report/Compare.js",
+        "start": 128,
+        "startLoc": {
+          "column": 102,
+          "line": 128,
+          "position": 6069
+        }
+      },
+      "tokens": 69
+    },
+    {
+      "firstFile": {
+        "end": 60,
+        "endLoc": {
+          "column": 53,
+          "line": 60,
+          "position": 2458
+        },
+        "name": "routes/Help.js",
+        "start": 51,
+        "startLoc": {
+          "column": 46,
+          "line": 51,
+          "position": 2142
+        }
+      },
+      "format": "javascript",
+      "fragment": "  const page = useBuiltPage(loadHelpPage, slug, i18n.language);   // undefined = loading, null = unknown\n  const bodyRef = useRef(null);\n\n  useRouterLinks(bodyRef, page);\n\n  if (page === null) return <NotFound />;\n  if (page === undefined) return <div className={styles.page} aria-busy=\"true\" />;\n\n  return (\n    <article className={styles.page} aria-labelledby=\"help-title\">",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 10,
+      "secondFile": {
+        "end": 23,
+        "endLoc": {
+          "column": 53,
+          "line": 23,
+          "position": 920
+        },
+        "name": "routes/Legal.js",
+        "start": 14,
+        "startLoc": {
+          "column": 46,
+          "line": 14,
+          "position": 604
+        }
+      },
+      "tokens": 68
+    }
+  ],
+  "statistics": {
+    "detectionDate": "",
+    "formats": {
+      "css": {
+        "clones": 1,
+        "duplicatedLines": 15,
+        "duplicatedTokens": 84,
+        "lines": 2961,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.5065856129685917,
+        "percentageTokens": 0.28303794056203246,
+        "sources": 26,
+        "tokens": 29678
+      },
+      "javascript": {
+        "clones": 8,
+        "duplicatedLines": 70,
+        "duplicatedTokens": 618,
+        "lines": 15980,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.4380475594493116,
+        "percentageTokens": 0.43523885316675004,
+        "sources": 183,
+        "tokens": 141991
+      }
+    },
+    "total": {
+      "clones": 9,
+      "duplicatedLines": 85,
+      "duplicatedTokens": 702,
+      "lines": 18941,
+      "newClones": 0,
+      "newDuplicatedLines": 0,
+      "percentage": 0.4487619449870651,
+      "percentageTokens": 0.40892648061094317,
+      "sources": 209,
+      "tokens": 171669
+    }
+  }
+}

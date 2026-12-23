@@ -1,0 +1,157 @@
+{
+  "duplicates": [
+    {
+      "firstFile": {
+        "end": 135,
+        "endLoc": {
+          "column": 21,
+          "line": 135,
+          "position": 5871
+        },
+        "name": "email_delivery/bounces.py",
+        "start": 127,
+        "startLoc": {
+          "column": 101,
+          "line": 127,
+          "position": 5569
+        }
+      },
+      "format": "python",
+      "fragment": "    \"\"\"Process every unseen message of an open imaplib-style connection; processed ones are deleted.\"\"\"\n    imap.select(\"INBOX\")\n    _, data = imap.search(None, \"UNSEEN\")\n    outcomes = []\n    for num in (data[0].split() if data and data[0] else []):\n        _, parts = imap.fetch(num, \"(RFC822)\")\n        raw = next((p[1] for p in parts if isinstance(p, tuple)), b\"\")\n        try:\n            outcomes.extend(process_message(db, raw))",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 9,
+      "secondFile": {
+        "end": 175,
+        "endLoc": {
+          "column": 21,
+          "line": 175,
+          "position": 8336
+        },
+        "name": "support/inbound.py",
+        "start": 167,
+        "startLoc": {
+          "column": 107,
+          "line": 167,
+          "position": 8034
+        }
+      },
+      "tokens": 88
+    },
+    {
+      "firstFile": {
+        "end": 93,
+        "endLoc": {
+          "column": 13,
+          "line": 93,
+          "position": 4191
+        },
+        "name": "suggestions/events.py",
+        "start": 88,
+        "startLoc": {
+          "column": 12,
+          "line": 88,
+          "position": 3914
+        }
+      },
+      "format": "python",
+      "fragment": "    changed = {}\n    for kind, collection in KINDS.items():\n        counts = _distinct_users(db, kind)\n        total_shown = sum(max(c.get(\"shown\", 0), c.get(\"accepted\", 0)) for c in counts.values())\n        total_accepted = sum(c.get(\"accepted\", 0) for c in counts.values())\n        prior = total_accepted / total_shown if total_shown else DEFAULT_PRIOR",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 123,
+        "endLoc": {
+          "column": 23,
+          "line": 123,
+          "position": 5784
+        },
+        "name": "suggestions/events.py",
+        "start": 118,
+        "startLoc": {
+          "column": 11,
+          "line": 118,
+          "position": 5497
+        }
+      },
+      "tokens": 76
+    }
+  ],
+  "statistics": {
+    "detectionDate": "",
+    "formats": {
+      "csv": {
+        "clones": 0,
+        "duplicatedLines": 0,
+        "duplicatedTokens": 0,
+        "lines": 5,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.0,
+        "percentageTokens": 0.0,
+        "sources": 1,
+        "tokens": 128
+      },
+      "json": {
+        "clones": 0,
+        "duplicatedLines": 0,
+        "duplicatedTokens": 0,
+        "lines": 611,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.0,
+        "percentageTokens": 0.0,
+        "sources": 9,
+        "tokens": 2637
+      },
+      "markdown": {
+        "clones": 0,
+        "duplicatedLines": 0,
+        "duplicatedTokens": 0,
+        "lines": 13,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.0,
+        "percentageTokens": 0.0,
+        "sources": 1,
+        "tokens": 251
+      },
+      "python": {
+        "clones": 2,
+        "duplicatedLines": 15,
+        "duplicatedTokens": 164,
+        "lines": 25866,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.05799118533982835,
+        "percentageTokens": 0.07376455613077916,
+        "sources": 245,
+        "tokens": 222329
+      },
+      "txt": {
+        "clones": 0,
+        "duplicatedLines": 0,
+        "duplicatedTokens": 0,
+        "lines": 112,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.0,
+        "percentageTokens": 0.0,
+        "sources": 3,
+        "tokens": 441
+      }
+    },
+    "total": {
+      "clones": 2,
+      "duplicatedLines": 15,
+      "duplicatedTokens": 164,
+      "lines": 26607,
+      "newClones": 0,
+      "newDuplicatedLines": 0,
+      "percentage": 0.05637614161686774,
+      "percentageTokens": 0.0726351500978803,
+      "sources": 259,
+      "tokens": 225786
+    }
+  }
+}

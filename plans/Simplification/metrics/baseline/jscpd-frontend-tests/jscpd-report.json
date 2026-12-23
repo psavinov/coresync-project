@@ -1,0 +1,603 @@
+{
+  "duplicates": [
+    {
+      "firstFile": {
+        "end": 19,
+        "endLoc": {
+          "column": 4,
+          "line": 19,
+          "position": 1036
+        },
+        "name": "canvas/actionSuggestions.test.js",
+        "start": 11,
+        "startLoc": {
+          "column": 69,
+          "line": 11,
+          "position": 732
+        }
+      },
+      "format": "javascript",
+      "fragment": "import { GOAL, PROFILE, VALUE, jsonResponse } from '../../test-utils';\nimport { axeViolations } from '../../test-utils/axe';\n\nvi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));\nvi.mock('../../util/api/suggestions.api', async (importOriginal) => ({\n  ...(await importOriginal()),\n  getActionSuggestionsAPICall: vi.fn(),\n  sendSuggestionEvents: vi.fn(),\n}));",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 9,
+      "secondFile": {
+        "end": 17,
+        "endLoc": {
+          "column": 4,
+          "line": 17,
+          "position": 817
+        },
+        "name": "components/combobox.test.js",
+        "start": 9,
+        "startLoc": {
+          "column": 52,
+          "line": 9,
+          "position": 513
+        }
+      },
+      "tokens": 71
+    },
+    {
+      "firstFile": {
+        "end": 13,
+        "endLoc": {
+          "column": 116,
+          "line": 13,
+          "position": 767
+        },
+        "name": "canvas/goalInspiration.test.js",
+        "start": 8,
+        "startLoc": {
+          "column": 13,
+          "line": 8,
+          "position": 431
+        }
+      },
+      "format": "javascript",
+      "fragment": "import { GOAL, PROFILE, VALUE } from '../../test-utils';\nimport { axeViolations } from '../../test-utils/axe';\nimport * as analytics from '../../analytics/client';\n\nvi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));\nvi.mock('../../analytics/client', async (importOriginal) => ({ ...(await importOriginal()), trackEvent: vi.fn() }));",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 10,
+        "endLoc": {
+          "column": 116,
+          "line": 10,
+          "position": 583
+        },
+        "name": "report/explainValue.test.js",
+        "start": 5,
+        "startLoc": {
+          "column": 21,
+          "line": 5,
+          "position": 247
+        }
+      },
+      "tokens": 76
+    },
+    {
+      "firstFile": {
+        "end": 20,
+        "endLoc": {
+          "column": 5,
+          "line": 20,
+          "position": 946
+        },
+        "name": "canvas/goalInspiration.test.js",
+        "start": 10,
+        "startLoc": {
+          "column": 51,
+          "line": 10,
+          "position": 580
+        }
+      },
+      "format": "javascript",
+      "fragment": "import * as analytics from '../../analytics/client';\n\nvi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));\nvi.mock('../../analytics/client', async (importOriginal) => ({ ...(await importOriginal()), trackEvent: vi.fn() }));\nvi.mock('../../util/api/suggestions.api', async (importOriginal) => ({\n  ...(await importOriginal()),\n  getGoalIdeasAPICall: vi.fn(),\n  sendSuggestionEvents: vi.fn(),\n}));\n\nconst idea = (n, extra = {}) => ({",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 11,
+      "secondFile": {
+        "end": 16,
+        "endLoc": {
+          "column": 5,
+          "line": 16,
+          "position": 818
+        },
+        "name": "canvas/goalSharpen.test.js",
+        "start": 8,
+        "startLoc": {
+          "column": 63,
+          "line": 8,
+          "position": 456
+        }
+      },
+      "tokens": 97
+    },
+    {
+      "firstFile": {
+        "end": 35,
+        "endLoc": {
+          "column": 2,
+          "line": 35,
+          "position": 1691
+        },
+        "name": "canvas/goalInspiration.test.js",
+        "start": 28,
+        "startLoc": {
+          "column": 0,
+          "line": 28,
+          "position": 1388
+        }
+      },
+      "format": "javascript",
+      "fragment": "const renderEditor = (overrides = {}) => {\n  const props = {\n    value: VALUE, selectedGoal: null, setOpen: vi.fn(), currentGoals: [], addGoal: vi.fn(),\n    setSelectedGoal: vi.fn(), updateGoal: vi.fn(), parentGoalId: undefined, ...overrides,\n  };\n  render(<GoalEditor {...props} />);\n  return props;\n};",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 19,
+        "endLoc": {
+          "column": 4,
+          "line": 19,
+          "position": 767
+        },
+        "name": "canvas/goals.test.js",
+        "start": 12,
+        "startLoc": {
+          "column": 2,
+          "line": 12,
+          "position": 450
+        }
+      },
+      "tokens": 86
+    },
+    {
+      "firstFile": {
+        "end": 45,
+        "endLoc": {
+          "column": 50,
+          "line": 45,
+          "position": 2609
+        },
+        "name": "canvas/templateKey.test.js",
+        "start": 40,
+        "startLoc": {
+          "column": 12,
+          "line": 40,
+          "position": 2344
+        }
+      },
+      "format": "javascript",
+      "fragment": "    unmount();\n\n    render(<ValueEditor setOpen={vi.fn()} addValue={addValue} updateValue={vi.fn()} currentValues={[]}\n      setSelectedValue={vi.fn()} />, FEEDBACK);\n    userEvent.click(screen.getByLabelText('Add your own'));\n    userEvent.type(screen.getByLabelText('Value'), 'Kite surfing');",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 63,
+        "endLoc": {
+          "column": 48,
+          "line": 63,
+          "position": 3784
+        },
+        "name": "i18n/errorMapping.test.js",
+        "start": 60,
+        "startLoc": {
+          "column": 64,
+          "line": 60,
+          "position": 3532
+        }
+      },
+      "tokens": 73
+    },
+    {
+      "firstFile": {
+        "end": 19,
+        "endLoc": {
+          "column": 37,
+          "line": 19,
+          "position": 884
+        },
+        "name": "components/appShell.test.js",
+        "start": 7,
+        "startLoc": {
+          "column": 66,
+          "line": 7,
+          "position": 372
+        }
+      },
+      "format": "javascript",
+      "fragment": "import { SIDEBAR_KEY } from '../../components/shell/ValuesSidebar';\nimport { GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';\n\nconst API = 'http://api.test/api/v1';   // I-15.01: the client calls /api/v1\nconst VALUES = [VALUE, { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color: '#00ff00' }];\n\nbeforeEach(() => {\n  const routes = {\n    [`${API}/users/u1/values?all=true`]: VALUES,\n    [`${API}/users/u1/goals?all=true`]: [GOAL],\n    [`${API}/users/u1/actions?all=true`]: [],\n    [`${API}/users/u1/actions/due-today`]: [],\n    [`${API}/auth/refresh`]: PROFILE,",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 13,
+      "secondFile": {
+        "end": 16,
+        "endLoc": {
+          "column": 37,
+          "line": 16,
+          "position": 760
+        },
+        "name": "routes/routing.test.js",
+        "start": 3,
+        "startLoc": {
+          "column": 27,
+          "line": 3,
+          "position": 151
+        }
+      },
+      "tokens": 101
+    },
+    {
+      "firstFile": {
+        "end": 17,
+        "endLoc": {
+          "column": 43,
+          "line": 17,
+          "position": 797
+        },
+        "name": "components/appShell.test.js",
+        "start": 8,
+        "startLoc": {
+          "column": 69,
+          "line": 8,
+          "position": 443
+        }
+      },
+      "format": "javascript",
+      "fragment": "import { GOAL, jsonResponse, PROFILE, VALUE } from '../../test-utils';\n\nconst API = 'http://api.test/api/v1';   // I-15.01: the client calls /api/v1\nconst VALUES = [VALUE, { ...VALUE, _id: 'v2', title: 'Health', weight: 2, color: '#00ff00' }];\n\nbeforeEach(() => {\n  const routes = {\n    [`${API}/users/u1/values?all=true`]: VALUES,\n    [`${API}/users/u1/goals?all=true`]: [GOAL],\n    [`${API}/users/u1/actions?all=true`]: [],",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 10,
+      "secondFile": {
+        "end": 18,
+        "endLoc": {
+          "column": 43,
+          "line": 18,
+          "position": 809
+        },
+        "name": "routes/axeFull.test.js",
+        "start": 9,
+        "startLoc": {
+          "column": 52,
+          "line": 9,
+          "position": 455
+        }
+      },
+      "tokens": 69
+    },
+    {
+      "firstFile": {
+        "end": 25,
+        "endLoc": {
+          "column": 5,
+          "line": 25,
+          "position": 1098
+        },
+        "name": "components/appShell.test.js",
+        "start": 19,
+        "startLoc": {
+          "column": 36,
+          "line": 19,
+          "position": 883
+        }
+      },
+      "format": "javascript",
+      "fragment": "    [`${API}/auth/refresh`]: PROFILE,\n  };\n  fetch.mockImplementation((url) => (url in routes ? jsonResponse(routes[url]) : jsonResponse({}, { ok: false, status: 404 })));\n});\n\nconst visit = (path) => window.history.replaceState(null, '', path);\nconst openApp = async (path) => {",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 7,
+      "secondFile": {
+        "end": 24,
+        "endLoc": {
+          "column": 5,
+          "line": 24,
+          "position": 1152
+        },
+        "name": "routes/routing.test.js",
+        "start": 18,
+        "startLoc": {
+          "column": 43,
+          "line": 18,
+          "position": 937
+        }
+      },
+      "tokens": 66
+    },
+    {
+      "firstFile": {
+        "end": 270,
+        "endLoc": {
+          "column": 105,
+          "line": 270,
+          "position": 13178
+        },
+        "name": "components/auth-forms.test.js",
+        "start": 265,
+        "startLoc": {
+          "column": 96,
+          "line": 265,
+          "position": 12799
+        }
+      },
+      "format": "javascript",
+      "fragment": "    fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '1990-06-15' } });\n    userEvent.type(screen.getByLabelText('Name'), 'Ada');\n    userEvent.type(screen.getByLabelText('Email'), 'ada@example.com');\n    userEvent.type(screen.getByLabelText('Password'), 'pw123456');\n    userEvent.type(screen.getByLabelText('Confirm password'), 'pw123456');\n    userEvent.click(screen.getByLabelText('I agree to the Terms and Conditions and the Privacy Policy'));",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 185,
+        "endLoc": {
+          "column": 105,
+          "line": 185,
+          "position": 7717
+        },
+        "name": "theme/ThemeContext.test.js",
+        "start": 180,
+        "startLoc": {
+          "column": 66,
+          "line": 180,
+          "position": 7338
+        }
+      },
+      "tokens": 70
+    },
+    {
+      "firstFile": {
+        "end": 23,
+        "endLoc": {
+          "column": 27,
+          "line": 23,
+          "position": 1431
+        },
+        "name": "components/communityContactsChat.test.js",
+        "start": 18,
+        "startLoc": {
+          "column": 71,
+          "line": 18,
+          "position": 1163
+        }
+      },
+      "format": "javascript",
+      "fragment": "vi.mock('../../context/NotificationsContext', () => ({ useNotifications: vi.fn() }));\nvi.mock('../../util/api/profile.api', () => ({\n  getProfileAPICall: vi.fn(() => Promise.resolve({ social: { safety_tips_seen: true } })), updateProfileFieldsAPICall: vi.fn(),\n}));\nvi.mock('../../util/api/social.api', () => ({\n  getInvitesAPICall: vi.fn(() => Promise.resolve({ items: [] })), respondInviteAPICall: vi.fn(), blockPersonAPICall: vi.fn(),",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 17,
+        "endLoc": {
+          "column": 27,
+          "line": 17,
+          "position": 971
+        },
+        "name": "components/communityInvites.test.js",
+        "start": 12,
+        "startLoc": {
+          "column": 53,
+          "line": 12,
+          "position": 703
+        }
+      },
+      "tokens": 75
+    },
+    {
+      "firstFile": {
+        "end": 12,
+        "endLoc": {
+          "column": 72,
+          "line": 12,
+          "position": 743
+        },
+        "name": "components/communitySetup.test.js",
+        "start": 5,
+        "startLoc": {
+          "column": 9,
+          "line": 5,
+          "position": 251
+        }
+      },
+      "format": "javascript",
+      "fragment": "import { previewCardAPICall, socialEligibilityAPICall, updateProfileFieldsAPICall } from '../../util/api/profile.api';\nimport { consentAPICall } from '../../util/api/user.api';\n\nvi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }));\nvi.mock('../../util/api/profile.api', () => ({\n  getProfileAPICall: vi.fn(), previewCardAPICall: vi.fn(), socialEligibilityAPICall: vi.fn(), updateProfileFieldsAPICall: vi.fn(),\n}));\nvi.mock('../../util/api/user.api', () => ({ consentAPICall: vi.fn() }));",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 13,
+        "endLoc": {
+          "column": 72,
+          "line": 13,
+          "position": 861
+        },
+        "name": "components/socialPrivacySettings.test.js",
+        "start": 6,
+        "startLoc": {
+          "column": 28,
+          "line": 6,
+          "position": 369
+        }
+      },
+      "tokens": 107
+    },
+    {
+      "firstFile": {
+        "end": 25,
+        "endLoc": {
+          "column": 85,
+          "line": 25,
+          "position": 1475
+        },
+        "name": "components/reauth.test.js",
+        "start": 20,
+        "startLoc": {
+          "column": 109,
+          "line": 20,
+          "position": 1126
+        }
+      },
+      "format": "javascript",
+      "fragment": "    useAuth.mockReturnValue({ profile: { ...PROFILE, has_password: true, token: 'old' }, logout, setProfile });\n    render(<DeleteAccount />);\n    userEvent.click(screen.getByRole('button', { name: 'Delete account' }));\n    userEvent.type(screen.getByLabelText('Current password'), 'secret123');\n    userEvent.click(screen.getByRole('button', { name: 'Delete forever' }));\n    const dialog = await screen.findByRole('dialog', { name: 'Confirm it’s you' });",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 42,
+        "endLoc": {
+          "column": 85,
+          "line": 42,
+          "position": 2673
+        },
+        "name": "components/reauth.test.js",
+        "start": 37,
+        "startLoc": {
+          "column": 36,
+          "line": 37,
+          "position": 2324
+        }
+      },
+      "tokens": 77
+    },
+    {
+      "firstFile": {
+        "end": 51,
+        "endLoc": {
+          "column": 35,
+          "line": 51,
+          "position": 2305
+        },
+        "name": "context/entitlements.test.js",
+        "start": 46,
+        "startLoc": {
+          "column": 90,
+          "line": 46,
+          "position": 2093
+        }
+      },
+      "format": "javascript",
+      "fragment": "  userApi.getEntitlementsAPICall.mockResolvedValueOnce(FREE).mockResolvedValueOnce(PREMIUM);\n  const { result } = setup();\n  signIn(result);\n  await waitFor(() => expect(result.current.chat).toBe(false));\n  await act(() => result.current.auth.refreshEntitlements());\n  expect(result.current.chat).toBe(true);",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 75,
+        "endLoc": {
+          "column": 35,
+          "line": 75,
+          "position": 3522
+        },
+        "name": "context/entitlements.test.js",
+        "start": 70,
+        "startLoc": {
+          "column": 106,
+          "line": 70,
+          "position": 3310
+        }
+      },
+      "tokens": 65
+    },
+    {
+      "firstFile": {
+        "end": 34,
+        "endLoc": {
+          "column": 18,
+          "line": 34,
+          "position": 1838
+        },
+        "name": "i18n/canvasRu.test.js",
+        "start": 29,
+        "startLoc": {
+          "column": 17,
+          "line": 29,
+          "position": 1606
+        }
+      },
+      "format": "javascript",
+      "fragment": "function unmarked(root) {\n  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);\n  const found = [];\n  for (let node = walker.nextNode(); node; node = walker.nextNode()) {\n    const text = node.textContent.trim();\n    if (!text || !/[A-Za-z]{2}/.test(text) || DATA.has(text) || text.startsWith(MARK.trim())) continue;",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 32,
+        "endLoc": {
+          "column": 18,
+          "line": 32,
+          "position": 1454
+        },
+        "name": "i18n/landingAuthRu.test.js",
+        "start": 27,
+        "startLoc": {
+          "column": 21,
+          "line": 27,
+          "position": 1222
+        }
+      },
+      "tokens": 63
+    },
+    {
+      "firstFile": {
+        "end": 25,
+        "endLoc": {
+          "column": 55,
+          "line": 25,
+          "position": 1252
+        },
+        "name": "routes/a11y.test.js",
+        "start": 16,
+        "startLoc": {
+          "column": 0,
+          "line": 16,
+          "position": 927
+        }
+      },
+      "format": "javascript",
+      "fragment": "];\n\nbeforeEach(() => {\n  const routes = {\n    [`${API}/users/u1/values?all=true`]: VALUES,\n    [`${API}/users/u1/goals?all=true`]: [GOAL],\n    [`${API}/users/u1/actions?all=true`]: [],\n    [`${API}/users/u1/actions/due-today`]: [],\n    [`${API}/auth/refresh`]: PROFILE,\n    [`${API}/users/u1/report`]: { metrics: { alignment: 70, follow_through: null }, insights: { problems: [], top: [], wins: [] } },",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 10,
+      "secondFile": {
+        "end": 17,
+        "endLoc": {
+          "column": 55,
+          "line": 17,
+          "position": 816
+        },
+        "name": "routes/routing.test.js",
+        "start": 8,
+        "startLoc": {
+          "column": 92,
+          "line": 8,
+          "position": 491
+        }
+      },
+      "tokens": 68
+    }
+  ],
+  "statistics": {
+    "detectionDate": "",
+    "formats": {
+      "javascript": {
+        "clones": 15,
+        "duplicatedLines": 118,
+        "duplicatedTokens": 1164,
+        "lines": 11980,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.9849749582637729,
+        "percentageTokens": 0.8511322837985068,
+        "sources": 128,
+        "tokens": 136759
+      }
+    },
+    "total": {
+      "clones": 15,
+      "duplicatedLines": 118,
+      "duplicatedTokens": 1164,
+      "lines": 11980,
+      "newClones": 0,
+      "newDuplicatedLines": 0,
+      "percentage": 0.9849749582637729,
+      "percentageTokens": 0.8511322837985068,
+      "sources": 128,
+      "tokens": 136759
+    }
+  }
+}

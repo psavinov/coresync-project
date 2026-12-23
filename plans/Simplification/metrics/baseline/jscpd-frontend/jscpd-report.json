@@ -1,0 +1,577 @@
+{
+  "duplicates": [
+    {
+      "firstFile": {
+        "end": 305,
+        "endLoc": {
+          "column": 32,
+          "line": 305,
+          "position": 11920
+        },
+        "name": "canvas/ActionEditor.js",
+        "start": 296,
+        "startLoc": {
+          "column": 130,
+          "line": 296,
+          "position": 11538
+        }
+      },
+      "format": "javascript",
+      "fragment": "    <EditorSurface className=\"action-editor\" onClose={loading ? undefined : () => setOpen(false)} labelledBy=\"action-editor-title\">\n      {loading && (\n        <div className=\"spinner-overlay d-flex\">\n          <Spinner animation=\"border\" role=\"status\" className=\"loading-spinner\">\n            <span className=\"visually-hidden\">{t('common:app.loading')}</span>\n          </Spinner>\n        </div>\n      )}\n      <Modal.Header closeButton={!loading} onHide={() => setOpen(false)}>\n        <Modal.Title as=\"h2\" id=\"action-editor-title\" className=\"h4 text-truncate\">{action ? action.summary : t('action.editor.title_new')}</Modal.Title>",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 10,
+      "secondFile": {
+        "end": 174,
+        "endLoc": {
+          "column": 32,
+          "line": 174,
+          "position": 7053
+        },
+        "name": "canvas/GoalEditor.js",
+        "start": 165,
+        "startLoc": {
+          "column": 125,
+          "line": 165,
+          "position": 6671
+        }
+      },
+      "tokens": 87
+    },
+    {
+      "firstFile": {
+        "end": 305,
+        "endLoc": {
+          "column": 32,
+          "line": 305,
+          "position": 11920
+        },
+        "name": "canvas/ActionEditor.js",
+        "start": 296,
+        "startLoc": {
+          "column": 130,
+          "line": 296,
+          "position": 11538
+        }
+      },
+      "format": "javascript",
+      "fragment": "    <EditorSurface className=\"action-editor\" onClose={loading ? undefined : () => setOpen(false)} labelledBy=\"action-editor-title\">\n      {loading && (\n        <div className=\"spinner-overlay d-flex\">\n          <Spinner animation=\"border\" role=\"status\" className=\"loading-spinner\">\n            <span className=\"visually-hidden\">{t('common:app.loading')}</span>\n          </Spinner>\n        </div>\n      )}\n      <Modal.Header closeButton={!loading} onHide={() => setOpen(false)}>\n        <Modal.Title as=\"h2\" id=\"action-editor-title\" className=\"h4 text-truncate\">{action ? action.summary : t('action.editor.title_new')}</Modal.Title>",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 10,
+      "secondFile": {
+        "end": 133,
+        "endLoc": {
+          "column": 32,
+          "line": 133,
+          "position": 5757
+        },
+        "name": "canvas/ValueEditor.js",
+        "start": 124,
+        "startLoc": {
+          "column": 127,
+          "line": 124,
+          "position": 5375
+        }
+      },
+      "tokens": 87
+    },
+    {
+      "firstFile": {
+        "end": 316,
+        "endLoc": {
+          "column": 13,
+          "line": 316,
+          "position": 12501
+        },
+        "name": "canvas/ActionEditor.js",
+        "start": 305,
+        "startLoc": {
+          "column": 137,
+          "line": 305,
+          "position": 12025
+        }
+      },
+      "format": "javascript",
+      "fragment": "        <Modal.Title as=\"h2\" id=\"action-editor-title\" className=\"h4 text-truncate\">{action ? action.summary : t('action.editor.title_new')}</Modal.Title>\n      </Modal.Header>\n      <Modal.Body>\n        <ErrorSummary problems={validation.summary} />\n        {errorMessage && (\n          <Alert variant=\"danger\" onClose={() => setErrorMessage('')} dismissible>\n              <Icon name=\"frown\" className=\"me-2\" /><b>{errorMessage}</b>\n          </Alert>\n        )}\n        <div className=\"d-flex justify-content-center\">\n          <Form className=\"w-90 \" onSubmit={(event) => event.preventDefault()}>\n            <Row>",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 12,
+      "secondFile": {
+        "end": 185,
+        "endLoc": {
+          "column": 13,
+          "line": 185,
+          "position": 7613
+        },
+        "name": "canvas/GoalEditor.js",
+        "start": 174,
+        "startLoc": {
+          "column": 116,
+          "line": 174,
+          "position": 7137
+        }
+      },
+      "tokens": 113
+    },
+    {
+      "firstFile": {
+        "end": 316,
+        "endLoc": {
+          "column": 16,
+          "line": 316,
+          "position": 12504
+        },
+        "name": "canvas/ActionEditor.js",
+        "start": 308,
+        "startLoc": {
+          "column": 54,
+          "line": 308,
+          "position": 12137
+        }
+      },
+      "format": "javascript",
+      "fragment": "        <ErrorSummary problems={validation.summary} />\n        {errorMessage && (\n          <Alert variant=\"danger\" onClose={() => setErrorMessage('')} dismissible>\n              <Icon name=\"frown\" className=\"me-2\" /><b>{errorMessage}</b>\n          </Alert>\n        )}\n        <div className=\"d-flex justify-content-center\">\n          <Form className=\"w-90 \" onSubmit={(event) => event.preventDefault()}>\n            <Row>",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 9,
+      "secondFile": {
+        "end": 147,
+        "endLoc": {
+          "column": 16,
+          "line": 147,
+          "position": 6493
+        },
+        "name": "canvas/ValueEditor.js",
+        "start": 139,
+        "startLoc": {
+          "column": 10,
+          "line": 139,
+          "position": 6126
+        }
+      },
+      "tokens": 81
+    },
+    {
+      "firstFile": {
+        "end": 459,
+        "endLoc": {
+          "column": 14,
+          "line": 459,
+          "position": 19536
+        },
+        "name": "canvas/ActionEditor.js",
+        "start": 450,
+        "startLoc": {
+          "column": 6,
+          "line": 450,
+          "position": 19205
+        }
+      },
+      "format": "javascript",
+      "fragment": "      </Modal.Body>\n      <Modal.Footer>\n        <Button variant=\"secondary\" onClick={() => setOpen(false)} disabled={loading}>{t('common:action.close')}</Button>\n        <Button variant=\"primary\" onClick={handleSave} disabled={loading}>{t('common:action.save')}</Button>\n      </Modal.Footer>\n    </EditorSurface>\n  );\n}\n\nexport default ActionEditor;",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 10,
+      "secondFile": {
+        "end": 307,
+        "endLoc": {
+          "column": 14,
+          "line": 307,
+          "position": 13614
+        },
+        "name": "canvas/GoalEditor.js",
+        "start": 298,
+        "startLoc": {
+          "column": 6,
+          "line": 298,
+          "position": 13283
+        }
+      },
+      "tokens": 89
+    },
+    {
+      "firstFile": {
+        "end": 307,
+        "endLoc": {
+          "column": 14,
+          "line": 307,
+          "position": 13614
+        },
+        "name": "canvas/GoalEditor.js",
+        "start": 294,
+        "startLoc": {
+          "column": 18,
+          "line": 294,
+          "position": 13241
+        }
+      },
+      "format": "javascript",
+      "fragment": "            </Tabs>\n          </Form>\n        </div>\n\n      </Modal.Body>\n      <Modal.Footer>\n        <Button variant=\"secondary\" onClick={() => setOpen(false)} disabled={loading}>{t('common:action.close')}</Button>\n        <Button variant=\"primary\" onClick={handleSave} disabled={loading}>{t('common:action.save')}</Button>\n      </Modal.Footer>\n    </EditorSurface>\n  );\n}\n\nexport default GoalEditor;",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 14,
+      "secondFile": {
+        "end": 222,
+        "endLoc": {
+          "column": 14,
+          "line": 222,
+          "position": 10773
+        },
+        "name": "canvas/ValueEditor.js",
+        "start": 209,
+        "startLoc": {
+          "column": 17,
+          "line": 209,
+          "position": 10400
+        }
+      },
+      "tokens": 101
+    },
+    {
+      "firstFile": {
+        "end": 203,
+        "endLoc": {
+          "column": 1,
+          "line": 203,
+          "position": 3871
+        },
+        "name": "components/Header.module.css",
+        "start": 189,
+        "startLoc": {
+          "column": 9,
+          "line": 189,
+          "position": 3606
+        }
+      },
+      "format": "css",
+      "fragment": ".btn-top {\n  text-transform: uppercase;\n  font-weight: 500;\n  font-size: 12px;\n  letter-spacing: 1px;\n  display: inline-block;\n  padding: 5px 10px;\n  border-radius: 50px;\n  transition: 0.5s;\n  margin: 10px;\n  border: 2px solid var(--cs-white);\n  color: var(--cs-white);\n}\n\n.btn-top:hover {",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 15,
+      "secondFile": {
+        "end": 94,
+        "endLoc": {
+          "column": 1,
+          "line": 94,
+          "position": 2024
+        },
+        "name": "landing/landing.module.css",
+        "start": 80,
+        "startLoc": {
+          "column": 23,
+          "line": 80,
+          "position": 1759
+        }
+      },
+      "tokens": 84
+    },
+    {
+      "firstFile": {
+        "end": 25,
+        "endLoc": {
+          "column": 46,
+          "line": 25,
+          "position": 1161
+        },
+        "name": "components/PrivacySettings.js",
+        "start": 18,
+        "startLoc": {
+          "column": 42,
+          "line": 18,
+          "position": 865
+        }
+      },
+      "format": "javascript",
+      "fragment": "  const { profile, setProfile } = useAuth();\n  const [state, setState] = useState({ saving: false, error: null, saved: false });\n  if (!profile) return null;\n\n  const onChange = (event) => {\n    const granted = event.target.checked;\n    setState({ saving: true, error: null, saved: false });\n    consentAPICall(profile._id, profile.token, 'analytics', granted, 'settings', () => {",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 27,
+        "endLoc": {
+          "column": 46,
+          "line": 27,
+          "position": 1269
+        },
+        "name": "components/ai/AiSettings.js",
+        "start": 20,
+        "startLoc": {
+          "column": 53,
+          "line": 20,
+          "position": 973
+        }
+      },
+      "tokens": 78
+    },
+    {
+      "firstFile": {
+        "end": 37,
+        "endLoc": {
+          "column": 11,
+          "line": 37,
+          "position": 1546
+        },
+        "name": "components/PrivacySettings.js",
+        "start": 26,
+        "startLoc": {
+          "column": 48,
+          "line": 26,
+          "position": 1252
+        }
+      },
+      "format": "javascript",
+      "fragment": "      setProfile({ ...profile, analytics_consent: granted });\n      setState({ saving: false, error: null, saved: true });\n    }, (error) => setState({\n      saving: false, saved: false, error: error?.message || t('privacy.save_failed'),\n    }));\n  };\n\n  return (\n    <div className=\"mb-3\">\n      <Form.Check\n        type=\"switch\"\n        id=\"analytics-consent-switch\"",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 12,
+      "secondFile": {
+        "end": 39,
+        "endLoc": {
+          "column": 11,
+          "line": 39,
+          "position": 1651
+        },
+        "name": "components/ai/AiSettings.js",
+        "start": 28,
+        "startLoc": {
+          "column": 40,
+          "line": 28,
+          "position": 1357
+        }
+      },
+      "tokens": 74
+    },
+    {
+      "firstFile": {
+        "end": 41,
+        "endLoc": {
+          "column": 27,
+          "line": 41,
+          "position": 2100
+        },
+        "name": "components/community/Discover.js",
+        "start": 36,
+        "startLoc": {
+          "column": 17,
+          "line": 36,
+          "position": 1883
+        }
+      },
+      "format": "javascript",
+      "fragment": "  const cardRefs = useRef({});\n  const languageNames = useMemo(() => {\n    try { return new Intl.DisplayNames([i18n.language || 'en'], { type: 'language' }); } catch { return null; }\n  }, [i18n.language]);\n\n  const load = useCallback(async (next) => {",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 32,
+        "endLoc": {
+          "column": 27,
+          "line": 32,
+          "position": 1682
+        },
+        "name": "components/community/Invites.js",
+        "start": 27,
+        "startLoc": {
+          "column": 13,
+          "line": 27,
+          "position": 1465
+        }
+      },
+      "tokens": 60
+    },
+    {
+      "firstFile": {
+        "end": 143,
+        "endLoc": {
+          "column": 7,
+          "line": 143,
+          "position": 7122
+        },
+        "name": "context/CanvasContext.js",
+        "start": 136,
+        "startLoc": {
+          "column": 56,
+          "line": 136,
+          "position": 6659
+        }
+      },
+      "format": "javascript",
+      "fragment": "    updateValueAPICall(userId, valueId, token, valueData,\n      (response) => { done(); change.commit(response); successCallback(response); },\n      (error) => { done(); change.rollback(); offerReload(error, userId, token); errorCallback(error); }, { ifMatch });\n  }, [optimisticUpdate, offerReload, guard]);\n\n  // Deletes are soft (I-04.06): the item is archived with its children and `successCallback(response, undo)`\n  // gets an `undo(onDone, onError)` that restores it on the server and reloads the canvas.\n  const undoWith = useCallback((restoreCall, userId, id, token) => (onDone = () => {}, onError = () => {}) => {",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 188,
+        "endLoc": {
+          "column": 7,
+          "line": 188,
+          "position": 9378
+        },
+        "name": "context/CanvasContext.js",
+        "start": 183,
+        "startLoc": {
+          "column": 53,
+          "line": 183,
+          "position": 9117
+        }
+      },
+      "tokens": 72
+    },
+    {
+      "firstFile": {
+        "end": 143,
+        "endLoc": {
+          "column": 7,
+          "line": 143,
+          "position": 7122
+        },
+        "name": "context/CanvasContext.js",
+        "start": 136,
+        "startLoc": {
+          "column": 56,
+          "line": 136,
+          "position": 6659
+        }
+      },
+      "format": "javascript",
+      "fragment": "    updateValueAPICall(userId, valueId, token, valueData,\n      (response) => { done(); change.commit(response); successCallback(response); },\n      (error) => { done(); change.rollback(); offerReload(error, userId, token); errorCallback(error); }, { ifMatch });\n  }, [optimisticUpdate, offerReload, guard]);\n\n  // Deletes are soft (I-04.06): the item is archived with its children and `successCallback(response, undo)`\n  // gets an `undo(onDone, onError)` that restores it on the server and reloads the canvas.\n  const undoWith = useCallback((restoreCall, userId, id, token) => (onDone = () => {}, onError = () => {}) => {",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 247,
+        "endLoc": {
+          "column": 5,
+          "line": 247,
+          "position": 12129
+        },
+        "name": "context/CanvasContext.js",
+        "start": 242,
+        "startLoc": {
+          "column": 57,
+          "line": 242,
+          "position": 11876
+        }
+      },
+      "tokens": 72
+    },
+    {
+      "firstFile": {
+        "end": 127,
+        "endLoc": {
+          "column": 10,
+          "line": 127,
+          "position": 5899
+        },
+        "name": "report/Compare.js",
+        "start": 122,
+        "startLoc": {
+          "column": 102,
+          "line": 122,
+          "position": 5692
+        }
+      },
+      "format": "javascript",
+      "fragment": "            <select id=\"compare-a\" className=\"form-select form-select-sm\" value={a} onChange={pick('a')}>\n              <option value=\"\">{t('compare.choose')}</option>\n              {snapshots.map((s) => <option key={s.id} value={s.id}>{label(s)}</option>)}\n            </select>\n          </label>\n          <label className=\"form-label\" htmlFor=\"compare-b\">{t('compare.to')}",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 133,
+        "endLoc": {
+          "column": 8,
+          "line": 133,
+          "position": 6274
+        },
+        "name": "report/Compare.js",
+        "start": 128,
+        "startLoc": {
+          "column": 102,
+          "line": 128,
+          "position": 6069
+        }
+      },
+      "tokens": 69
+    },
+    {
+      "firstFile": {
+        "end": 55,
+        "endLoc": {
+          "column": 53,
+          "line": 55,
+          "position": 2217
+        },
+        "name": "routes/Help.js",
+        "start": 47,
+        "startLoc": {
+          "column": 10,
+          "line": 47,
+          "position": 1973
+        }
+      },
+      "format": "javascript",
+      "fragment": "  }, [slug, i18n.language]);\n\n  useRouterLinks(bodyRef, page);\n\n  if (page === null) return <NotFound />;\n  if (page === undefined) return <div className={styles.page} aria-busy=\"true\" />;\n\n  return (\n    <article className={styles.page} aria-labelledby=\"help-title\">",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 9,
+      "secondFile": {
+        "end": 30,
+        "endLoc": {
+          "column": 53,
+          "line": 30,
+          "position": 1157
+        },
+        "name": "routes/Legal.js",
+        "start": 22,
+        "startLoc": {
+          "column": 9,
+          "line": 22,
+          "position": 913
+        }
+      },
+      "tokens": 61
+    }
+  ],
+  "statistics": {
+    "detectionDate": "",
+    "formats": {
+      "css": {
+        "clones": 1,
+        "duplicatedLines": 15,
+        "duplicatedTokens": 84,
+        "lines": 2965,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.5059021922428331,
+        "percentageTokens": 0.2828949584077055,
+        "sources": 26,
+        "tokens": 29693
+      },
+      "javascript": {
+        "clones": 13,
+        "duplicatedLines": 122,
+        "duplicatedTokens": 1044,
+        "lines": 15966,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.7641237629963673,
+        "percentageTokens": 0.7343734612625034,
+        "sources": 177,
+        "tokens": 142162
+      }
+    },
+    "total": {
+      "clones": 14,
+      "duplicatedLines": 137,
+      "duplicatedTokens": 1128,
+      "lines": 18931,
+      "newClones": 0,
+      "newDuplicatedLines": 0,
+      "percentage": 0.7236807353018858,
+      "percentageTokens": 0.6563672863751419,
+      "sources": 203,
+      "tokens": 171855
+    }
+  }
+}

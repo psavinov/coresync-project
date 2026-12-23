@@ -55,7 +55,7 @@ before each wave.
 ## Notes
 
 - **Expected failures:** tests whose title says "fails until B-NNN" fail on purpose until that bug is fixed (see
-  `plans/2026-Improvements/Bugs/Known-Bugs.md`). Any other failure is either a bug or the plan drifting from the app:
+  `plans/Bugs/Known-Bugs.md`). Any other failure is either a bug or the plan drifting from the app:
   check the plan case against the app before filing.
 - **Account age:** `persona({ aged: true })` (the default) also moves the onboarding finish date 30 days back, because
   Today shows insights only 7 days after onboarding. Use `aged: false` for a brand-new account.
