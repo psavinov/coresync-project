@@ -95,7 +95,7 @@ def test_token_expired_returns_401(db):
 
 def test_token_bad_signature_returns_401(db):
     insert_user(db)
-    headers = {"Authorization": f"Bearer {make_token('u1', secret='not-the-secret')}"}
+    headers = {"Authorization": f"Bearer {make_token('u1', secret='not-the-secret-' * 3)}"}
     resp = _protected_app().get("/users/u1/thing", headers=headers)
     assert resp.status_code == 401
 

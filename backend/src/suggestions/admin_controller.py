@@ -1,4 +1,4 @@
-"""Admin API for the suggestion catalogue (I-03.14). Same gate as every admin endpoint (`rbac/admin.py`).
+r"""Admin API for the suggestion catalogue (I-03.14). Same gate as every admin endpoint (`rbac/admin.py`).
 
 | Endpoint | |
 |----------|-|
