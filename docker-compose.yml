@@ -290,7 +290,7 @@ services:
 
   # Alert delivery (SF-033, `--profile monitoring`): rules in monitoring/alerts.yml; locally the mails land in Mailpit.
   alertmanager:
-    image: prom/alertmanager:v0.28.1@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba
+    image: prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
     profiles: [monitoring]
     volumes: [./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro]
     ports: ["127.0.0.1:${ALERTMANAGER_PORT:-9093}:9093"]
