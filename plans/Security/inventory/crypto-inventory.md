@@ -6,7 +6,7 @@
 | Access / MFA-step JWTs | HS256 (PyJWT), `algorithms=[…]` pinned, `iss`/`aud` checked, `kid` header | `SECRET_KEY` (+ `SECRET_KEY_PREVIOUS`) | env / secret store | `docs/runbooks/secret-rotation.md` |
 | Refresh sessions | random token (`secrets`), stored as hash | — | Mongo `sessions` (hash only) | per session |
 | TOTP secrets | Fernet / MultiFernet (AES-128-CBC + HMAC-SHA256) | `MFA_ENCRYPTION_KEY` (default: from `SECRET_KEY`) + `_PREVIOUS` | env | runbook §MFA |
-| Recovery codes | salted hash | — | Mongo | regenerate |
+| Recovery codes | bcrypt (cost 10); sets created earlier: salted SHA-256 | per-hash salt | Mongo (hash only) | regenerate |
 | Chat messages + previews | envelope: AES-256-GCM per-value data key, wrapped by AES-256-GCM KEK (`util/field_crypto.py`), AAD = record id, random 96-bit nonces | `CHAT_ENCRYPTION_KEY` (default: from `SECRET_KEY`) + `_PREVIOUS` | env (not in DB) | `scripts/rotate_chat_key.py` (rewrap only) |
 | Spam fingerprints | HMAC-SHA256 (chat keyring) | derived from chat key | env | with chat key |
 | Webhook signing secrets (at rest) | same envelope `Keyring("webhooks")` | `WEBHOOK_ENCRYPTION_KEY` (default `SECRET_KEY`), + `_PREVIOUS` (SF-025) | env | runbook, `scripts.rotate_webhook_key` |

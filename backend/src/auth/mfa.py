@@ -14,10 +14,11 @@ Login: when the password (or Google) check passes and MFA is on, the login endpo
 session. Wrong codes are throttled per account (MFA_THROTTLE); a TOTP step can't be reused (`mfa.last_step`), and a
 recovery code works once.
 
-Storage on the user: `mfa = {enabled, secret (Fernet-encrypted), enrolled_at, last_step, recovery: [{salt, hash}]}`
+Storage on the user: `mfa = {enabled, secret (Fernet-encrypted), enrolled_at, last_step, recovery: [{hash}]}`
 and `mfa_pending = {secret, created_at}` during setup. The Fernet key comes from MFA_ENCRYPTION_KEY (falls back to
 SECRET_KEY); the `*_PREVIOUS` keys still decrypt while rotating, and a secret is re-encrypted with the current key
-whenever it's used. Recovery codes are 60-bit random, stored as salted SHA-256.
+whenever it's used. Recovery codes are 60-bit random, stored as bcrypt hashes (ASVS V6.5.2); sets created before that
+are `{salt, hash}` with SHA-256 and keep working until they're used or replaced.
 
 Enabling, disabling, new recovery codes and using a recovery code each send an in-app security alert and an email to
 the account address (SF-007).
@@ -31,6 +32,7 @@ import logging
 import secrets
 import uuid
 
+import bcrypt
 import jwt
 from cryptography.fernet import Fernet, InvalidToken, MultiFernet
 from flask import Blueprint, current_app, g
@@ -57,6 +59,7 @@ SETUP_MINUTES = 15
 RECOVERY_CODES = 10
 RECOVERY_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"   # no 0/O, 1/I
 RECOVERY_GROUPS = 3                                       # XXXX-XXXX-XXXX: 12 × 5 bits = 60 bits
+RECOVERY_ROUNDS = 10                                      # bcrypt cost: a login may have to check 10 hashes
 MFA_THROTTLE = FailureThrottle("mfa", limit=5, per_seconds=15 * 60)
 
 
@@ -98,8 +101,15 @@ def _normalise_code(code):
     return "".join(ch for ch in str(code or "").upper() if ch.isalnum())
 
 
-def _hash_code(code, salt):
-    return hashlib.sha256(f"{salt}:{_normalise_code(code)}".encode()).hexdigest()
+def _hash_code(code):
+    return bcrypt.hashpw(_normalise_code(code).encode(), bcrypt.gensalt(RECOVERY_ROUNDS)).decode("ascii")
+
+
+def _code_matches(record, code):
+    code = _normalise_code(code)
+    if "salt" in record:                                  # created before bcrypt
+        return hmac.compare_digest(record["hash"], hashlib.sha256(f"{record['salt']}:{code}".encode()).hexdigest())
+    return bcrypt.checkpw(code.encode(), record["hash"].encode("ascii"))
 
 
 def new_recovery_codes(n=RECOVERY_CODES):
@@ -108,9 +118,8 @@ def new_recovery_codes(n=RECOVERY_CODES):
     for _ in range(n):
         raw = "".join(secrets.choice(RECOVERY_ALPHABET) for _ in range(4 * RECOVERY_GROUPS))
         code = "-".join(raw[i:i + 4] for i in range(0, len(raw), 4))
-        salt = secrets.token_hex(8)
         codes.append(code)
-        records.append({"salt": salt, "hash": _hash_code(code, salt)})
+        records.append({"hash": _hash_code(code)})
     return codes, records
 
 
@@ -118,7 +127,7 @@ def _matching_record(records, code):
     if len(_normalise_code(code)) != 4 * RECOVERY_GROUPS:
         return None
     for record in records or []:
-        if hmac.compare_digest(record["hash"], _hash_code(code, record["salt"])):
+        if _code_matches(record, code):
             return record
     return None
 

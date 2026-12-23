@@ -8,7 +8,7 @@ and at least yearly; requirement texts are shortened, the ASVS document is autho
 Status: ✅ met (evidence cited) · 🟨 partial · ❌ gap · N/A feature not present. Every 🟨/❌ names its tracking
 item: a bug `B-NNN` (plans/…/Bugs) or a planned task `I-xx.yy`.
 
-**Summary:** ✅ 157 · 🟨 40 · ❌ 0 · N/A 56.
+**Summary:** ✅ 158 · 🟨 39 · ❌ 0 · N/A 56.
 
 ## Gaps and where they're tracked
 
@@ -210,7 +210,7 @@ item: a bug `B-NNN` (plans/…/Bugs) or a planned task `I-xx.yy`.
 | ID | L | Requirement | Status | Evidence / gap |
 |----|---|-------------|--------|----------------|
 | V5.2.1 | 1 | The application will only accept files of a size which it can process without causing a loss of performance or a denial of service attack. | ✅ | Avatar ≤ 2 MB and ≤ 40 megapixels (`storage/avatars.py`), feedback screenshot ≤ 2 MB (`support/service.py`), import ≤ 1 MB and 500 rows (`data_import/parser.py`), any request ≤ 12 MB (`app_factory.py`); uploads are rate-limited and the S3 link signs the size. |
-| V5.2.2 | 1 | When the application accepts a file, either on its own or within an archive such as a zip file, it checks if the file extension matches an expected file… | ✅ | Avatars are decoded, must be the declared type and are re-encoded from the pixels; screenshots are checked by their magic bytes; imports are parsed as text with a validated schema. File names and extensions are never used. |
+| V5.2.2 | 1 | When the application accepts a file, either on its own or within an archive such as a zip file, it checks if the file extension matches an expected file… | ✅ | Avatars are decoded, must be the declared type and are re-encoded from the pixels; so are feedback screenshots (`util/images.py`); imports are parsed as text with a validated schema. File names and extensions are never used. |
 | V5.2.3 | 2 | The application checks compressed files (e.g., zip, gz, docx, odt) against maximum allowed uncompressed size and against maximum number of files before… | N/A | No archives or compressed documents are accepted (image size after decoding is limited: V5.2.1). |
 
 ### V5.3 File Storage
@@ -278,7 +278,7 @@ item: a bug `B-NNN` (plans/…/Bugs) or a planned task `I-xx.yy`.
 | ID | L | Requirement | Status | Evidence / gap |
 |----|---|-------------|--------|----------------|
 | V6.5.1 | 2 | Lookup secrets, out-of-band authentication requests or codes, and time-based one-time passwords (TOTPs) are only successfully usable once. | ✅ | A TOTP step is recorded atomically and refused again (`mfa.last_step`); a recovery code is removed when used (`auth/mfa.py`, `test_mfa.py`, `test_totp.py`). |
-| V6.5.2 | 2 | Verify that, when being stored in the application's backend, lookup secrets with less than 112 bits of entropy (19 random alphanumeric characters or 34… | 🟨 | _withheld: open item_ |
+| V6.5.2 | 2 | Verify that, when being stored in the application's backend, lookup secrets with less than 112 bits of entropy (19 random alphanumeric characters or 34… | ✅ | Recovery codes (60 bits) are stored as bcrypt hashes, each with its own salt (`auth/mfa.py`). Sets created before this change are salted SHA-256 until used or replaced. Email links and refresh tokens have 256 bits, so a standard hash is enough. |
 | V6.5.3 | 2 | Lookup secrets, out-of-band authentication code, and time-based one-time password seeds, are generated using a Cryptographically Secure Pseudorandom Number… | ✅ | TOTP seeds (160 bits) and recovery codes come from `secrets` (`auth/totp.py`, `auth/mfa.py`). |
 | V6.5.4 | 2 | Lookup secrets and out-of-band authentication codes have a minimum of 20 bits of entropy (typically 4 random alphanumeric characters or 6 random digits is… | ✅ | Recovery codes have 60 bits; links in emails use 256-bit tokens. |
 | V6.5.5 | 2 | Out-of-band authentication requests, codes, or tokens, as well as time-based one-time passwords (TOTPs) have a defined lifetime. Out of band requests must… | 🟨 | _withheld: open item_ |
