@@ -66,7 +66,7 @@ def test_dates_default_to_now():
 
 def test_action_defaults():
     action = Action(**ACTION)
-    assert action.repeat is False and action.notify is False and action.google is False
+    assert action.repeat is False and action.notify is False
     assert action.start_date is None and action.repeat_rule is None
 
 

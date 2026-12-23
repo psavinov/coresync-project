@@ -5,8 +5,7 @@ from freezegun import freeze_time
 from helpers import action_doc, body, items
 
 NEW_ACTION = {"goal_id": "g1", "value_id": "v1", "summary": "Run 5k", "type": "min",
-              "repeat": True, "repeat_rule": "weekly", "notify": True, "google": False,
-              "start_date": "2024-05-01T07:00:00", "end_date": "2024-08-01T08:00:00"}
+              "repeat": True, "repeat_rule": "weekly", "notify": True,               "start_date": "2024-05-01T07:00:00", "end_date": "2024-08-01T08:00:00"}
 
 
 # --------------------------------------------------------------------- actions

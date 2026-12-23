@@ -2568,11 +2568,6 @@ export interface components {
             /** Goal Id */
             goal_id: string;
             /**
-             * Google
-             * @default false
-             */
-            google?: boolean;
-            /**
              * Notify
              * @default false
              */
@@ -2685,11 +2680,6 @@ export interface components {
             end_date: string | null;
             /** Goal Id */
             goal_id: string;
-            /**
-             * Google
-             * @default false
-             */
-            google: boolean;
             /**
              * Last Modified Date
              * Format: date-time
@@ -8783,7 +8773,7 @@ export interface operations {
                     };
                 };
             };
-            /** @description Forbidden: `FEATURE_NOT_AVAILABLE`, `FORBIDDEN` */
+            /** @description Forbidden: `FORBIDDEN` */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -8791,7 +8781,7 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Error"] & {
                         /** @enum {unknown} */
-                        code?: "FEATURE_NOT_AVAILABLE" | "FORBIDDEN";
+                        code?: "FORBIDDEN";
                     };
                 };
             };
@@ -8898,7 +8888,7 @@ export interface operations {
                     };
                 };
             };
-            /** @description Forbidden: `FEATURE_NOT_AVAILABLE`, `FORBIDDEN` */
+            /** @description Forbidden: `FORBIDDEN` */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -8906,7 +8896,7 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Error"] & {
                         /** @enum {unknown} */
-                        code?: "FEATURE_NOT_AVAILABLE" | "FORBIDDEN";
+                        code?: "FORBIDDEN";
                     };
                 };
             };

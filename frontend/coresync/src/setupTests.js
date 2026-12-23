@@ -9,18 +9,11 @@ import { afterEach, beforeEach, vi } from 'vitest';
 // light stand-ins. Tests reach them via `import * as googleOAuth from '@react-oauth/google'`.
 vi.mock('@react-oauth/google', async () => {
   const React = await import('react');
-  const googleLoginTrigger = vi.fn();
   return {
     GoogleOAuthProvider: ({ children }) => React.createElement(React.Fragment, null, children),
     GoogleLogin: ({ onSuccess, onError, theme }) => React.createElement('div', { 'data-testid': 'google-login', 'data-theme': theme },
       React.createElement('button', { type: 'button', onClick: () => onSuccess({ credential: 'google-credential' }) }, 'Google success'),
       React.createElement('button', { type: 'button', onClick: () => onError() }, 'Google failure')),
-    // Plain function (not vi.fn) so `mockReset` doesn't wipe it.
-    useGoogleLogin: (options) => {
-      googleLoginTrigger.options = options;
-      return googleLoginTrigger;
-    },
-    __googleLoginTrigger: googleLoginTrigger,
   };
 });
 

@@ -50,8 +50,7 @@ def goal_doc(user_id="u1", _id="g1", value_id="v1", **overrides):
 def action_doc(user_id="u1", _id="a1", **overrides):
     doc = {
         "_id": _id, "user_id": user_id, "goal_id": "g1", "value_id": "v1",
-        "summary": "Do it", "repeat": False, "notify": True, "google": False,
-        "type": "min",
+        "summary": "Do it", "repeat": False, "notify": True,         "type": "min",
         "start_date": datetime.datetime(2024, 5, 10, 9, 0),
         "end_date": datetime.datetime(2024, 5, 10, 10, 0),
         "create_date": datetime.datetime(2024, 1, 1),

@@ -38,7 +38,7 @@ Values, goals and notes may reveal special categories of data (Art. 9 GDPR). The
 ## Who receives your data
 
 - **Service providers** who process data for us under contract: hosting and infrastructure, email delivery and, if used, file storage. They may only use it to provide their service to us.
-- **Google**, only when you choose it: Google Sign-in when you choose to sign in with Google, the Google Calendar option when you add an action to your calendar, and Google Maps on the contact section if you allow external media.
+- **Google**, only when you choose it: Google Sign-in when you choose to sign in with Google, and Google Maps on the contact section if you allow external media.
 - **Stripe** (Stripe Payments Europe, Ltd., Ireland), only if you buy a paid plan: it processes the payment and keeps the invoices. We send it your email address, name, language and an internal account number; you give it your payment details and billing address. Stripe is also a controller in its own right for fraud prevention and its legal duties as a payment institution; see [Stripe's privacy policy](https://stripe.com/privacy).
 - **Destinations you set up yourself:** webhooks and calendar feeds receive the data you chose to send there.
 - **Other community members**, only what your profile settings show.

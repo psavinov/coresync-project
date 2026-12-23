@@ -21,7 +21,7 @@ export const nextFullHour = (now = new Date()) => setMilliseconds(setSeconds(set
 /**
  * The create body for one suggestion (I-03.13): its summary and repeat rule, the goal's level, starting at the next
  * full hour. Repeating actions run for REPEAT_WEEKS weeks (the editor asks for an end date too); one-offs last
- * `duration_minutes` (or an hour). No reminder and no calendar entry: those stay a choice made in the editor.
+ * `duration_minutes` (or an hour). No reminder: that stays a choice made in the editor.
  */
 export function actionFromSuggestion(suggestion, goal, now = new Date()) {
   const start = nextFullHour(now);
@@ -35,7 +35,6 @@ export function actionFromSuggestion(suggestion, goal, now = new Date()) {
     repeat,
     ...(repeat ? { repeat_rule: normalizeRepeatRule(suggestion.repeat_rule) } : {}),
     notify: false,
-    google: false,
     start_date: toApiDateTime(start),
     end_date: toApiDateTime(end),
     template_id: suggestion.id,

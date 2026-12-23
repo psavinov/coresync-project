@@ -24,7 +24,6 @@ class Action(BaseMongoModel):
     summary: LongText = Field(..., min_length=1)
     repeat: bool = Field(default=False)
     notify: bool = Field(default=False)
-    google: bool = Field(default=False)
     type: ActionType = Field(...)
     # User's local wall-clock times (see util/time_util.py).
     start_date: Optional[datetime] = None

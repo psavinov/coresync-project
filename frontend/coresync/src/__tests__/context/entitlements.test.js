@@ -7,8 +7,8 @@ import { jsonResponse, PROFILE } from '../../test-utils';
 
 vi.mock('../../util/api/user.api');
 
-const FREE = { features: { 'actions.google_calendar': true, 'values.max': 10, 'social.chat': false }, roles: ['free'], plan: 'free', plan_name: 'Free' };
-const PREMIUM = { features: { 'actions.google_calendar': true, 'values.max': null, 'social.chat': true }, roles: ['premium', 'free'], plan: 'premium', plan_name: 'Premium' };
+const FREE = { features: { 'suggestions.actions': true, 'values.max': 10, 'social.chat': false }, roles: ['free'], plan: 'free', plan_name: 'Free' };
+const PREMIUM = { features: { 'suggestions.actions': true, 'values.max': null, 'social.chat': true }, roles: ['premium', 'free'], plan: 'premium', plan_name: 'Premium' };
 
 const wrapper = ({ children }) => <AuthProvider>{children}</AuthProvider>;
 const setup = () => renderHook(() => ({

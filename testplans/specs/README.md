@@ -68,7 +68,7 @@ before each wave.
   Stripe's page, Manage billing, test-clock renewals, VAT, reconciliation) are manual, on the dev stack with a sandbox key.
 - **AI isn't served on the E2E stack.** GOAL-022/025/026, PLN-010/011 and ADM-014 can't be fully verified there.
 - **Manual only:**
-  - Google sign-in and Calendar.
+  - Google sign-in.
   - PWA install (PWA-001 checks only the manifest) and PWA-003.
   - Screen readers (A11Y-005) and the full keyboard journey (A11Y-002).
   - How emails look in mail clients (NOT-012).

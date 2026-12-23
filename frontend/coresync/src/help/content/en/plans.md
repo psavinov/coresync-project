@@ -32,7 +32,7 @@ Everything in Advanced, plus:
 - **Unlimited contacts** and 30 invites a week.
 - **Webhooks** and integrations.
 
-On every plan you can add your actions to Google Calendar or subscribe to your private calendar feed (Settings › Account).
+On every plan you can see your actions in Google, Apple or Outlook Calendar through your private calendar feed (Settings › Account).
 
 ## Moving between plans
 

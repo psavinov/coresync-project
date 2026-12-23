@@ -149,7 +149,7 @@ def test_value_goal_action_creation_validates_template_links(db, client, headers
     assert g.status_code == 200 and g.get_json()["template_id"] == "family.weekly-dinner"
     assert client.post("/users/u1/goals", headers=headers, json={**goal, "template_id": "family.nope"}).status_code == 400
     action = {"goal_id": g.get_json()["_id"], "summary": "Plan", "type": "mid", "repeat": False, "notify": False,
-              "google": False, "start_date": "2024-05-10T09:00:00", "end_date": "2024-05-10T10:00:00",
+              "start_date": "2024-05-10T09:00:00", "end_date": "2024-05-10T10:00:00",
               "template_id": "family.weekly-dinner.plan-menu"}
     a = client.post("/users/u1/actions", headers=headers, json=action)
     assert a.status_code == 200 and a.get_json()["template_id"] == "family.weekly-dinner.plan-menu"

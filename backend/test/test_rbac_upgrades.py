@@ -17,7 +17,7 @@ def test_roles_carry_a_rank_and_migration_0033_ran(db):
     ("reports.compare", {"plan": "advanced", "plan_name": "Advanced"}),
     ("suggestions.ai", {"plan": "premium", "plan_name": "Premium"}),             # advanced doesn't have it
     ("values.max", {"plan": "advanced", "plan_name": "Advanced", "limit": 25}),
-    ("actions.google_calendar", None),                                           # already on
+    ("suggestions.actions", None),                                           # already on
     ("admin.access", None),                                                      # staff roles are never offered
 ])
 def test_hint_for_a_free_user(db, user, feature, expected):
@@ -42,7 +42,7 @@ def test_rank_orders_the_offer(db, user):
 def test_me_entitlements_lists_upgrades(client, user, headers):
     data = client.get("/me/entitlements", headers=headers).get_json()
     assert data["upgrades"]["reports.compare"] == {"plan": "advanced", "plan_name": "Advanced"}
-    assert "actions.google_calendar" not in data["upgrades"]
+    assert "suggestions.actions" not in data["upgrades"]
 
 
 def test_limit_reached_body_carries_the_hint(client, db, user, headers):

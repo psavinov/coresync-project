@@ -5,7 +5,7 @@
  * ("2024-05-10T09:30:00", see backend util/time_util.py); they are parsed as
  * local time and formatted back the same way.
  */
-import { addDays, addHours, format, formatISO, isValid, parseISO, set } from 'date-fns';
+import { addDays, addHours, format, isValid, parseISO, set } from 'date-fns';
 import { enUS, es, ru } from 'date-fns/locale';
 import { activeLanguage } from '../i18n';
 
@@ -84,12 +84,4 @@ export function atTime(value, time) {
 export const tomorrow = () => addDays(new Date(), 1);
 
 export const plusHours = (value, hours) => addHours(toDate(value), hours);
-
-/** ISO-8601 with the local offset, e.g. "2024-05-10T09:30:00+02:00" (Google Calendar dateTime). */
-export const toOffsetIso = (value) => formatISO(toDate(value));
-
-/** RFC 5545 UTC basic format, e.g. "20240520T073000Z" (RRULE UNTIL). */
-export function toUtcBasic(value) {
-  return toDate(value).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-}
 

@@ -108,8 +108,7 @@ def test_nothing_new_under_archived_items(client, db, headers):
     client.post("/users/u1/goals/g1/archive", headers=headers)
     goal = {"title": "Sub", "weight": 2, "value_id": "v1", "parent_goal_id": "g1"}
     assert client.post("/users/u1/goals", headers=headers, json=goal).status_code == 404
-    action = {"goal_id": "g1", "summary": "x", "type": "min", "repeat": False, "notify": False, "google": False,
-              "start_date": "2024-05-10T09:00:00", "end_date": "2024-05-10T10:00:00"}
+    action = {"goal_id": "g1", "summary": "x", "type": "min", "repeat": False, "notify": False,               "start_date": "2024-05-10T09:00:00", "end_date": "2024-05-10T10:00:00"}
     assert client.post("/users/u1/actions", headers=headers, json=action).status_code == 404
     client.post("/users/u1/values/v2/archive", headers=headers)
     assert client.post("/users/u1/goals", headers=headers, json={"title": "G", "weight": 2, "value_id": "v2"}).status_code == 404

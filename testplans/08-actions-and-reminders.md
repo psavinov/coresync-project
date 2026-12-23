@@ -75,17 +75,11 @@ Actions live on a goal's page (`/app/goals/<id>`), at a target level: Minimum, T
 - Expected: "Stop these reminders?" dialog; after confirming "Reminders for "<action>" are off." No further reminder
   emails.
 
-### ACT-015 · Add to Google Calendar
+### ACT-015 · No Google Calendar option (retired; ACT-016 is gone)
 - User: a Google-connected account (any plan)
-- Steps: 1. Add action › "More options" › tick "Add to my Google Calendar" › choose a calendar › Save.
-- Expected: The Google consent pop-up appears the first time. "Action added to your Google Calendar." The event is in
-  that calendar.
-
-### ACT-016 · Google Calendar list fails
-- User: any account, with Google blocked in DevTools
-- Steps: 1. "More options" › tick "Add to my Google Calendar".
-- Expected: "We couldn't load your Google calendars. Please try again later." Saving the action still works without
-  the calendar.
+- Steps: 1. Add action › open "More options".
+- Expected: There is no "Add to my Google Calendar" and no Google pop-up. Actions reach a calendar through the private
+  link in Settings › Account (see 13-settings-account-security).
 
 ### ACT-017 · Suggested actions
 - User: Free (every plan has them) (goal from a catalogue value, e.g. Health)

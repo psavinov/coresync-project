@@ -43,7 +43,6 @@ FEATURES = {
     # planning
     "values.max":                     {"type": "limit", "default": 10},
     "goals.max_per_value":            {"type": "limit", "default": None},
-    "actions.google_calendar":        {"type": "bool",  "default": True},
     # integrations (plan 15)
     "integrations.webhooks":          {"type": "bool",  "default": False},   # I-15.13: Premium
     # staff
@@ -66,7 +65,6 @@ LABELS = {
     "ai.coaching": "AI coaching on Today",
     "social.enabled": "Sharing with friends",
     "social.chat": "Chat",
-    "actions.google_calendar": "Google Calendar export",
     "integrations.webhooks": "Webhooks",
 }
 

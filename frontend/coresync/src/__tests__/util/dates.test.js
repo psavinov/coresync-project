@@ -1,7 +1,7 @@
 import {
   actionTimes,
   atTime, formatDisplayDate, formatDisplayDateTime, formatIsoDay, plusHours, timeOf, toApiDate, toApiDateTime,
-  toDate, toOffsetIso, toUtcBasic, tomorrow,
+  toDate, tomorrow,
 } from '../../util/dates';
 
 describe('util/dates (date-fns, FE-19)', () => {
@@ -50,13 +50,6 @@ describe('util/dates (date-fns, FE-19)', () => {
     expect(tomorrow().getDate()).toBe(new Date(Date.now() + 86400000).getDate());
   });
 
-  test('toOffsetIso and toUtcBasic', () => {
-    const d = new Date(2024, 4, 20, 9, 30);
-    expect(new Date(toOffsetIso(d)).getTime()).toBe(d.getTime());
-    expect(toOffsetIso(d)).toMatch(/^2024-05-20T09:30:00([+-]\d\d:\d\d|Z)$/);
-    expect(toUtcBasic(d)).toBe(d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''));
-    expect(toUtcBasic(d)).toMatch(/^\d{8}T\d{6}Z$/);
-  });
 });
 
 test('[B-069] actionTimes: start–end for a repeating action, start for a one-off, nothing without a start', () => {

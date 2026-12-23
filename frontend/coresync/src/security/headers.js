@@ -8,8 +8,7 @@
  * uses its "external" build (stylesheet + worker file, no injected <style>, no blob: worker).
  *
  * Third parties, each tied to a feature:
- *  - Google Identity Services (sign-in, calendar token): script, style, frames and fetches under accounts.google.com/gsi/
- *  - Google Calendar API (ActionEditor): fetch www.googleapis.com
+ *  - Google Identity Services (sign-in): script, style, frames and fetches under accounts.google.com/gsi/
  *  - Google Maps embed on the landing contact block (B-016, kept by owner decision until I-13.04 consent)
  *  - Avatars (I-05.12): pictures load from the API (signed /api/v1/avatars/ URLs); with S3 storage the API redirects to
  *    the bucket's public endpoint (`storageUrl`, REACT_APP_STORAGE_SERVER), which uploads are also PUT to
@@ -43,7 +42,7 @@ export function cspDirectives({ apiUrl = '', eventsUrl = '', storageUrl = '' } =
     'style-src': ["'self'", `${GSI}style`],
     'img-src': ["'self'", 'data:', ...images],
     'font-src': ["'self'"],
-    'connect-src': ["'self'", ...backends, GSI, 'https://www.googleapis.com'],
+    'connect-src': ["'self'", ...backends, GSI],
     'frame-src': [GSI, 'https://www.google.com/maps/embed'],
     'worker-src': ["'self'"],
     'manifest-src': ["'self'"],

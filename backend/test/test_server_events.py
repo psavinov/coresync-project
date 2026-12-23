@@ -74,7 +74,7 @@ def test_goal_created_and_achieved_once(client, db, headers):
 def test_action_created(client, db, headers, repeat, rule, expected):
     db.goals.insert_one(goal_doc())
     payload = {"goal_id": "g1", "summary": "Run 5k", "type": "mid", "repeat": repeat, "notify": False,
-               "google": False, "start_date": "2024-05-01T07:00:00", "end_date": "2024-08-01T08:00:00"}
+               "start_date": "2024-05-01T07:00:00", "end_date": "2024-08-01T08:00:00"}
     if rule:
         payload["repeat_rule"] = rule
     data = body(client.post("/users/u1/actions", headers=headers, json=payload))

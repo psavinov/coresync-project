@@ -38,7 +38,7 @@ Los valores, objetivos y notas pueden revelar categorías especiales de datos (a
 ## Quién recibe tus datos
 
 - **Proveedores de servicios** que tratan datos por encargo nuestro, con contrato: alojamiento e infraestructura, envío de emails y, si se usa, almacenamiento de archivos. Solo pueden usarlos para prestarnos su servicio.
-- **Google**, solo cuando tú lo eliges: el inicio de sesión con Google si eliges entrar con Google, Google Calendar si añades una acción a tu calendario, y Google Maps en la sección de contacto si permites el contenido externo.
+- **Google**, solo cuando tú lo eliges: el inicio de sesión con Google si eliges entrar con Google, y Google Maps en la sección de contacto si permites el contenido externo.
 - **Stripe** (Stripe Payments Europe, Ltd., Irlanda), solo si compras un plan de pago: procesa el pago y guarda las facturas. Le enviamos tu email, tu nombre, tu idioma y un número interno de cuenta; tú le das tus datos de pago y tu dirección de facturación. Stripe es además responsable por su cuenta para la prevención del fraude y sus obligaciones legales como entidad de pago; consulta la [política de privacidad de Stripe](https://stripe.com/es/privacy).
 - **Destinos que tú mismo configuras:** los webhooks y los calendarios suscritos reciben los datos que decidiste enviar allí.
 - **Otros miembros de la comunidad**, solo lo que muestran los ajustes de tu perfil.

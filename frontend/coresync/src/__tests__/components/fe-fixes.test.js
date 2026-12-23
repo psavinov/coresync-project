@@ -9,7 +9,7 @@ import { useAuth } from '../../context/AuthContext';
 import * as inboxApi from '../../util/api/inbox.api';
 import { clickable } from '../../util/a11y';
 import { getContrastColor, normalizeHex, rgbToHex } from '../../util/colorUtil';
-import { normalizeRepeatRule, RECURRENCE_RULES } from '../../canvas/repeatRules';
+import { normalizeRepeatRule, REPEAT_RULES } from '../../canvas/repeatRules';
 import { EDITABLE_FIELDS } from '../../components/Settings';
 import { PROFILE } from '../../test-utils';
 
@@ -138,7 +138,7 @@ describe('small helpers', () => {
   });
 
   test('recurrence rules use the backend names, legacy spellings are mapped', () => {
-    expect(Object.keys(RECURRENCE_RULES)).toEqual(['daily', 'weekly', 'bi-weekly', 'monthly', 'yearly']);
+    expect(REPEAT_RULES).toEqual(['daily', 'weekly', 'bi-weekly', 'monthly', 'yearly']);
     expect(normalizeRepeatRule('biWeekly')).toBe('bi-weekly');
     expect(normalizeRepeatRule('biweekly')).toBe('bi-weekly');
     expect(normalizeRepeatRule('nonsense')).toBe('daily');

@@ -1,4 +1,4 @@
-"""Tier rules on existing features (I-07.07): `values.max` on create/restore, `actions.google_calendar`."""
+"""Tier rules on existing features (I-07.07): `values.max` on create/restore, the retired Google export."""
 import datetime
 
 import pytest
@@ -6,7 +6,6 @@ import pytest
 from helpers import body, goal_doc, value_doc
 from rbac import seed, service
 from rbac.assignments import grant
-from rbac.service import bump_global_version
 
 NEW_ACTION = {"goal_id": "g1", "value_id": "v1", "summary": "Run 5k", "type": "min", "repeat": False,
               "notify": False, "google": True, "start_date": "2024-05-01T07:00:00"}
@@ -66,18 +65,24 @@ def test_paid_tier_has_a_higher_limit(client, db, user, headers):
     assert client.post("/users/u1/values", headers=headers, json=_value("Eleventh")).status_code == 200
 
 
-def test_google_calendar_needs_the_entitlement(client, db, headers):
+def test_google_export_is_gone_but_old_clients_still_work(client, db, headers):
+    """I-15.15: `google` in a create body is ignored, not refused."""
     db.goals.insert_one(goal_doc())
-    assert client.post("/users/u1/actions", headers=headers, json=NEW_ACTION).status_code == 200   # on for free
-
-    features = db.roles.find_one({"_id": "free"})["features"]
-    features["actions.google_calendar"] = {"enabled": False}
-    db.roles.update_one({"_id": "free"}, {"$set": {"features": features}})
-    bump_global_version(db)
-
     res = client.post("/users/u1/actions", headers=headers, json=NEW_ACTION)
-    assert res.status_code == 403
-    assert res.get_json()["code"] == "FEATURE_NOT_AVAILABLE" and res.get_json()["feature"] == "actions.google_calendar"
+    assert res.status_code == 200 and "google" not in body(res)
     batch = client.post("/users/u1/actions/batch", headers=headers, json={"actions": [NEW_ACTION]})
-    assert batch.status_code == 403
-    assert body(client.post("/users/u1/actions", headers=headers, json={**NEW_ACTION, "google": False}))["google"] is False
+    assert batch.status_code == 200
+    assert db.actions.count_documents({"google": {"$exists": True}}) == 0
+
+
+def test_migration_0069_retires_the_feature_and_the_flag(db):
+    from importlib import import_module
+    migration = import_module("migrations.versions.0069_retire_google_export")
+    features = {**db.roles.find_one({"_id": "free"})["features"], "actions.google_calendar": {"enabled": True}}
+    db.roles.update_one({"_id": "free"}, {"$set": {"features": features, "updated_by": "admin1"}})   # admin-edited role
+    db.actions.insert_one({"_id": "old", "user_id": "u1", "google": True})
+    for _ in range(2):
+        migration.up(db)
+        assert "actions.google_calendar" not in db.roles.find_one({"_id": "free"})["features"]
+        assert "google" not in db.actions.find_one({"_id": "old"})
+    migration.down(db)

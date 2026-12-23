@@ -17,7 +17,6 @@ from decorator.token_required import token_required
 from util.archive import ACTIVE, list_query, restore_group
 from util.concurrency import after_update, etag, guarded_update
 from util.change_log import record_changes, record_lifecycle
-from rbac.decorators import require_enabled
 from suggestions.links import template_problem
 from util.pagination import everything, legacy_request, paginate, wants_all
 from util.http import PROTECTED_CREATE_FIELDS, body_id, create_body, error, json_body, not_found
@@ -50,8 +49,6 @@ def _prepare_action(user_id, action_json):
     action_json["value_id"] = goal["value_id"]
 
     action = Action(**action_json)
-    if action.google:
-        require_enabled("actions.google_calendar")                        # I-07.07: 403 FEATURE_NOT_AVAILABLE
     problem = template_problem(get_db(), "action", action.template_id)   # I-03.05
     return (None, problem) if problem else (action, None)
 

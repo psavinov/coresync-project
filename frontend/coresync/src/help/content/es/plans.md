@@ -32,7 +32,7 @@ Todo lo del plan Avanzado, y además:
 - **Contactos ilimitados** y 30 invitaciones a la semana.
 - **Webhooks** e integraciones.
 
-En cualquier plan puedes añadir tus acciones a Google Calendar o suscribirte a tu enlace privado de calendario (Ajustes › Cuenta).
+En cualquier plan puedes ver tus acciones en Google Calendar, Apple Calendar u Outlook con tu enlace privado de calendario (Ajustes › Cuenta).
 
 ## Cambiar de plan
 

@@ -3,52 +3,24 @@ import Modal from 'react-bootstrap/Modal';
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
 import { useAuth } from "../context/AuthContext";
-import { useEntitlement } from "../context/useEntitlement";
-import { useGoogleLogin } from '@react-oauth/google';
-import WithGoogle, { googleClientId } from '../components/common/WithGoogle';
 import { Row, Col } from "react-bootstrap";
 import DateField from "../components/common/DateField";
-import { addWeeks, isAfter } from "date-fns";
-import { atTime, plusHours, timeOf, TIMEZONE, toApiDateTime, toDate, toOffsetIso, toUtcBasic } from "../util/dates";
-import { CORESYNC_URL } from "../util/constants/common";
+import { addWeeks } from "date-fns";
+import { atTime, plusHours, timeOf, toApiDateTime, toDate } from "../util/dates";
 import EditorSurface from "../components/common/EditorSurface";
 import FieldHelp from "../components/common/FieldHelp";
 import { ErrorSummary, FieldError, useFieldErrors } from "../components/common/FormErrors";
 import { useTranslation } from "react-i18next";
 import LoadingOverlay from '../components/common/LoadingOverlay';
 import DismissibleError from '../components/common/DismissibleError';
-import { useToast } from '../components/feedback/FeedbackProvider';
 import Combobox from '../components/common/Combobox';
 import { activeLanguage } from '../i18n';
 import { sendSuggestionEvents, suggestionEvents } from '../util/api/suggestions.api';
 import { groupByLevel, REPEAT_WEEKS, useActionSuggestions } from './ActionSuggestions';
-import { normalizeRepeatRule, RECURRENCE_RULES } from './repeatRules';
-import { addGoogleCalendarEvent, getGoogleCalendars } from '../util/googleCalendar';
+import { normalizeRepeatRule, REPEAT_RULES } from './repeatRules';
 import AppButton from '../components/common/Button';
 import MoreOptions from "../components/common/MoreOptions";
 import Chip from "../components/common/Chip";
-
-const CALENDAR_SCOPE = 'https://www.googleapis.com/auth/calendar https://www.googleapis.com/auth/calendar.events';
-
-/**
- * Asks Google for a calendar token once, when mounted. Rendered only when a client id is configured and the user
- * ticked "Add to my Google Calendar", so Google's library never initialises without one (B-004).
- */
-function GoogleTokenRequest({ onToken, onError }) {
-  const login = useGoogleLogin({
-    flow: 'implicit',
-    scope: CALENDAR_SCOPE,
-    onSuccess: (tokenResponse) => onToken(tokenResponse.access_token),
-    onError,
-  });
-  const asked = useRef(false);
-  useEffect(() => {
-    if (asked.current) return;
-    asked.current = true;
-    login();
-  }, [login]);
-  return null;
-}
 
 /** The next full hour from `now` (14:20 → 15:00; 23:30 → 00:00 tomorrow). */
 export function nextFullHour(now = new Date()) {
@@ -103,13 +75,9 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
   onSaved }) {
   const { profile } = useAuth();
   const { t } = useTranslation('canvas');
-  const toast = useToast();
 
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [accessToken, setAccessToken] = useState("");
-  const [googleCalendars, setGoogleCalendars] = useState([]);
-  const [calendarId, setCalendarId] = useState(null);
   const [sendNotification, setSendNotification] = useState(action ? action.notify : false);
   const [initial] = useState(() => initialState({ action, draft, initialRepeatRule, goal, type }));
   const fromDraft = !action && draft ? initial : null;
@@ -137,7 +105,6 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
   const [startTime, setStartTimeState] = useState(timeOf(startDate));
   const setStartTime = (next) => { edited('time'); setStartTimeState(next); };
   const [endTime, setEndTime] = useState(timeOf(endDate || startDate));
-  const [addToGoogleCalendar, setAddToGoogleCalendar] = useState(action ? action.google : false);
 
   // I-03.13 / I-04.18: a new action's summary suggests ideas for this level (the others when it has none).
   const [ideas] = useActionSuggestions(action ? null : goal._id);
@@ -194,7 +161,6 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
       repeat,
       type,
       notify: sendNotification,
-      google: addToGoogleCalendar,
       start_date: toApiDateTime(currentStartDate),
       end_date: toApiDateTime(currentEndDate)
     };
@@ -211,59 +177,8 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
         sendSuggestionEvents(profile._id, profile.token,
           [{ kind: 'action', event: 'accepted', template_id: templateId, lang: activeLanguage() }]);
       }
-      if (addToGoogleCalendar && !action) {
-        // Each occurrence runs from the start time to the end time (or one hour).
-        let occurrenceEnd = atTime(currentStartDate, endTime);
-        if (!repeat || !isAfter(occurrenceEnd, currentStartDate)) {
-          occurrenceEnd = plusHours(currentStartDate, 1);
-        }
-        const event = {
-          summary,
-          description: `${value.title} › ${goal.title}`,
-          start: {
-            dateTime: toOffsetIso(currentStartDate),
-            timeZone: TIMEZONE
-          },
-          end: {
-            dateTime: toOffsetIso(occurrenceEnd),
-            timeZone: TIMEZONE
-          },
-          // UNTIL must be UTC when it carries a Z suffix (FE-02).
-          recurrence: repeat ? [`${RECURRENCE_RULES[repeatRule].rrule};UNTIL=${toUtcBasic(currentEndDate)}`] : [],
-          attendees: [
-            {email: profile.email}
-          ],
-          reminders: {
-            useDefault: false,
-            overrides: [
-              {method: "email", minutes: 30},
-              {method: "popup", minutes: 10}
-            ]
-          },
-          status: "confirmed",
-          source: {
-            title: "CoreSync",
-            url: CORESYNC_URL
-          }
-        };
-
-        addGoogleCalendarEvent(
-          accessToken, calendarId, event, sendNotification,
-          () => {
-            toast.success(t('action.editor.google_added'));
-            setLoading(false);
-            setOpen(false);
-          },
-          () => {
-            toast.warning(t('action.editor.google_partial'));
-            setLoading(false);
-            setOpen(false);
-          }
-        );
-      } else {
-        setLoading(false);
-        setOpen(false);
-      }
+      setLoading(false);
+      setOpen(false);
     };
 
     const saved = (count) => () => {
@@ -296,22 +211,6 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
       });
     }
   };
-
-  // I-07.07/12: the plan may not include calendar export; an existing action still shows its (read-only) switch.
-  const calendarAllowed = useEntitlement('actions.google_calendar') !== false;
-  const googleEnabled = !!googleClientId() && (calendarAllowed || !!action);
-  const onGoogleToken = (token) => {
-      setLoading(true);
-      setAccessToken(token);
-      getGoogleCalendars(token, (calendars) => {
-        setGoogleCalendars(calendars);
-        setLoading(false);
-      }, () => {
-        setLoading(false);
-        setErrorMessage(t('action.editor.google_list_failed'));
-      });
-  };
-  const onGoogleError = () => setErrorMessage(t('action.editor.google_list_failed'));
 
   useEffect(() => {
     if (!repeat) {
@@ -395,7 +294,7 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
                   <>
                     <Form.Label htmlFor="repeat-rule" className="mt-2 mb-1">{t('action.editor.repeat')}</Form.Label>
                     <Form.Select id="repeat-rule" value={repeatRule} onChange={(event) => setRepeatRule(event.target.value)}>
-                      {Object.keys(RECURRENCE_RULES).map((id) => (
+                      {REPEAT_RULES.map((id) => (
                         <option key={id} value={id}>{t(`action.repeat.${id}`)}</option>
                       ))}
                     </Form.Select>
@@ -426,39 +325,6 @@ function ActionEditor({value, goal, setOpen, type, addAction, updateAction, acti
               </Col>
             </Row>
             <MoreOptions name="action-editor" summary={t(sendNotification ? 'action.editor.more_on' : 'action.editor.more_off')}>
-              {googleEnabled && !action && addToGoogleCalendar && !accessToken && (
-                <WithGoogle><GoogleTokenRequest onToken={onGoogleToken} onError={onGoogleError} /></WithGoogle>
-              )}
-              {googleEnabled && (
-              <Row className="text-justify mt-2 mb-2">
-                <Col>
-                  <Form.Check // prettier-ignore
-                    type="checkbox"
-                    id="gcal-switch"
-                    className=""
-                    checked={addToGoogleCalendar}
-                    label={t('action.editor.google')}
-                    onChange={(event) => setAddToGoogleCalendar(event.target.checked)}
-                    disabled={!!action}
-                  />
-                </Col>
-              </Row>
-              )}
-
-              {addToGoogleCalendar && accessToken && googleCalendars.length > 0 && (
-                <Row>
-                  <Col>
-                    <Form.Label htmlFor="google-calendar" className="mb-1">{t('action.editor.google_calendar')}</Form.Label>
-                    <Form.Select id="google-calendar" onChange={(event) => setCalendarId(event.target.value)}>
-                      <option value="">{t('action.editor.google_calendar_placeholder')}</option>
-                      {googleCalendars.map((calendar) => (
-                        <option key={calendar.id} value={calendar.id}>{calendar.name}</option>
-                      ))}
-                    </Form.Select>
-                  </Col>
-                </Row>
-              )}
-
               <Row>
                 <Col className="text-justify">
                   <Form.Check // prettier-ignore

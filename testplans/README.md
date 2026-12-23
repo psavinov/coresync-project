@@ -89,7 +89,7 @@ test accounts get their plan from an admin.
 | [05-today.md](05-today.md) | Today page: check-ins, streak, next steps, offline check-ins |
 | [06-values.md](06-values.md) | Values grid, catalogue, custom values, colours, order, sidebar |
 | [07-goals.md](07-goals.md) | Goal tree, goal editor, targets, deadlines, sub-goals, inspiration, AI goal drafts |
-| [08-actions-and-reminders.md](08-actions-and-reminders.md) | Actions, repeats, Google Calendar, suggested actions, targets ladder, reminders |
+| [08-actions-and-reminders.md](08-actions-and-reminders.md) | Actions, repeats, suggested actions, targets ladder, reminders |
 | [09-map.md](09-map.md) | Map of values and goals |
 | [10-report-and-review.md](10-report-and-review.md) | Report, explanations, PDF, weekly review, history, compare, AI weekly recap |
 | [11-settings-profile.md](11-settings-profile.md) | Settings › Profile: name, email change, date of birth, news, picture |

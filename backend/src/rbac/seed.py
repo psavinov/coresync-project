@@ -31,7 +31,7 @@ def _tier(values_max, snapshots, age_days, requests, invites, contacts, *, paid,
           match_pages=3, ai_requests=3):
     features = {
         **_on("reports.enabled", "suggestions.values", "suggestions.goals", "social.enabled",
-              "actions.google_calendar", "suggestions.actions", "social.chat",   # beta (2026-12-15): on every plan
+              "suggestions.actions", "social.chat",   # beta (2026-12-15): on every plan
               "reports.simulator"),   # RP-04: on every plan during the beta, until RI-002 decides
         **(_on if paid else _off)("reports.auto_weekly", "reports.compare",
                                   "ai.coaching"),     # I-16.13/14 (2026-12-21): Advanced and Premium
