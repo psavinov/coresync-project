@@ -1,6 +1,33 @@
 {
  "components": {
   "schemas": {
+   "AccountPause": {
+    "properties": {
+     "from": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "title": "From",
+      "type": "string"
+     },
+     "until": {
+      "anyOf": [
+       {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Until"
+     }
+    },
+    "required": [
+     "from"
+    ],
+    "title": "AccountPause",
+    "type": "object"
+   },
    "ActionCreate": {
     "example": {
      "goal_id": "066de609",
@@ -21,6 +48,20 @@
       "default": null,
       "title": "Archived At"
      },
+     "duration_minutes": {
+      "anyOf": [
+       {
+        "maximum": 1440,
+        "minimum": 1,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Duration Minutes"
+     },
      "end_date": {
       "anyOf": [
        {
@@ -35,18 +76,28 @@
       "title": "End Date"
      },
      "goal_id": {
-      "title": "Goal Id",
-      "type": "string"
-     },
-     "google": {
-      "default": false,
-      "title": "Google",
-      "type": "boolean"
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Goal Id"
      },
      "notify": {
       "default": false,
       "title": "Notify",
       "type": "boolean"
+     },
+     "progress_amount": {
+      "default": 1,
+      "exclusiveMinimum": 0,
+      "maximum": 1000000,
+      "title": "Progress Amount",
+      "type": "number"
      },
      "repeat": {
       "default": false,
@@ -117,10 +168,26 @@
      "value_id": {
       "title": "Value Id",
       "type": "string"
+     },
+     "weekdays": {
+      "anyOf": [
+       {
+        "items": {
+         "maximum": 6,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Weekdays"
      }
     },
     "required": [
-     "goal_id",
      "value_id",
      "summary",
      "type"
@@ -138,14 +205,27 @@
       "title": "Action Id",
       "type": "string"
      },
+     "amount": {
+      "default": 1,
+      "title": "Amount",
+      "type": "number"
+     },
      "created_at": {
       "format": "date-time",
       "title": "Created At",
       "type": "string"
      },
      "goal_id": {
-      "title": "Goal Id",
-      "type": "string"
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Goal Id"
      },
      "note": {
       "anyOf": [
@@ -164,6 +244,58 @@
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
       "title": "Occurrence Date",
       "type": "string"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "enum": [
+         "time",
+         "energy",
+         "forgot",
+         "plans_changed",
+         "motivation",
+         "other"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Reason"
+     },
+     "reason_inferred": {
+      "anyOf": [
+       {
+        "enum": [
+         "time",
+         "energy",
+         "forgot",
+         "plans_changed",
+         "motivation",
+         "other"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Reason Inferred"
+     },
+     "reason_score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Reason Score"
      },
      "status": {
       "enum": [
@@ -190,10 +322,14 @@
     "required": [
      "_id",
      "action_id",
+     "amount",
      "created_at",
      "goal_id",
      "note",
      "occurrence_date",
+     "reason",
+     "reason_inferred",
+     "reason_score",
      "status",
      "updated_at",
      "user_id",
@@ -231,6 +367,20 @@
       "title": "Create Date",
       "type": "string"
      },
+     "duration_minutes": {
+      "anyOf": [
+       {
+        "maximum": 1440,
+        "minimum": 1,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Duration Minutes"
+     },
      "end_date": {
       "anyOf": [
        {
@@ -245,13 +395,16 @@
       "title": "End Date"
      },
      "goal_id": {
-      "title": "Goal Id",
-      "type": "string"
-     },
-     "google": {
-      "default": false,
-      "title": "Google",
-      "type": "boolean"
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Goal Id"
      },
      "last_modified_date": {
       "format": "date-time",
@@ -262,6 +415,20 @@
       "default": false,
       "title": "Notify",
       "type": "boolean"
+     },
+     "pauses": {
+      "items": {
+       "$ref": "#/components/schemas/Pause"
+      },
+      "title": "Pauses",
+      "type": "array"
+     },
+     "progress_amount": {
+      "default": 1,
+      "exclusiveMinimum": 0,
+      "maximum": 1000000,
+      "title": "Progress Amount",
+      "type": "number"
      },
      "repeat": {
       "default": false,
@@ -342,17 +509,36 @@
       "minimum": 0,
       "title": "Version",
       "type": "integer"
+     },
+     "weekdays": {
+      "anyOf": [
+       {
+        "items": {
+         "maximum": 6,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Weekdays"
      }
     },
     "required": [
      "_id",
      "archived_at",
      "create_date",
+     "duration_minutes",
      "end_date",
      "goal_id",
-     "google",
      "last_modified_date",
      "notify",
+     "pauses",
+     "progress_amount",
      "repeat",
      "repeat_rule",
      "start_date",
@@ -361,13 +547,28 @@
      "type",
      "user_id",
      "value_id",
-     "version"
+     "version",
+     "weekdays"
     ],
     "title": "ActionResponse",
     "type": "object"
    },
    "ActionUpdate": {
     "properties": {
+     "duration_minutes": {
+      "anyOf": [
+       {
+        "maximum": 1440,
+        "minimum": 1,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Duration Minutes"
+     },
      "end_date": {
       "anyOf": [
        {
@@ -392,6 +593,20 @@
       ],
       "default": null,
       "title": "Notify"
+     },
+     "progress_amount": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "maximum": 1000000,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Progress Amount"
      },
      "repeat": {
       "anyOf": [
@@ -467,6 +682,23 @@
       ],
       "default": null,
       "title": "Type"
+     },
+     "weekdays": {
+      "anyOf": [
+       {
+        "items": {
+         "maximum": 6,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Weekdays"
      }
     },
     "title": "ActionUpdate",
@@ -486,6 +718,65 @@
      "user_ref"
     ],
     "title": "BlockIn",
+    "type": "object"
+   },
+   "CheckoutRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "coupon": {
+      "anyOf": [
+       {
+        "maxLength": 64,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Coupon"
+     },
+     "currency": {
+      "anyOf": [
+       {
+        "enum": [
+         "eur",
+         "usd"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Currency"
+     },
+     "immediate_start": {
+      "default": false,
+      "title": "Immediate Start",
+      "type": "boolean"
+     },
+     "interval": {
+      "enum": [
+       "month",
+       "year"
+      ],
+      "title": "Interval",
+      "type": "string"
+     },
+     "plan": {
+      "const": "premium",
+      "title": "Plan",
+      "type": "string"
+     }
+    },
+    "required": [
+     "plan",
+     "interval"
+    ],
+    "title": "CheckoutRequest",
     "type": "object"
    },
    "ClientError": {
@@ -688,6 +979,17 @@
       "default": null,
       "title": "App Version"
      },
+     "keys": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SubscriptionKeys"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
      "locale": {
       "anyOf": [
        {
@@ -705,7 +1007,8 @@
      "platform": {
       "enum": [
        "ios",
-       "android"
+       "android",
+       "web"
       ],
       "title": "Platform",
       "type": "string"
@@ -860,6 +1163,17 @@
       "default": null,
       "title": "Max"
      },
+     "measure": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Measure"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
      "mid": {
       "anyOf": [
        {
@@ -897,6 +1211,19 @@
       ],
       "default": null,
       "title": "Parent Goal Id"
+     },
+     "position": {
+      "anyOf": [
+       {
+        "minimum": 0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Position"
      },
      "reached": {
       "anyOf": [
@@ -1039,6 +1366,17 @@
       "default": null,
       "title": "Max"
      },
+     "measure": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Measure"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
      "mid": {
       "anyOf": [
        {
@@ -1076,6 +1414,19 @@
       ],
       "default": null,
       "title": "Parent Goal Id"
+     },
+     "position": {
+      "anyOf": [
+       {
+        "minimum": 0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Position"
      },
      "reached": {
       "anyOf": [
@@ -1156,9 +1507,11 @@
      "deadline",
      "last_modified_date",
      "max",
+     "measure",
      "mid",
      "min",
      "parent_goal_id",
+     "position",
      "reached",
      "reached_at",
      "template_id",
@@ -1210,6 +1563,17 @@
       ],
       "default": null,
       "title": "Max"
+     },
+     "measure": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Measure"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
      },
      "mid": {
       "anyOf": [
@@ -1372,6 +1736,65 @@
      "candidate_ref"
     ],
     "title": "InviteIn",
+    "type": "object"
+   },
+   "Measure": {
+    "description": "The target levels as numbers of one unit (\"20 runs\"), see util/goal_measure.py (I-04.33).",
+    "properties": {
+     "max": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "maximum": 1000000,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Max"
+     },
+     "mid": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "maximum": 1000000,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Mid"
+     },
+     "min": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "maximum": 1000000,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Min"
+     },
+     "unit": {
+      "maxLength": 30,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+      "title": "Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "unit"
+    ],
+    "title": "Measure",
     "type": "object"
    },
    "MessageIn": {
@@ -1564,6 +1987,44 @@
     "required": [
      "items"
     ],
+    "type": "object"
+   },
+   "Pause": {
+    "description": "Local days on which the action isn't due: `from` (inclusive) up to `until`, the first active day again\n(missing: until resumed). Written by the server only.",
+    "properties": {
+     "from": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "title": "From",
+      "type": "string"
+     },
+     "source": {
+      "default": "action",
+      "enum": [
+       "action",
+       "account",
+       "renew"
+      ],
+      "title": "Source",
+      "type": "string"
+     },
+     "until": {
+      "anyOf": [
+       {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Until"
+     }
+    },
+    "required": [
+     "from"
+    ],
+    "title": "Pause",
     "type": "object"
    },
    "Profile": {
@@ -1992,6 +2453,33 @@
     "title": "ProfilePatch",
     "type": "object"
    },
+   "QuickAddRequest": {
+    "properties": {
+     "lang": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Lang"
+     },
+     "text": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "title": "QuickAddRequest",
+    "type": "object"
+   },
    "ReportIn": {
     "additionalProperties": false,
     "properties": {
@@ -2309,6 +2797,28 @@
     "title": "SocialPrefs",
     "type": "object"
    },
+   "SubscriptionKeys": {
+    "additionalProperties": false,
+    "description": "`PushSubscription.toJSON().keys`.",
+    "properties": {
+     "auth": {
+      "maxLength": 40,
+      "title": "Auth",
+      "type": "string"
+     },
+     "p256dh": {
+      "maxLength": 100,
+      "title": "P256Dh",
+      "type": "string"
+     }
+    },
+    "required": [
+     "p256dh",
+     "auth"
+    ],
+    "title": "SubscriptionKeys",
+    "type": "object"
+   },
    "User": {
     "example": {
      "_id": "066de609-b04a-4b30-b46c-32537c7f1f6e",
@@ -2454,6 +2964,17 @@
       ],
       "default": null,
       "title": "Password"
+     },
+     "paused": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/AccountPause"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
      },
      "source": {
       "title": "Source",
@@ -2647,6 +3168,17 @@
       "title": "Name",
       "type": "string"
      },
+     "paused": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/AccountPause"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
      "source": {
       "title": "Source",
       "type": "string"
@@ -2705,6 +3237,7 @@
      "last_modified_date",
      "location",
      "name",
+     "paused",
      "source",
      "subscribed_to_news",
      "theme",
@@ -3885,6 +4418,7 @@
            "properties": {
             "code": {
              "enum": [
+              "GOOGLE_ACCOUNT_MISMATCH",
               "GOOGLE_EMAIL_UNVERIFIED",
               "INVALID_GOOGLE_CREDENTIAL"
              ]
@@ -3895,7 +4429,7 @@
         }
        }
       },
-      "description": "Unauthorized: `GOOGLE_EMAIL_UNVERIFIED`, `INVALID_GOOGLE_CREDENTIAL`"
+      "description": "Unauthorized: `GOOGLE_ACCOUNT_MISMATCH`, `GOOGLE_EMAIL_UNVERIFIED`, `INVALID_GOOGLE_CREDENTIAL`"
      },
      "404": {
       "content": {
@@ -3978,6 +4512,7 @@
       "VALIDATION_ERROR"
      ],
      "401": [
+      "GOOGLE_ACCOUNT_MISMATCH",
       "GOOGLE_EMAIL_UNVERIFIED",
       "INVALID_GOOGLE_CREDENTIAL"
      ],
@@ -3995,7 +4530,7 @@
   },
   "/api/v1/auth/login": {
    "post": {
-    "description": "Email and password as HTTP Basic credentials. Answers the session (access token + refresh cookie), or `{mfa_required, mfa_token}` when two-step verification is on.",
+    "description": "Email and password as HTTP Basic credentials, optionally with a JSON body `{remember}`: `false` makes a browser-session login (cookie without Max-Age, 12 h cap). Answers the session (access token + refresh cookie), or `{mfa_required, mfa_token}` when two-step verification is on.",
     "operationId": "auth_login_post",
     "responses": {
      "200": {
@@ -5886,6 +6421,554 @@
     }
    }
   },
+  "/api/v1/billing/checkout-session": {
+   "post": {
+    "operationId": "billing_checkout_session_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CheckoutRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "BAD_REQUEST",
+              "VALIDATION_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Bad Request: `BAD_REQUEST`, `VALIDATION_ERROR`"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "RATE_LIMITED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Too Many Requests: `RATE_LIMITED`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "BILLING_DISABLED",
+              "BILLING_UNAVAILABLE"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Service Unavailable: `BILLING_DISABLED`, `BILLING_UNAVAILABLE`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "A Stripe Checkout page for a new subscription: `{url}` to redirect to. The plan starts only when Stripe's webhook confirms it, never from the redirect back.",
+    "tags": [
+     "billing"
+    ],
+    "x-error-codes": {
+     "400": [
+      "BAD_REQUEST",
+      "VALIDATION_ERROR"
+     ],
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
+     ],
+     "429": [
+      "RATE_LIMITED"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ],
+     "503": [
+      "BILLING_DISABLED",
+      "BILLING_UNAVAILABLE"
+     ]
+    }
+   }
+  },
+  "/api/v1/billing/plans": {
+   "get": {
+    "operationId": "billing_list_plans_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "RATE_LIMITED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Too Many Requests: `RATE_LIMITED`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "summary": "Plans for the pricing page: prices per interval and currency (minor units, VAT included) and each plan's features; `free` is the default role. `enabled` is BILLING_ENABLED; `available` (plans can be b",
+    "tags": [
+     "billing"
+    ],
+    "x-error-codes": {
+     "429": [
+      "RATE_LIMITED"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
+  "/api/v1/billing/portal-session": {
+   "post": {
+    "operationId": "billing_portal_session_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "RATE_LIMITED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Too Many Requests: `RATE_LIMITED`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "BILLING_DISABLED",
+              "BILLING_UNAVAILABLE"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Service Unavailable: `BILLING_DISABLED`, `BILLING_UNAVAILABLE`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "A Stripe Customer Portal page: payment method, invoices, plan change, cancel or resume. `{url}`.",
+    "tags": [
+     "billing"
+    ],
+    "x-error-codes": {
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
+     ],
+     "429": [
+      "RATE_LIMITED"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ],
+     "503": [
+      "BILLING_DISABLED",
+      "BILLING_UNAVAILABLE"
+     ]
+    }
+   }
+  },
+  "/api/v1/billing/webhook": {
+   "post": {
+    "operationId": "billing_stripe_webhook_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "BAD_REQUEST",
+              "INVALID_SIGNATURE"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Bad Request: `BAD_REQUEST`, `INVALID_SIGNATURE`"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "RATE_LIMITED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Too Many Requests: `RATE_LIMITED`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "summary": "Stripe events (signed with STRIPE_WEBHOOK_SECRET; no token, no cookie). The event id is stored first, so a redelivery is a no-op; the work runs in a job with the subscription's current state read from",
+    "tags": [
+     "billing"
+    ],
+    "x-error-codes": {
+     "400": [
+      "BAD_REQUEST",
+      "INVALID_SIGNATURE"
+     ],
+     "429": [
+      "RATE_LIMITED"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
   "/api/v1/calendar/{token}.ics": {
    "get": {
     "description": "Subscribe from Apple, Google or Outlook calendars. Unknown or revoked token: 404. Supports ETag / If-None-Match (304). See docs/api/calendar-feed.md.",
@@ -6838,151 +7921,6 @@
     }
    }
   },
-  "/api/v1/me/experiments/{key}/exposure": {
-   "post": {
-    "operationId": "experiments_report_exposure_post",
-    "parameters": [
-     {
-      "in": "path",
-      "name": "key",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": [
-          "object",
-          "array"
-         ]
-        }
-       }
-      },
-      "description": "Success"
-     },
-     "401": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "allOf": [
-          {
-           "$ref": "#/components/schemas/Error"
-          },
-          {
-           "properties": {
-            "code": {
-             "enum": [
-              "UNAUTHORIZED"
-             ]
-            }
-           }
-          }
-         ]
-        }
-       }
-      },
-      "description": "Unauthorized: `UNAUTHORIZED`"
-     },
-     "403": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "allOf": [
-          {
-           "$ref": "#/components/schemas/Error"
-          },
-          {
-           "properties": {
-            "code": {
-             "enum": [
-              "FORBIDDEN"
-             ]
-            }
-           }
-          }
-         ]
-        }
-       }
-      },
-      "description": "Forbidden: `FORBIDDEN`"
-     },
-     "429": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "allOf": [
-          {
-           "$ref": "#/components/schemas/Error"
-          },
-          {
-           "properties": {
-            "code": {
-             "enum": [
-              "RATE_LIMITED"
-             ]
-            }
-           }
-          }
-         ]
-        }
-       }
-      },
-      "description": "Too Many Requests: `RATE_LIMITED`"
-     },
-     "500": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "allOf": [
-          {
-           "$ref": "#/components/schemas/Error"
-          },
-          {
-           "properties": {
-            "code": {
-             "enum": [
-              "SERVER_ERROR"
-             ]
-            }
-           }
-          }
-         ]
-        }
-       }
-      },
-      "description": "Internal Server Error: `SERVER_ERROR`"
-     }
-    },
-    "security": [
-     {
-      "bearerAuth": []
-     }
-    ],
-    "summary": "Report exposure",
-    "tags": [
-     "experiments"
-    ],
-    "x-error-codes": {
-     "401": [
-      "UNAUTHORIZED"
-     ],
-     "403": [
-      "FORBIDDEN"
-     ],
-     "429": [
-      "RATE_LIMITED"
-     ],
-     "500": [
-      "SERVER_ERROR"
-     ]
-    }
-   }
-  },
   "/api/v1/places": {
    "get": {
     "operationId": "places_search_places_get",
@@ -7335,6 +8273,110 @@
      "429": [
       "RATE_LIMITED"
      ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
+  "/api/v1/push/config": {
+   "get": {
+    "operationId": "devices_push_config_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "summary": "Whether browser notifications are available, and the `applicationServerKey` to subscribe with.",
+    "tags": [
+     "devices"
+    ],
+    "x-error-codes": {
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
+  "/api/v1/signup/options": {
+   "get": {
+    "operationId": "user_signup_options_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "summary": "Public: what the sign-up form must ask for. `invite_required` during the private beta (BR-19).",
+    "tags": [
+     "user"
+    ],
+    "x-error-codes": {
      "500": [
       "SERVER_ERROR"
      ]
@@ -11270,6 +12312,7 @@
               "DOB_REQUIRED",
               "EMAIL_TAKEN",
               "GOOGLE_CREDENTIAL_REQUIRED",
+              "INVITE_INVALID",
               "PASSWORD_REQUIRED",
               "TERMS_REQUIRED",
               "VALIDATION_ERROR"
@@ -11281,7 +12324,7 @@
         }
        }
       },
-      "description": "Bad Request: `AGE_RESTRICTED`, `BAD_REQUEST`, `CAPTCHA_FAILED`, `DISPOSABLE_EMAIL`, `DOB_REQUIRED`, `EMAIL_TAKEN`, `GOOGLE_CREDENTIAL_REQUIRED`, `PASSWORD_REQUIRED`, `TERMS_REQUIRED`, `VALIDATION_ERROR`"
+      "description": "Bad Request: `AGE_RESTRICTED`, `BAD_REQUEST`, `CAPTCHA_FAILED`, `DISPOSABLE_EMAIL`, `DOB_REQUIRED`, `EMAIL_TAKEN`, `GOOGLE_CREDENTIAL_REQUIRED`, `INVITE_INVALID`, `PASSWORD_REQUIRED`, `TERMS_REQUIRED`, `VALIDATION_ERROR`"
      },
      "401": {
       "content": {
@@ -11306,6 +12349,29 @@
        }
       },
       "description": "Unauthorized: `GOOGLE_EMAIL_UNVERIFIED`, `INVALID_GOOGLE_CREDENTIAL`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "INVITE_REQUIRED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `INVITE_REQUIRED`"
      },
      "429": {
       "content": {
@@ -11367,6 +12433,7 @@
       "DOB_REQUIRED",
       "EMAIL_TAKEN",
       "GOOGLE_CREDENTIAL_REQUIRED",
+      "INVITE_INVALID",
       "PASSWORD_REQUIRED",
       "TERMS_REQUIRED",
       "VALIDATION_ERROR"
@@ -11374,6 +12441,9 @@
      "401": [
       "GOOGLE_EMAIL_UNVERIFIED",
       "INVALID_GOOGLE_CREDENTIAL"
+     ],
+     "403": [
+      "INVITE_REQUIRED"
      ],
      "429": [
       "RATE_LIMITED"
@@ -11549,6 +12619,29 @@
        }
       },
       "description": "Internal Server Error: `SERVER_ERROR`"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "BILLING_UNAVAILABLE"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Service Unavailable: `BILLING_UNAVAILABLE`"
      }
     },
     "security": [
@@ -11582,6 +12675,9 @@
      ],
      "500": [
       "SERVER_ERROR"
+     ],
+     "503": [
+      "BILLING_UNAVAILABLE"
      ]
     }
    },
@@ -12174,7 +13270,6 @@
            "properties": {
             "code": {
              "enum": [
-              "FEATURE_NOT_AVAILABLE",
               "FORBIDDEN"
              ]
             }
@@ -12184,7 +13279,7 @@
         }
        }
       },
-      "description": "Forbidden: `FEATURE_NOT_AVAILABLE`, `FORBIDDEN`"
+      "description": "Forbidden: `FORBIDDEN`"
      },
      "404": {
       "content": {
@@ -12299,7 +13394,6 @@
       "UNAUTHORIZED"
      ],
      "403": [
-      "FEATURE_NOT_AVAILABLE",
       "FORBIDDEN"
      ],
      "404": [
@@ -12438,7 +13532,6 @@
            "properties": {
             "code": {
              "enum": [
-              "FEATURE_NOT_AVAILABLE",
               "FORBIDDEN"
              ]
             }
@@ -12448,7 +13541,7 @@
         }
        }
       },
-      "description": "Forbidden: `FEATURE_NOT_AVAILABLE`, `FORBIDDEN`"
+      "description": "Forbidden: `FORBIDDEN`"
      },
      "404": {
       "content": {
@@ -12563,7 +13656,6 @@
       "UNAUTHORIZED"
      ],
      "403": [
-      "FEATURE_NOT_AVAILABLE",
       "FORBIDDEN"
      ],
      "404": [
@@ -13263,6 +14355,7 @@
         "properties": {
          "date": {},
          "note": {},
+         "reason": {},
          "status": {}
         },
         "type": "object"
@@ -13718,6 +14811,18 @@
       "schema": {
        "type": "string"
       }
+     },
+     {
+      "description": "The item's ETag (`\"<version>\"`) as loaded; a newer version answers 412 PRECONDITION_FAILED and writes nothing (I-15.06, docs/api/concurrency.md).",
+      "in": "header",
+      "name": "If-Match",
+      "required": false,
+      "schema": {
+       "examples": [
+        "\"3\""
+       ],
+       "type": "string"
+      }
      }
     ],
     "requestBody": {
@@ -13834,6 +14939,29 @@
       },
       "description": "Not Found: `NOT_FOUND`"
      },
+     "412": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "PRECONDITION_FAILED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Error: `PRECONDITION_FAILED`"
+     },
      "500": {
       "content": {
        "application/json": {
@@ -13880,6 +15008,436 @@
      ],
      "404": [
       "NOT_FOUND"
+     ],
+     "412": [
+      "PRECONDITION_FAILED"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
+  "/api/v1/users/{user_id}/actions/{action_id}/pause": {
+   "post": {
+    "operationId": "action_pause_action_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "action_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "The item's ETag (`\"<version>\"`) as loaded; a newer version answers 412 PRECONDITION_FAILED and writes nothing (I-15.06, docs/api/concurrency.md).",
+      "in": "header",
+      "name": "If-Match",
+      "required": false,
+      "schema": {
+       "examples": [
+        "\"3\""
+       ],
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "properties": {
+         "until": {
+          "description": "The first active day again; without it the pause lasts until resumed.",
+          "format": "date",
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "BAD_REQUEST",
+              "VALIDATION_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Bad Request: `BAD_REQUEST`, `VALIDATION_ERROR`"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "NOT_FOUND"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Not Found: `NOT_FOUND`"
+     },
+     "412": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "PRECONDITION_FAILED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Error: `PRECONDITION_FAILED`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "Pause an action from today (tomorrow when today is checked in already), I-04.30: until it's resumed or up to `until`. Paused days are never due and never missed. Pausing again changes the end.",
+    "tags": [
+     "action"
+    ],
+    "x-error-codes": {
+     "400": [
+      "BAD_REQUEST",
+      "VALIDATION_ERROR"
+     ],
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
+     ],
+     "404": [
+      "NOT_FOUND"
+     ],
+     "412": [
+      "PRECONDITION_FAILED"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
+  "/api/v1/users/{user_id}/actions/{action_id}/renew": {
+   "post": {
+    "operationId": "action_renew_action_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "action_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "The item's ETag (`\"<version>\"`) as loaded; a newer version answers 412 PRECONDITION_FAILED and writes nothing (I-15.06, docs/api/concurrency.md).",
+      "in": "header",
+      "name": "If-Match",
+      "required": false,
+      "schema": {
+       "examples": [
+        "\"3\""
+       ],
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ActionResponse"
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "NOT_FOUND"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Not Found: `NOT_FOUND`"
+     },
+     "412": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "PRECONDITION_FAILED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Error: `PRECONDITION_FAILED`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "Go on with a repeating action whose last day has passed (I-04.28): it gets no end date, is due again from today, and the days in between count as a pause, not as missed. An action that hasn't ended is",
+    "tags": [
+     "action"
+    ],
+    "x-error-codes": {
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
+     ],
+     "404": [
+      "NOT_FOUND"
+     ],
+     "412": [
+      "PRECONDITION_FAILED"
      ],
      "500": [
       "SERVER_ERROR"
@@ -14040,7 +15598,7 @@
       "bearerAuth": []
      }
     ],
-    "summary": "Undo an action archive; refused while its goal is archived (restore the goal instead).",
+    "summary": "Undo an action archive; refused while its goal (or, without one, its value) is archived.",
     "tags": [
      "action"
     ],
@@ -14056,6 +15614,517 @@
      ],
      "409": [
       "RESTORE_PARENT_FIRST"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
+  "/api/v1/users/{user_id}/actions/{action_id}/resume": {
+   "post": {
+    "operationId": "action_resume_action_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "action_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "The item's ETag (`\"<version>\"`) as loaded; a newer version answers 412 PRECONDITION_FAILED and writes nothing (I-15.06, docs/api/concurrency.md).",
+      "in": "header",
+      "name": "If-Match",
+      "required": false,
+      "schema": {
+       "examples": [
+        "\"3\""
+       ],
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "NOT_FOUND"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Not Found: `NOT_FOUND`"
+     },
+     "412": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "PRECONDITION_FAILED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Error: `PRECONDITION_FAILED`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "End the action's pause (also one from \"Pause everything\"): it's due again from today.",
+    "tags": [
+     "action"
+    ],
+    "x-error-codes": {
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
+     ],
+     "404": [
+      "NOT_FOUND"
+     ],
+     "412": [
+      "PRECONDITION_FAILED"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
+  "/api/v1/users/{user_id}/ai/drafts/{use_case}/{action_id}/dismiss": {
+   "delete": {
+    "operationId": "ai_restore_draft_delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "use_case",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "action_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "NOT_FOUND"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Not Found: `NOT_FOUND`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "Restore draft",
+    "tags": [
+     "ai"
+    ],
+    "x-error-codes": {
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
+     ],
+     "404": [
+      "NOT_FOUND"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   },
+   "put": {
+    "operationId": "ai_dismiss_draft_put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "use_case",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "action_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "NOT_FOUND"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Not Found: `NOT_FOUND`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "\"Not now\" on a coaching draft for one action: it isn't suggested again for 28 days (`DELETE` undoes it).",
+    "tags": [
+     "ai"
+    ],
+    "x-error-codes": {
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
+     ],
+     "404": [
+      "NOT_FOUND"
      ],
      "500": [
       "SERVER_ERROR"
@@ -14302,6 +16371,420 @@
     }
    }
   },
+  "/api/v1/users/{user_id}/ai/quick-add": {
+   "post": {
+    "operationId": "ai_quick_add_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/QuickAddRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "BAD_REQUEST",
+              "VALIDATION_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Bad Request: `BAD_REQUEST`, `VALIDATION_ERROR`"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "NOT_FOUND"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Not Found: `NOT_FOUND`"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "RATE_LIMITED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Too Many Requests: `RATE_LIMITED`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "An action draft from one sentence (I-16.16): `{kind: \"draft\", label: \"suggested\", output: {summary, repeat_rule, weekdays, times_per_week, time, start, goal_id, goal_choices, value_id, type, confidenc",
+    "tags": [
+     "ai"
+    ],
+    "x-error-codes": {
+     "400": [
+      "BAD_REQUEST",
+      "VALIDATION_ERROR"
+     ],
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
+     ],
+     "404": [
+      "NOT_FOUND"
+     ],
+     "429": [
+      "RATE_LIMITED"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
+  "/api/v1/users/{user_id}/ai/reflection": {
+   "get": {
+    "operationId": "ai_reflection_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "AI_OPT_IN_REQUIRED",
+              "FEATURE_NOT_AVAILABLE",
+              "FORBIDDEN",
+              "LIMIT_REACHED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `AI_OPT_IN_REQUIRED`, `FEATURE_NOT_AVAILABLE`, `FORBIDDEN`, `LIMIT_REACHED`"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "NOT_FOUND"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Not Found: `NOT_FOUND`"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "RATE_LIMITED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Too Many Requests: `RATE_LIMITED`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "AI_DISABLED",
+              "AI_UNAVAILABLE"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Service Unavailable: `AI_DISABLED`, `AI_UNAVAILABLE`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "At most one question about an action skipped or missed ≥ 2 times in 14 days with one dominant reason (I-16.15): `{kind, output: {items: [{action_id, theme, text, remedy: \"time\" | \"goal\" | \"reminder\" |",
+    "tags": [
+     "ai"
+    ],
+    "x-error-codes": {
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "AI_OPT_IN_REQUIRED",
+      "FEATURE_NOT_AVAILABLE",
+      "FORBIDDEN",
+      "LIMIT_REACHED"
+     ],
+     "404": [
+      "NOT_FOUND"
+     ],
+     "429": [
+      "RATE_LIMITED"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ],
+     "503": [
+      "AI_DISABLED",
+      "AI_UNAVAILABLE"
+     ]
+    }
+   }
+  },
   "/api/v1/users/{user_id}/ai/report-explanation": {
    "post": {
     "operationId": "ai_explain_report_value_post",
@@ -14524,6 +17007,416 @@
      ],
      "403": [
       "AI_OPT_IN_REQUIRED",
+      "FORBIDDEN",
+      "LIMIT_REACHED"
+     ],
+     "404": [
+      "NOT_FOUND"
+     ],
+     "429": [
+      "RATE_LIMITED"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ],
+     "503": [
+      "AI_DISABLED",
+      "AI_UNAVAILABLE"
+     ]
+    }
+   }
+  },
+  "/api/v1/users/{user_id}/ai/reschedule": {
+   "get": {
+    "operationId": "ai_reschedule_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "AI_OPT_IN_REQUIRED",
+              "FEATURE_NOT_AVAILABLE",
+              "FORBIDDEN",
+              "LIMIT_REACHED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `AI_OPT_IN_REQUIRED`, `FEATURE_NOT_AVAILABLE`, `FORBIDDEN`, `LIMIT_REACHED`"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "NOT_FOUND"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Not Found: `NOT_FOUND`"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "RATE_LIMITED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Too Many Requests: `RATE_LIMITED`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "AI_DISABLED",
+              "AI_UNAVAILABLE"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Service Unavailable: `AI_DISABLED`, `AI_UNAVAILABLE`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "Better times for up to 2 actions, from the user's own check-ins (I-16.13): `{kind, output: {items: [{action_id, kind: \"time\" | \"weekday\", text, to_time, to_weekday}]}, actions: {id: {version, start_da",
+    "tags": [
+     "ai"
+    ],
+    "x-error-codes": {
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "AI_OPT_IN_REQUIRED",
+      "FEATURE_NOT_AVAILABLE",
+      "FORBIDDEN",
+      "LIMIT_REACHED"
+     ],
+     "404": [
+      "NOT_FOUND"
+     ],
+     "429": [
+      "RATE_LIMITED"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ],
+     "503": [
+      "AI_DISABLED",
+      "AI_UNAVAILABLE"
+     ]
+    }
+   }
+  },
+  "/api/v1/users/{user_id}/ai/slip-risk": {
+   "get": {
+    "operationId": "ai_slip_risk_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "AI_OPT_IN_REQUIRED",
+              "FEATURE_NOT_AVAILABLE",
+              "FORBIDDEN",
+              "LIMIT_REACHED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `AI_OPT_IN_REQUIRED`, `FEATURE_NOT_AVAILABLE`, `FORBIDDEN`, `LIMIT_REACHED`"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "NOT_FOUND"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Not Found: `NOT_FOUND`"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "RATE_LIMITED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Too Many Requests: `RATE_LIMITED`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "AI_DISABLED",
+              "AI_UNAVAILABLE"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Service Unavailable: `AI_DISABLED`, `AI_UNAVAILABLE`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "Up to 2 actions likely to be missed this week (I-16.14): `{kind, output: {items: [{action_id, chance_pct, text, remedy: \"time\" | \"pause\" | \"smaller\", to_time}]}, actions: {id: {version, start_date, en",
+    "tags": [
+     "ai"
+    ],
+    "x-error-codes": {
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "AI_OPT_IN_REQUIRED",
+      "FEATURE_NOT_AVAILABLE",
       "FORBIDDEN",
       "LIMIT_REACHED"
      ],
@@ -16167,6 +19060,29 @@
       },
       "description": "Forbidden: `FORBIDDEN`"
      },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "PUSH_UNAVAILABLE"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Conflict: `PUSH_UNAVAILABLE`"
+     },
      "429": {
       "content": {
        "application/json": {
@@ -16233,6 +19149,9 @@
      ],
      "403": [
       "FORBIDDEN"
+     ],
+     "409": [
+      "PUSH_UNAVAILABLE"
      ],
      "429": [
       "RATE_LIMITED"
@@ -16567,6 +19486,151 @@
     }
    }
   },
+  "/api/v1/users/{user_id}/focus": {
+   "get": {
+    "operationId": "report_get_focus_goals_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "NOT_FOUND"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Not Found: `NOT_FOUND`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "RP-05: this week's focus: the goals picked at the latest weekly review (within 14 days) that still exist: `{since, goals: [{_id, title, value_id, achieved}]}` (`since` null and `goals` empty when ther",
+    "tags": [
+     "report"
+    ],
+    "x-error-codes": {
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
+     ],
+     "404": [
+      "NOT_FOUND"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
   "/api/v1/users/{user_id}/follow-through": {
    "get": {
     "operationId": "action_log_get_follow_through_get",
@@ -16700,6 +19764,150 @@
      "400": [
       "VALIDATION_ERROR"
      ],
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
+  "/api/v1/users/{user_id}/goal-progress": {
+   "get": {
+    "operationId": "goal_get_goal_progress_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "goals": {
+           "additionalProperties": {
+            "properties": {
+             "reached": {
+              "enum": [
+               "min",
+               "mid",
+               "max",
+               null
+              ]
+             },
+             "total": {
+              "type": "number"
+             }
+            },
+            "required": [
+             "total",
+             "reached"
+            ],
+            "type": "object"
+           },
+           "type": "object"
+          }
+         },
+         "required": [
+          "goals"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "I-04.33: `{goals: {goal_id: {total, reached}}}` for the user's goals with a `measure`: what their done check-ins add up to and the level that reaches.",
+    "tags": [
+     "goal"
+    ],
+    "x-error-codes": {
      "401": [
       "UNAUTHORIZED"
      ],
@@ -17092,6 +20300,193 @@
      ],
      "422": [
       "IDEMPOTENCY_KEY_REUSED"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
+  "/api/v1/users/{user_id}/goals/order": {
+   "put": {
+    "operationId": "goal_reorder_goals_put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "properties": {
+         "ids": {}
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "BAD_REQUEST",
+              "VALIDATION_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Bad Request: `BAD_REQUEST`, `VALIDATION_ERROR`"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "STALE_ORDER"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Conflict: `STALE_ORDER`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "B-115: `{\"value_id\", \"parent_goal_id\" (null for top-level goals), \"ids\": [their goal ids in the new order]}` → positions 0…n-1 for that one group of siblings. The ids must be exactly its active goals ",
+    "tags": [
+     "goal"
+    ],
+    "x-error-codes": {
+     "400": [
+      "BAD_REQUEST",
+      "VALIDATION_ERROR"
+     ],
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
+     ],
+     "409": [
+      "STALE_ORDER"
      ],
      "500": [
       "SERVER_ERROR"
@@ -18400,6 +21795,244 @@
     }
    }
   },
+  "/api/v1/users/{user_id}/inbox/clear-all": {
+   "post": {
+    "operationId": "inbox_clear_all_notifications_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "Clear all notifications",
+    "tags": [
+     "inbox"
+    ],
+    "x-error-codes": {
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
+  "/api/v1/users/{user_id}/inbox/clear-read": {
+   "post": {
+    "operationId": "inbox_clear_read_notifications_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "Clear read notifications",
+    "tags": [
+     "inbox"
+    ],
+    "x-error-codes": {
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
   "/api/v1/users/{user_id}/inbox/read-all": {
    "post": {
     "operationId": "inbox_read_all_notifications_post",
@@ -18507,6 +22140,167 @@
      "inbox"
     ],
     "x-error-codes": {
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
+  "/api/v1/users/{user_id}/inbox/restore": {
+   "post": {
+    "operationId": "inbox_restore_notifications_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "properties": {
+         "batch": {}
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "BAD_REQUEST",
+              "VALIDATION_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Bad Request: `BAD_REQUEST`, `VALIDATION_ERROR`"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "Restore notifications",
+    "tags": [
+     "inbox"
+    ],
+    "x-error-codes": {
+     "400": [
+      "BAD_REQUEST",
+      "VALIDATION_ERROR"
+     ],
      "401": [
       "UNAUTHORIZED"
      ],
@@ -18631,6 +22425,159 @@
      ],
      "403": [
       "FORBIDDEN"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
+  "/api/v1/users/{user_id}/inbox/{notification_id}/clear": {
+   "post": {
+    "operationId": "inbox_clear_notification_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "notification_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "NOT_FOUND"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Not Found: `NOT_FOUND`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "Clear notification",
+    "tags": [
+     "inbox"
+    ],
+    "x-error-codes": {
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
+     ],
+     "404": [
+      "NOT_FOUND"
      ],
      "500": [
       "SERVER_ERROR"
@@ -20116,7 +24063,7 @@
       "bearerAuth": []
      }
     ],
-    "summary": "Occurrences due in the last `days` (1–14) local days before today with no check-in, oldest first (I-02.22 weekly review: check them in or skip them in bulk). Archived actions don't count.",
+    "summary": "Occurrences due in the last `days` (1–14) local days before today with no check-in, oldest first (I-02.22 weekly review: check them in or skip them in bulk; I-04.29: \"Catch up\" on Today). Archived act",
     "tags": [
      "action_log"
     ],
@@ -21808,6 +25755,198 @@
     }
    }
   },
+  "/api/v1/users/{user_id}/pause": {
+   "post": {
+    "operationId": "action_pause_account_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "properties": {
+         "until": {
+          "description": "The first active day again; without it the pause lasts until resumed.",
+          "format": "date",
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "paused": {
+           "anyOf": [
+            {
+             "type": "null"
+            },
+            {
+             "properties": {
+              "from": {
+               "format": "date",
+               "type": "string"
+              },
+              "until": {
+               "format": "date",
+               "type": "string"
+              }
+             },
+             "required": [
+              "from"
+             ],
+             "type": "object"
+            }
+           ]
+          }
+         },
+         "required": [
+          "paused"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "BAD_REQUEST",
+              "VALIDATION_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Bad Request: `BAD_REQUEST`, `VALIDATION_ERROR`"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "\"Pause everything\" (I-04.30): all active actions, until resumed or up to `until`.",
+    "tags": [
+     "action"
+    ],
+    "x-error-codes": {
+     "400": [
+      "BAD_REQUEST",
+      "VALIDATION_ERROR"
+     ],
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
   "/api/v1/users/{user_id}/pending-email": {
    "delete": {
     "operationId": "email_change_cancel_email_change_delete",
@@ -22644,6 +26783,245 @@
     }
    }
   },
+  "/api/v1/users/{user_id}/report/simulate": {
+   "post": {
+    "operationId": "report_simulate_report_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "properties": {
+         "changes": {}
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "VALIDATION_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Bad Request: `VALIDATION_ERROR`"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FEATURE_NOT_AVAILABLE",
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FEATURE_NOT_AVAILABLE`, `FORBIDDEN`"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "NOT_FOUND"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Not Found: `NOT_FOUND`"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "PAYLOAD_TOO_LARGE"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Payload Too Large: `PAYLOAD_TOO_LARGE`"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "RATE_LIMITED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Too Many Requests: `RATE_LIMITED`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "RP-04: the score if `changes` were made (at most 10: set_value_weight {value_id, weight 1–5}, add_weekly_action {value_id}, pause_action {action_id}; only the user's own ids). Read-only: nothing is sa",
+    "tags": [
+     "report"
+    ],
+    "x-error-codes": {
+     "400": [
+      "VALIDATION_ERROR"
+     ],
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FEATURE_NOT_AVAILABLE",
+      "FORBIDDEN"
+     ],
+     "404": [
+      "NOT_FOUND"
+     ],
+     "413": [
+      "PAYLOAD_TOO_LARGE"
+     ],
+     "429": [
+      "RATE_LIMITED"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
   "/api/v1/users/{user_id}/reports": {
    "get": {
     "operationId": "report_list_report_snapshots_get",
@@ -23335,7 +27713,7 @@
       "bearerAuth": []
      }
     ],
-    "summary": "I-02.24: why the score changed between the latest two snapshots (or `?a=&b=`).",
+    "summary": "I-02.24: why the score changed between the latest two snapshots (or `?a=&b=`): `reasons`, and (RP-02) the `alignment` from → to with `by_value` {title, points {from, to, delta}, weight {from, to}, eve",
     "tags": [
      "report"
     ],
@@ -23486,7 +27864,7 @@
       "bearerAuth": []
      }
     ],
-    "summary": "Get report snapshot",
+    "summary": "One saved report for its page (RP-01): metrics and insights as stored, `values` and `goals` with the names the snapshot knew, and `previous` / `next` ({id, created_at, trigger, alignment} or null). 40",
     "tags": [
      "report"
     ],
@@ -23499,6 +27877,303 @@
      ],
      "404": [
       "NOT_FOUND"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
+  "/api/v1/users/{user_id}/reports/{report_id}/recap": {
+   "get": {
+    "operationId": "report_get_report_recap_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "report_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "NOT_FOUND"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Not Found: `NOT_FOUND`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "RP-05: the recap cards of one saved report, built only from stored snapshots (the same cards a month later): `{id, created_at, trigger, cards: [{code: WEEK|MOVER|FOCUS|WINS|NEXT, params}]}`. 404 like ",
+    "tags": [
+     "report"
+    ],
+    "x-error-codes": {
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
+     ],
+     "404": [
+      "NOT_FOUND"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
+  "/api/v1/users/{user_id}/resume": {
+   "post": {
+    "operationId": "action_resume_account_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "paused": {
+           "anyOf": [
+            {
+             "type": "null"
+            },
+            {
+             "properties": {
+              "from": {
+               "format": "date",
+               "type": "string"
+              },
+              "until": {
+               "format": "date",
+               "type": "string"
+              }
+             },
+             "required": [
+              "from"
+             ],
+             "type": "object"
+            }
+           ]
+          }
+         },
+         "required": [
+          "paused"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "End \"Pause everything\"; actions that were paused one by one stay paused.",
+    "tags": [
+     "action"
+    ],
+    "x-error-codes": {
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
      ],
      "500": [
       "SERVER_ERROR"
@@ -23916,6 +28591,125 @@
      ],
      "429": [
       "RATE_LIMITED"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
+  "/api/v1/users/{user_id}/subscription": {
+   "get": {
+    "operationId": "billing_get_subscription_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "The user's subscription: `status` (none, trialing, active, past_due, canceled, unpaid, …), plan, interval, renewal / trial end, `cancel_at_period_end`, and `role_active` (the plan's role is in force).",
+    "tags": [
+     "billing"
+    ],
+    "x-error-codes": {
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
      ],
      "500": [
       "SERVER_ERROR"
@@ -24778,6 +29572,193 @@
      ],
      "409": [
       "CONFLICT"
+     ],
+     "429": [
+      "RATE_LIMITED"
+     ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
+  "/api/v1/users/{user_id}/ui-hints": {
+   "put": {
+    "operationId": "user_save_ui_hints_put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "properties": {
+         "dismiss": {},
+         "off": {},
+         "reset": {}
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "BAD_REQUEST"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Bad Request: `BAD_REQUEST`"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "UNAUTHORIZED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Unauthorized: `UNAUTHORIZED`"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "FORBIDDEN"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Forbidden: `FORBIDDEN`"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "RATE_LIMITED"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Too Many Requests: `RATE_LIMITED`"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "summary": "DS-20: contextual tips. Exactly one of `dismiss` (a tip id: never show it again, on any device), `off` (true / false: all tips off or on) or `reset: true` (show every tip again, and turn tips back on)",
+    "tags": [
+     "user"
+    ],
+    "x-error-codes": {
+     "400": [
+      "BAD_REQUEST"
+     ],
+     "401": [
+      "UNAUTHORIZED"
+     ],
+     "403": [
+      "FORBIDDEN"
      ],
      "429": [
       "RATE_LIMITED"
@@ -27444,6 +32425,58 @@
      "429": [
       "RATE_LIMITED"
      ],
+     "500": [
+      "SERVER_ERROR"
+     ]
+    }
+   }
+  },
+  "/api/v1/version": {
+   "get": {
+    "operationId": "health_version_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": [
+          "object",
+          "array"
+         ]
+        }
+       }
+      },
+      "description": "Success"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Error"
+          },
+          {
+           "properties": {
+            "code": {
+             "enum": [
+              "SERVER_ERROR"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "description": "Internal Server Error: `SERVER_ERROR`"
+     }
+    },
+    "summary": "Public: the API build, to match a tester's report or a deploy against what's running.",
+    "tags": [
+     "health"
+    ],
+    "x-error-codes": {
      "500": [
       "SERVER_ERROR"
      ]
