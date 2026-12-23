@@ -43,7 +43,7 @@ the other sessions' open streams for up to 15 minutes. Low.
 
 ## Steps to reproduce / evidence
 
-PoC (scratchpad): two native sessions, the phone registers a device, the laptop revokes the phone's session
+PoC: two native sessions, the phone registers a device, the laptop revokes the phone's session
 → `db.devices.count_documents({"session_id": phone_sid}) == 1`. Same after `POST /users/u1/password` from the laptop.
 
 ## Expected

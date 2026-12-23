@@ -24,7 +24,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 ### Resume notes
 
-- Done. Route inventory generated from the live `url_map` (script in the session scratchpad; re-run by
+- Done. Route inventory generated from the live `url_map` (re-run by
   iterating `app.url_map` with `inspect.unwrap` on each view). Data map built from models, erasure registry and compose.
 
 ## Objective
