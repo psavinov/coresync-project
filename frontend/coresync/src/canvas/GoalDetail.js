@@ -111,10 +111,14 @@ const GoalDetail = memo(function GoalDetail({
   const [progress, setProgress] = useState(null);
   const measureKey = goal.measure ? JSON.stringify(goal.measure) : '';
   useEffect(() => {
-    if (!userId || !measureKey) { setProgress(null); return; }
-    getGoalProgressAPICall(userId, token, (data) => setProgress(data?.goals?.[goal._id] || null), () => setProgress(null));
+    if (!userId || !measureKey) { setProgress(null); return undefined; }
+    let current = true;
+    const set = (data) => { if (current) setProgress(data?.goals?.[goal._id] || null); };
+    getGoalProgressAPICall(userId, token, set, () => set(null));
+    return () => { current = false; };
+    // the page shows an edit before the server has it; the version changes once it's saved (B-126)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userId, goal._id, measureKey]);
+  }, [userId, goal._id, measureKey, goal.version]);
   const reachedLevel = goal.measure ? progress?.reached : goal.reached;
   const reachedIndex = LEVELS.indexOf(reachedLevel || '');
   const deadline = deadlineState(goal.deadline);

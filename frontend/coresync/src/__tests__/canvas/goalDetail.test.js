@@ -72,6 +72,22 @@ describe('GoalDetail (I-04.09)', () => {
       expect(await axeViolations(container)).toEqual([]);
     });
 
+    test('numbers just added: the progress is asked for again once the goal is saved (B-126)', async () => {
+      fetch.mockImplementation((url) => jsonResponse(String(url).includes('/goal-progress') ? { goals: {} } : []));   // not saved yet
+      const goalPage = (goal) => (
+        <MemoryRouter><FeedbackProvider>
+          <GoalDetail goal={goal} value={VALUE} goals={[goal]} actions={[]} updateGoal={vi.fn()} addGoal={vi.fn()} deleteGoal={vi.fn()}
+            reloadGoals={vi.fn()} addAction={vi.fn()} updateAction={vi.fn()} deleteAction={vi.fn()} />
+        </FeedbackProvider></MemoryRouter>
+      );
+      const { rerender } = render(goalPage({ ...COUNTED, version: 1 }));
+      await waitFor(() => expect(fetch.mock.calls.some(([url]) => String(url).includes('/goal-progress'))).toBe(true));
+      expect(screen.queryByText(/of 5 runs/)).toBeNull();
+      answer({ total: 0, reached: null });
+      rerender(goalPage({ ...COUNTED, version: 2 }));
+      expect(await screen.findByText('0 of 5 runs')).toBeInTheDocument();
+    });
+
     test('all levels reached', async () => {
       answer({ total: 41.5, reached: 'max' });
       renderDetail(COUNTED);
