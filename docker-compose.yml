@@ -61,7 +61,7 @@ x-api-env: &api-env
 
 services:
   mongo:
-    image: mongo:7@sha256:9cd8fe3671ece58fce719a18daf16aab516a971f5f5ba59bed330ae10778c20f
+    image: mongo:9@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5
     # Root credentials switch on --auth; the root user exists only for admin work (`docker compose exec mongo …`).
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-root}
@@ -319,7 +319,7 @@ services:
   # read-only Mongo user that sees only metrics_daily, plan_stats and field-limited views (mongo/initdb/30-metrics-user.js,
   # created or updated by `metrics-mongo-user` on every `up`). Dev mode: no bearer token; production: METRICS_TOKEN.
   metrics-mongo-user:
-    image: mongo:7@sha256:9cd8fe3671ece58fce719a18daf16aab516a971f5f5ba59bed330ae10778c20f
+    image: mongo:9@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5
     profiles: [monitoring]
     environment:
       MONGO_METRICS_USERNAME: ${MONGO_METRICS_USERNAME:-coresync_metrics}
@@ -489,7 +489,7 @@ services:
       umami-db: {condition: service_healthy}
 
   metabase-mongo-user:
-    image: mongo:7@sha256:9cd8fe3671ece58fce719a18daf16aab516a971f5f5ba59bed330ae10778c20f
+    image: mongo:9@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5
     profiles: [analytics]
     environment:
       MONGO_ANALYTICS_USERNAME: ${MONGO_ANALYTICS_USERNAME:-coresync_analytics}
