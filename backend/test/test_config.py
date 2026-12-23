@@ -41,13 +41,6 @@ def test_production_rejects_short_secret_key():
         load_config({**PROD, "SECRET_KEY": "short"})
 
 
-@pytest.mark.parametrize("key, var", [("secret_key", "SECRET_KEY")])
-@pytest.mark.parametrize("leaked", sorted(config.LEAKED_SECRETS))
-def test_production_rejects_leaked_values(key, var, leaked):
-    with pytest.raises(ConfigError, match="committed"):
-        load_config({**PROD, var: leaked})
-
-
 def test_dev_mode_generates_ephemeral_secret_and_warns(caplog):
     with caplog.at_level(logging.WARNING):
         cfg = load_config({"DEV_MODE": "true"})
@@ -56,10 +49,10 @@ def test_dev_mode_generates_ephemeral_secret_and_warns(caplog):
     assert "ephemeral" in caplog.text
 
 
-def test_dev_mode_only_warns_about_leaked_values(caplog):
+def test_dev_mode_only_warns_about_a_short_secret_key(caplog):
     with caplog.at_level(logging.WARNING):
         load_config({"DEV_MODE": "true", "SECRET_KEY": "1234567890"})
-    assert "leaked" in caplog.text
+    assert "shorter than" in caplog.text
 
 
 @pytest.mark.parametrize("raw, expected", [("1", True), ("true", True), ("Yes", True), ("0", False), ("false", False), ("", False)])

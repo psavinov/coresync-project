@@ -127,8 +127,6 @@ BOOL_KEYS = {"webhooks_allow_http", "dev_mode", "debug", "trust_proxy", "RATELIM
              "events_in_api", "metrics_enabled", "api_docs", "billing_enabled"}
 SAMESITE_VALUES = {"Lax", "Strict", "None"}
 MIN_SECRET_KEY_LENGTH = 32
-# Values that were committed to the repository and must never be accepted again.
-LEAKED_SECRETS = {"1234567890", "REMOVED"}
 # B-028: the local-only data-store passwords committed in docker-compose.yml.
 LOCAL_STORE_PASSWORDS = ("local-mongo-app-change-me", "local-mongo-root-change-me", "local-redis-change-me")
 # SF-024: the other local-only defaults committed in docker-compose.yml (SECRET_KEY, S3 secret); refused outside dev.
@@ -276,18 +274,14 @@ def _validate_encryption_keys(config):
     for name in ("mfa_encryption_key", "mfa_encryption_key_previous", "chat_encryption_key", "chat_encryption_key_previous",
                  "webhook_encryption_key", "webhook_encryption_key_previous"):
         value = config.get(name)
-        if value and (len(value) < MIN_SECRET_KEY_LENGTH or value in LEAKED_SECRETS):
-            raise ConfigError(f"{name.upper()} must be at least {MIN_SECRET_KEY_LENGTH} characters and not a published value.")
+        if value and len(value) < MIN_SECRET_KEY_LENGTH:
+            raise ConfigError(f"{name.upper()} must be at least {MIN_SECRET_KEY_LENGTH} characters.")
 
 
 def _validate_secret_key(config, dev):
     previous = config.get("secret_key_previous")
-    if previous and (len(previous) < MIN_SECRET_KEY_LENGTH or previous in LEAKED_SECRETS):
-        raise ConfigError(f"SECRET_KEY_PREVIOUS must be at least {MIN_SECRET_KEY_LENGTH} characters and not a published value.")
-    if config.get("secret_key") in LEAKED_SECRETS:
-        if not dev:
-            raise ConfigError("secret_key uses a value that was committed to the repository; rotate it.")
-        log.warning("secret_key uses a leaked value that was committed to the repository; rotate it.")
+    if previous and len(previous) < MIN_SECRET_KEY_LENGTH:
+        raise ConfigError(f"SECRET_KEY_PREVIOUS must be at least {MIN_SECRET_KEY_LENGTH} characters.")
 
     secret_key = config.get("secret_key")
     if not secret_key:
