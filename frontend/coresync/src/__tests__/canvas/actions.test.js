@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import ActionEditor from '../../canvas/ActionEditor';
 import { useAuth } from '../../context/AuthContext';
@@ -74,7 +74,7 @@ describe('ActionEditor', () => {
     expect(props.addAction.mock.calls[0][1].repeat_rule).toBe('daily');
   });
 
-  test('Save requires a summary: inline error, announced summary, focus on the field (I-04.12)', async () => {
+  test('Save requires a summary: inline error, announced summary, focus on the field (I-04.12)', () => {
     const { props } = renderEditor();
     const summary = screen.getByDisplayValue('once a month');
     userEvent.clear(summary);
@@ -83,7 +83,7 @@ describe('ActionEditor', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Describe the action.');
     expect(summary).toHaveAttribute('aria-invalid', 'true');
     expect(summary).toHaveAccessibleDescription(expect.stringContaining('Describe the action.'));
-    await waitFor(() => expect(summary).toHaveFocus());
+    expect(summary).toHaveFocus();
   });
 
   test('[I-04.28] a repeating action goes on without an end date', () => {

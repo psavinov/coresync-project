@@ -84,7 +84,9 @@ describe('axe: screens and dialogs (I-04.21)', () => {
     userEvent.click(screen.getByRole('button', { name: 'Add value' }));
     await screen.findByText('New value');
     userEvent.click(screen.getByRole('button', { name: 'Save' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('Choose a value from the catalogue.');
+    // The summary's link: the catalogue (not served here) shows an alert of its own.
+    const problem = await screen.findByRole('link', { name: 'Choose a value from the catalogue.' });
+    expect(problem.closest('[role="alert"]')).toBeInTheDocument();
     expect(await axeViolations()).toEqual([]);
   });
 

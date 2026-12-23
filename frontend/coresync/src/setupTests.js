@@ -28,6 +28,16 @@ vi.mock('./components/common/BotCheck', async (importOriginal) => {
 
 Element.prototype.scrollIntoView = vi.fn();
 
+// jsdom implements matchMedia and would answer for its 1024 px window (a desktop). Tests start without it, as components
+// must cope with; the ones about breakpoints or themes install their own.
+delete window.matchMedia;
+
+// Bootstrap's CSS isn't loaded, but its display values decide where accessible names get spaces ("Invites 2 new invites"):
+// browsers treat absolutely positioned text as a block.
+const bootstrapDisplay = document.createElement('style');
+bootstrapDisplay.textContent = '.visually-hidden { display: block; position: absolute; } .d-inline-block { display: inline-block; }';
+document.head.append(bootstrapDisplay);
+
 beforeEach(() => {
   window.history.replaceState(null, '', '/');   // BrowserRouter reads the jsdom URL; start every test at /
   sessionStorage.clear();
