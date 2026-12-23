@@ -227,7 +227,7 @@ services:
   # Plan 10, local billing: Stripe webhooks (the events billing handles) forwarded to the API; its signing secret goes
   # to the stripe-webhook volume, which the API reads. Idle without STRIPE_SECRET_KEY.
   stripe-listen:
-    image: stripe/stripe-cli:v1.56.3
+    image: stripe/stripe-cli:v1.57.0
     entrypoint: ["sh", "-c"]
     environment:
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
