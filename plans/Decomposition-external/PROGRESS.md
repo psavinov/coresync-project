@@ -114,7 +114,7 @@ Tasks marked *consent-gated* in the source plans (paid SaaS: PostHog, Sentry Saa
 | E-12.06 | [CI: E2E, visual regression and axe](12-platform-operations/06-ci-e2e-visual-a11y.md) | Technical | 0.5 d | E-12.04, I-12.15 | 0/2 | ⬜ Not started |
 | E-12.07 | [Infrastructure as code: staging and production](12-platform-operations/07-iac-environments.md) | Technical | 2 d | E-00.02 | 0/3 | ⬜ Not started |
 | E-12.08 | [Secrets in the platform secret store](12-platform-operations/08-secrets-store.md) | Technical | 0.25 d | E-12.07 | 0/2 | ⬜ Not started |
-| E-12.09 | [CD: staging on main, production on tag with approval](12-platform-operations/09-cd-pipeline.md) | Technical | 1 d | E-12.05, E-12.07, I-12.06 | 0/4 | ⬜ Not started |
+| E-12.09 | [CD: staging on master, production on tag with approval](12-platform-operations/09-cd-pipeline.md) | Technical | 1 d | E-12.05, E-12.07, I-12.06 | 0/4 | ⬜ Not started |
 | E-12.10 | [Static SPA hosting, CDN invalidation, PR previews](12-platform-operations/10-static-hosting-previews.md) | Technical | 0.5 d | E-12.09 | 0/3 | ⬜ Not started |
 | E-12.11 | [Anonymised staging seed data](12-platform-operations/11-staging-seed-data.md) | Technical | 0.5 d | E-12.07 | 0/2 | ⬜ Not started |
 | E-12.12 | [Managed Redis and `/events/*` routing in production](12-platform-operations/12-managed-redis-events-routing.md) | Technical | 0.75 d | E-12.07, E-00.03 | 0/3 | ⬜ Not started |

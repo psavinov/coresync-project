@@ -23,7 +23,7 @@ The text below is the original plan. "Today" and "current" describe the app befo
 | Security | `pip-audit`, Bandit, gitleaks | `npm audit --omit=dev`, gitleaks |
 | Build | Docker image (multi-stage, non-root, `python:3.12-slim` + `tzdata`), SBOM (syft), image scan (Trivy) | `vite build`, bundle-size budget check |
 | E2E | **docker-compose stack** (api, worker, mongo, redis, mailpit) + Playwright suite (auth, values→goals→actions, report, notifications, theme/locale) | |
-| Deploy | main → **staging** automatically; tag → **production** with manual approval; run migrations as a one-off job before the new version takes traffic; smoke test `/health`; automatic rollback on failure | static upload + CDN invalidation |
+| Deploy | master → **staging** automatically; tag → **production** with manual approval; run migrations as a one-off job before the new version takes traffic; smoke test `/health`; automatic rollback on failure | static upload + CDN invalidation |
 
 Preview environments per PR (frontend only, e.g. Cloudflare Pages / DigitalOcean static) pointing at staging.
 

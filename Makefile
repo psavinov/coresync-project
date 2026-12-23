@@ -37,7 +37,7 @@ backend:
 	cd backend && .venv/bin/python -m pytest -q --cov=src --cov-report=term --cov-fail-under=$(COVERAGE_MIN)
 	cd backend && TEST_API_PATHS=legacy .venv/bin/python -m pytest -q -p no:cacheprovider   # I-15.01: old paths still answer
 	cd backend/email-templates && npm run -s check
-	@if git diff --quiet HEAD -- backend/src/ai && git diff --quiet $$(git merge-base HEAD origin/main 2>/dev/null || echo HEAD) HEAD -- backend/src/ai; \
+	@if git diff --quiet HEAD -- backend/src/ai && git diff --quiet $$(git merge-base HEAD origin/master 2>/dev/null || echo HEAD) HEAD -- backend/src/ai; \
 	  then echo "AI code unchanged: evals skipped"; else $(MAKE) --no-print-directory ai-evals; fi
 
 ai-evals:

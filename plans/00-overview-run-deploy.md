@@ -240,7 +240,7 @@ External consoles to configure once:
 3. **Shared rate-limit store** (Redis) once there's more than one worker; the current limiter is per process (BE-25 note).
 4. Email verification and password reset (needed before public sign-ups; see plan 5).
 5. Production env: `DEV_MODE=false`, rotated secrets, `CORS_ORIGINS=https://coresync.me`, `COOKIE_DOMAIN` if needed, `TRUST_PROXY=true` behind the load balancer, `DEFAULT_TIMEZONE=Europe/Madrid`.
-6. Staging environment identical to production (smaller sizes), deployed from `main`; production from tags.
+6. Staging environment identical to production (smaller sizes), deployed from `master`; production from tags.
 7. GitHub Actions: build and push the image, run migrations/seed scripts, deploy, smoke-test `/health`.
 8. Backups: the managed database's continuous backup / PITR, plus a monthly restore drill.
 9. Legal pages: privacy policy, terms and cookie notice (the refresh cookie is strictly necessary, so no banner is required for it; analytics would need consent).

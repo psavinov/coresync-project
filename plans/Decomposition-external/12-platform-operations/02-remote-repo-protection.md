@@ -23,7 +23,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. 
 
 _Fill in whenever you pause: what's done, what's half-done (files/branches touched), the exact next step, open questions or blockers._
 
-- The private GitHub repository exists and `main` is pushed. Left: branch protection, `CODEOWNERS` and a PR template. Work is currently pushed straight to `main`, so decide first whether PRs are wanted.
+- The private GitHub repository exists and `master` is pushed. Left: branch protection, `CODEOWNERS` and a PR template. Work is currently pushed straight to `master`, so decide first whether PRs are wanted.
 
 ## Value
 
@@ -31,5 +31,5 @@ Work is backed up and every change goes through a reviewed PR with green CI.
 
 ## Acceptance criteria
 
-- [ ] Direct pushes to main blocked
+- [ ] Direct pushes to master blocked
 

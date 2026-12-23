@@ -1,4 +1,4 @@
-# E-12.09 · CD: staging on main, production on tag with approval
+# E-12.09 · CD: staging on master, production on tag with approval
 
 | Field | Value |
 |-------|-------|
@@ -14,7 +14,7 @@
 
 Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done. Tick each step when it's finished and merged locally; then run `python3 plans/sync-progress.py`.
 
-- [ ] 1. main → staging automatically; tag `vYYYY.MM.N` → production with manual approval
+- [ ] 1. master → staging automatically; tag `vYYYY.MM.N` → production with manual approval
 - [ ] 2. Migration one-off job before traffic switch
 - [ ] 3. Smoke `/health/ready`; rollback on failure
 - [ ] 4. Acceptance criteria verified, docs/plans updated, task marked ✅
