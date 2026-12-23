@@ -2,7 +2,7 @@
 # Locally (`docker compose --profile postfix up -d postfix`) it signs every message with a DKIM test key made on first
 # start and relays to Mailpit; in production RELAYHOST is empty (direct delivery) and the real key is mounted at
 # /etc/opendkim/keys/<selector>.private (DNS, PTR and IP warm-up are E-11, out of scope here).
-FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 RUN apk upgrade --no-cache && apk add --no-cache postfix opendkim opendkim-utils ca-certificates \
     && mkdir -p /etc/opendkim/keys /run/opendkim && chown -R opendkim:opendkim /etc/opendkim /run/opendkim
 COPY main.cf /etc/postfix/main.cf.in
