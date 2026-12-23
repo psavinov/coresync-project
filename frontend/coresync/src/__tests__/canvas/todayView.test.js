@@ -248,7 +248,9 @@ describe('TodayView (I-04.15)', () => {
   });
 
   test('a check-in whose connection drops is queued instead of lost (I-15.12)', async () => {
-    routes({ checkIn: Promise.reject(new TypeError('Failed to fetch')) });
+    const dropped = Promise.reject(new TypeError('Failed to fetch'));
+    dropped.catch(() => {});   // rejected before the click asks for it: not an unhandled rejection
+    routes({ checkIn: dropped });
     renderToday();
     userEvent.click((await screen.findAllByRole('button', { name: 'Mark Run 5k done' }))[0]);
     expect(await screen.findByText(/Saved on this device: Run 5k/, {}, { timeout: 3000 })).toBeInTheDocument();
