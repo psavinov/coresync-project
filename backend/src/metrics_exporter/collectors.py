@@ -15,12 +15,11 @@ Where each query reads (the exporter's MongoDB user can read nothing else, mongo
 | support | view `metrics_view_support` on `support_tickets` | status, type, created_at |
 | outbox | view `metrics_view_outbox` on `deliveries` | channel, status, created_at |
 | sessions | view `metrics_view_sessions` on `sessions` | expires_at |
-| experiments | view `metrics_view_experiments` on `experiments` | status |
 | flags | view `metrics_view_flags` on `flags` | enabled |
 | billing | view `metrics_view_billing` (created by plan 10; absent today) | plan, state, currency, mrr |
 
 The views project away `_id` and every identifier or text field, so the user can't read ids, e-mails, messages,
-tokens or allowlists even by mistake. Live queries filter on indexed fields (status, expires_at); experiments and
+tokens or allowlists even by mistake. Live queries filter on indexed fields (status, expires_at); roles and
 flags are a handful of configuration documents.
 """
 import calendar
@@ -47,7 +46,6 @@ SOURCES = {
     "support": "metrics_view_support",
     "outbox": "metrics_view_outbox",
     "sessions": "metrics_view_sessions",
-    "experiments": "metrics_view_experiments",
     "flags": "metrics_view_flags",
     "billing": "metrics_view_billing",
 }
@@ -227,10 +225,6 @@ def sessions(db, now):
     return [Sample("coresync_sessions_active", {}, db[SOURCES["sessions"]].count_documents({"expires_at": {"$gt": now}}))]
 
 
-def experiments(db, now):
-    return [Sample("coresync_experiments_running", {}, db[SOURCES["experiments"]].count_documents({"status": "running"}))]
-
-
 def flags(db, now):
     return [Sample("coresync_flags_enabled", {}, db[SOURCES["flags"]].count_documents({"enabled": True}))]
 
@@ -256,7 +250,7 @@ def billing(db, now):
 
 
 QUERIES = {"kpi": kpi, "plan_stats": plan_stats, "moderation": moderation, "support": support, "outbox": outbox,
-           "sessions": sessions, "experiments": experiments, "flags": flags, "billing": billing}
+           "sessions": sessions, "flags": flags, "billing": billing}
 assert tuple(QUERIES) == EXPORTER_QUERIES
 
 

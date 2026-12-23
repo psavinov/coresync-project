@@ -36,7 +36,7 @@ NOT_USER_DATA = {
     "roles": "RBAC role definitions (I-07.03), no user",
     "rbac_settings": "global RBAC settings, no user",
     "flags": "feature flag definitions (I-14.08); targeting by locale/role/cohort only, no user ids",
-    "experiments": "experiment definitions (I-14.10); exposures are pseudonymous analytics events",
+    "experiments": "removed (I-14.18): only created by 0036 and dropped by 0072 when empty",
     "flag_settings": "flag cache version, no user",
     "audit_log": "insert-only security audit trail (I-07.03): ids only, IP hashed; kept as evidence (Art. 17(3)(e))",
     "places": "GeoNames city list (I-05.15), no user data",

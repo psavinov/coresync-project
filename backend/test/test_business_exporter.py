@@ -284,7 +284,6 @@ def live_db():
                                         {"channel": "email", "status": "sent", "created_at": NOW - dt.timedelta(days=1)},
                                         {"channel": "push", "status": "pending", "created_at": NOW - dt.timedelta(days=1)}])
     db.metrics_view_sessions.insert_many([{"expires_at": NOW + dt.timedelta(days=1)}, {"expires_at": NOW - dt.timedelta(days=1)}])
-    db.metrics_view_experiments.insert_many([{"status": "running"}, {"status": "draft"}])
     db.metrics_view_flags.insert_many([{"enabled": True}, {"enabled": True}, {"enabled": False}])
     return db
 
@@ -317,7 +316,7 @@ def test_live_queries_read_the_views(live_db):
     assert one("coresync_support_tickets_oldest_open_age_seconds", type="bug") == 3 * 3600
     assert one("coresync_email_outbox_pending") == 1 and one("coresync_email_outbox_oldest_age_seconds") == 600
     assert one("coresync_sessions_active") == 1
-    assert one("coresync_experiments_running") == 1 and one("coresync_flags_enabled") == 2
+    assert one("coresync_flags_enabled") == 2
     assert one("coresync_kpi", kpi="dau") == 3                                       # the complete day, not today's 99
     assert one("coresync_kpi_as_of_timestamp_seconds") == dt.datetime(2026, 12, 9, tzinfo=dt.timezone.utc).timestamp()
     assert one("coresync_exporter_query_errors_total", query="kpi") == 0

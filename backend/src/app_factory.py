@@ -139,7 +139,6 @@ def create_app(config_overrides=None, service="api"):
     from rbac.admin_controller import bp as rbac_admin_bp
     from flags.admin_controller import bp as flags_admin_bp
     from controller.jobs_admin_controller import bp as jobs_admin_bp
-    from experiments.controller import bp as experiments_bp
     from support.admin_controller import bp as support_admin_bp
     from support.accounts_controller import bp as support_accounts_bp
     from support.controller import bp as support_bp
@@ -168,7 +167,7 @@ def create_app(config_overrides=None, service="api"):
                       action_bp, goal_bp, health_bp, verification_bp,
                       password_reset_bp, account_bp, error_bp, consents_bp,
                       analytics_bp, suggestions_bp, action_log_bp, unsubscribe_bp, profile_bp, inbox_bp,
-                      csp_report_bp, telemetry_bp, email_change_bp, survey_bp, mfa_bp, passkeys_bp, reauth_bp, rbac_me_bp, rbac_admin_bp, flags_admin_bp, jobs_admin_bp, experiments_bp, support_admin_bp, support_accounts_bp, support_bp, storage_bp, avatars_bp, places_bp, social_bp, social_moderation_bp, social_discover_bp, social_invites_bp, social_contacts_bp, social_chat_bp, suggestions_admin_bp, analytics_admin_bp, api_docs_bp, calendar_feed_bp, auth_token_bp, devices_bp, app_config_bp, webhooks_bp, data_import_bp, ai_bp, billing_bp):
+                      csp_report_bp, telemetry_bp, email_change_bp, survey_bp, mfa_bp, passkeys_bp, reauth_bp, rbac_me_bp, rbac_admin_bp, flags_admin_bp, jobs_admin_bp, support_admin_bp, support_accounts_bp, support_bp, storage_bp, avatars_bp, places_bp, social_bp, social_moderation_bp, social_discover_bp, social_invites_bp, social_contacts_bp, social_chat_bp, suggestions_admin_bp, analytics_admin_bp, api_docs_bp, calendar_feed_bp, auth_token_bp, devices_bp, app_config_bp, webhooks_bp, data_import_bp, ai_bp, billing_bp):
         app.register_blueprint(blueprint)
 
     from util.derived_signals import register as register_derived_signals

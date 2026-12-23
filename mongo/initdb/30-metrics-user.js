@@ -20,7 +20,6 @@ const VIEWS = {
   metrics_view_support: ["support_tickets", { status: 1, type: 1, created_at: 1 }],
   metrics_view_outbox: ["deliveries", { channel: 1, status: 1, created_at: 1 }],
   metrics_view_sessions: ["sessions", { expires_at: 1 }],
-  metrics_view_experiments: ["experiments", { status: 1 }],
   metrics_view_flags: ["flags", { enabled: 1 }],
 };
 // OB-13: plan 10 creates the field-limited view `metrics_view_billing` (plan, state, currency, mrr; no customer or invoice

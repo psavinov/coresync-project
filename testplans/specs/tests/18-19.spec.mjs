@@ -237,31 +237,3 @@ test('ADM-015/016 · Moderation reports and support tickets listed', async () =>
   test.info().annotations.push({ type: 'resolve', description: `${up.status} ${JSON.stringify(up.body).slice(0, 200)}` });
   expect(up.status).toBeLessThan(300);
 });
-
-// ---------------- experiments (I-14.10) ----------------
-test('ADM-017/018 · A/B experiment: create, start, expose, results; locked while running', async () => {
-  const key = `e2e_exp_${Date.now()}`;
-  const flag = `${key}_flag`;
-  const f = await raw('POST', '/admin/flags', A.token, { _id: flag, type: 'variant', enabled: true, rollout: 100, variants: [{ key: 'a', weight: 50 }, { key: 'b', weight: 50 }], default_variant: 'a' });
-  expect(f.status, JSON.stringify(f.body)).toBeLessThan(300);
-  const c = await raw('POST', '/admin/experiments', A.token, { _id: key, flag, control: 'a', metric: 'onboarding_completed', baseline: 0.3, mde: 0.1 });
-  expect(c.status, JSON.stringify(c.body)).toBe(201);
-  expect(c.body.status).toBe('draft');
-  const s = await raw('POST', `/admin/experiments/${key}/start`, A.token);
-  expect(s.status, JSON.stringify(s.body)).toBeLessThan(300);
-  expect(s.body.min_sample_per_arm).toBeGreaterThan(0);
-  const u = await persona();
-  const e = await raw('POST', `/api/v1/me/experiments/${key}/exposure`, u.token);
-  expect(['a', 'b']).toContain(e.body.variant);
-  const res = await raw('GET', `/admin/experiments/${key}/results`, A.token);
-  expect(res.status).toBe(200);
-  expect(JSON.stringify(res.body)).toMatch(/collecting/);
-  // ADM-018
-  const p = await raw('PATCH', `/admin/experiments/${key}`, A.token, { metric: 'signup_completed' });
-  expect(p.status).toBe(409);
-  const d = await raw('DELETE', `/admin/experiments/${key}`, A.token);
-  expect(d.status).toBeGreaterThanOrEqual(400);
-  const stop = await raw('POST', `/admin/experiments/${key}/stop`, A.token);
-  expect(stop.status).toBeLessThan(300);
-  await raw('DELETE', `/admin/flags/${flag}`, A.token);
-});

@@ -174,7 +174,6 @@ RBAC_INDEXES = [
 RBAC_COLLECTIONS = ("roles", "role_assignments", "rbac_settings", "usage_counters", "audit_log")
 # 0034: feature flags (I-14.08), keyed by `_id`; no extra indexes.
 FLAG_COLLECTIONS = ("flags", "flag_settings")
-EXPERIMENT_COLLECTIONS = ("experiments",)
 # 0037: support tickets (I-14.11): the admin list (newest activity first, by status / assignee) and lookups.
 SUPPORT_INDEXES = [
     ("support_tickets", [("status", ASCENDING), ("last_message_at", DESCENDING)], {"name": "status_activity"}),

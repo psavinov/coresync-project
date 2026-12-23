@@ -57,7 +57,7 @@ LIMITERS = (
     "admin", "ai", "app_config", "auth_token", "auth_token_revoke", "avatar_confirm", "avatar_delete", "avatar_get",
     "avatar_upload", "billing_checkout", "billing_plans", "billing_portal", "billing_webhook", "calendar_feed", "challenge", "change_password", "check_ins", "client_errors", "client_events",
     "consents", "csp_reports", "data_export", "delete_account", "device_register", "email_change",
-    "email_change_cancel", "email_change_confirm", "experiment_exposure", "forgot_account", "forgot_password",
+    "email_change_cancel", "email_change_confirm", "forgot_account", "forgot_password",
     "google", "import_commit", "import_preview", "login", "login_account", "mfa", "mfa_disable", "mfa_enable",
     "mfa_login", "mfa_recovery_codes", "mfa_setup", "passkey_delete", "passkey_login", "passkey_login_options",
     "passkey_options", "passkey_register", "passkey_rename", "place", "places", "profile_preview", "profile_update",
@@ -137,7 +137,7 @@ WEB_VITALS_CLS = (0.05, 0.1, 0.15, 0.25, 0.5)                   # CLS 0.1/0.25 (
 DOMAIN_EVENTS = (
     "user_signed_up", "user_logged_in", "email_verified", "value_created", "goal_created", "goal_achieved",
     "action_created", "check_in_recorded", "report_generated", "data_imported", "invite_sent", "invite_accepted",
-    "subscription_started", "subscription_canceled", "survey_answered", "survey_dismissed", "experiment_exposed",
+    "subscription_started", "subscription_canceled", "survey_answered", "survey_dismissed",
     "account_deleted", "data_exported", "support_ticket_opened", "quick_add_drafted",
 )
 OPERATIONAL_EVENTS = ("account_deleted", "data_exported", "support_ticket_opened")
@@ -174,7 +174,7 @@ REPEAT_TYPES = ("none", "daily", "weekly", "bi-weekly", "monthly", "yearly")   #
 SCORE_STATS = ("avg", "p10", "p50", "p90")
 VALUE_STATUSES = ("none", "aligned", "needs_attention", "over_invested")    # report.engine STATUS_*
 FOLLOW_THROUGH_STATS = ("avg", "p50")
-EXPORTER_QUERIES = ("kpi", "plan_stats", "moderation", "support", "outbox", "sessions", "experiments", "flags", "billing")
+EXPORTER_QUERIES = ("kpi", "plan_stats", "moderation", "support", "outbox", "sessions", "flags", "billing")
 # OB-13 revenue (designed ahead of plan 10: today the backend has no billing code, so the series stay absent).
 BILLING_PLANS = ("free", "plus", "pro", "team")
 SUBSCRIPTION_STATES = ("trialing", "active", "past_due", "canceled")
@@ -321,7 +321,6 @@ EXPORTER_DEFINITIONS = (
     _exporter("coresync_email_outbox_pending", GAUGE, "Email deliveries not yet sent (pending, sending, failed and retrying)"),
     _exporter("coresync_email_outbox_oldest_age_seconds", GAUGE, "Age of the oldest email delivery not yet sent"),
     _exporter("coresync_sessions_active", GAUGE, "Refresh sessions that have not expired"),
-    _exporter("coresync_experiments_running", GAUGE, "Experiments with status running"),
     _exporter("coresync_flags_enabled", GAUGE, "Feature flags whose master switch is on"),
     _exporter("coresync_goal_target_fill_ratio", GAUGE, "Share of open goals with the min / mid / max target set",
               {"level": TARGET_LEVELS}),
