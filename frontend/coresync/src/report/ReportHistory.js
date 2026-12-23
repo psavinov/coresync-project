@@ -22,7 +22,8 @@ const TICKS = [0, 25, 50, 75, 100];
  * previous snapshot.
  */
 export function historyPoints(snapshots, valueId = '') {
-  const ordered = [...snapshots].sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+  // the list comes newest first; reversed, two reports saved in the same second keep their order (B-125)
+  const ordered = [...snapshots].reverse().sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
   return ordered.map((snap, i) => {
     const prev = ordered[i - 1];
     const pct = (n) => (typeof n === 'number' ? Math.round(n * 100) : null);
@@ -110,7 +111,8 @@ const ReportHistory = memo(function ReportHistory({ values = [] }) {
     const moves = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: last };
     if (event.key in moves) {
       event.preventDefault();
-      setHover(Math.max(0, Math.min(last, hover === null ? last : moves[event.key])));
+      const start = hover === null && event.key.startsWith('Arrow');      // the first arrow shows the newest; Home and End jump (B-125)
+      setHover(Math.max(0, Math.min(last, start ? last : moves[event.key])));
     } else if (event.key === 'Enter' && hover !== null) {
       event.preventDefault();
       openSnapshot(points[hover]);

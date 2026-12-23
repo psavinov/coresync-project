@@ -94,6 +94,14 @@ describe('ReportHistory (I-02.18)', () => {
     expect(screen.getByText('Opened saved report')).toBeInTheDocument();
   });
 
+  test('Home goes to the oldest report, also as the first key; same-second reports keep their order (B-125)', () => {
+    renderHistory();
+    fireEvent.keyDown(screen.getByRole('slider'), { key: 'Home' });
+    expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '1');
+    const twin = (id) => ({ ...SNAPS[0], id, created_at: '2026-12-23 10:00:00' });
+    expect(historyPoints([twin('newer'), twin('older')]).map((p) => p.id)).toEqual(['older', 'newer']);
+  });
+
   test('table rows open the saved report and compare it with the one before (RP-01)', () => {
     renderHistory();
     const table = screen.getByRole('table');
