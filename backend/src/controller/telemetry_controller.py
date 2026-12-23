@@ -1,4 +1,4 @@
-"""Web vitals beacon (OB-22, plans/2026-Improvements/Observability/OB-22-web-vitals-beacon.md).
+"""Web vitals beacon (OB-22, plans/Observability/OB-22-web-vitals-beacon.md).
 
 `POST /api/v1/telemetry/vitals` - the SPA reports LCP, INP, CLS and TTFB of one page view, only when the visitor
 allowed analytics in the cookie choice (docs/privacy/business-metrics.md §7: reading the Performance API is

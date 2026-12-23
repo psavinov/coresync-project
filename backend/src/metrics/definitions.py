@@ -1,4 +1,4 @@
-"""Every application metric, declared once (OB-02, plans/2026-Improvements/Observability/Metrics-Catalog.md).
+"""Every application metric, declared once (OB-02, plans/Observability/Metrics-Catalog.md).
 
 A metric is a name, a type, help text, labels and, for each label, the **closed list of values** it may carry (an
 unknown value is counted as `other`). Nothing here imports prometheus_client: `metrics.bind()` builds the objects

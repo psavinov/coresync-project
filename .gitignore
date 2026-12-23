@@ -1,9 +1,3 @@
-# Local planning docs (not tracked)
-plans/
-
-# Project documentation: kept locally, never committed (root folder only)
-/docs/
-
 # OS / editor
 .DS_Store
 

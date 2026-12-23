@@ -1,0 +1,752 @@
+[
+ {
+  "step": "landing",
+  "file": "01-landing.png",
+  "note": "",
+  "ms": 546,
+  "h1": "Welcome to CoreSync",
+  "primaries": [
+   "Reject all",
+   "Accept all",
+   "Choose"
+  ],
+  "primariesInView": [
+   "Reject all",
+   "Accept all",
+   "Choose"
+  ],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Get started 117×32",
+   "Load the map 129×38",
+   "Open in Google Maps 189×38",
+   "Help 31×17",
+   "What’s new 76×17",
+   "Accessibility 83×17",
+   "Security 55×17",
+   "Privacy policy 92×17",
+   "Terms of service 111×17",
+   "Cookie notice 91×17",
+   "Cookie settings 103×21",
+   "Reject all 78×31",
+   "Accept all 84×31",
+   "Choose 69×31"
+  ],
+  "scrollScreens": 3.6,
+  "words": 336,
+  "alerts": []
+ },
+ {
+  "step": "signup-dialog",
+  "file": "02-signup-dialog.png",
+  "note": "",
+  "ms": 656,
+  "h1": "Welcome to CoreSync",
+  "primaries": [
+   "Sign up",
+   "Reject all",
+   "Accept all",
+   "Choose"
+  ],
+  "primariesInView": [
+   "Sign up",
+   "Reject all",
+   "Accept all",
+   "Choose"
+  ],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Get started 117×32",
+   "Close 32×32",
+   "Log in 46×20",
+   "name 419×38",
+   "email 419×38",
+   "password 419×38",
+   "confirmPassword 419×38",
+   "dob 419×38",
+   "subscribe-switch 32×16",
+   "terms-switch 32×16",
+   "Terms of service 111×17",
+   "Privacy policy 92×17",
+   "website 195×30",
+   "altcha_checkbox_34099448 18×18",
+   "Close 69×38",
+   "Sign up 83×38",
+   "Load the map 129×38",
+   "Open in Google Maps 189×38",
+   "Help 31×17",
+   "What’s new 76×17",
+   "Accessibility 83×17",
+   "Security 55×17",
+   "Privacy policy 92×17",
+   "Terms of service 111×17",
+   "Cookie notice 91×17",
+   "Cookie settings 103×21",
+   "Reject all 78×31",
+   "Accept all 84×31",
+   "Choose 69×31"
+  ],
+  "scrollScreens": 3.6,
+  "words": 377,
+  "alerts": []
+ },
+ {
+  "step": "onb-welcome",
+  "file": "03-onb-welcome.png",
+  "note": "",
+  "ms": 4260,
+  "h1": "Welcome (hidden)",
+  "primaries": [
+   "Let's start"
+  ],
+  "primariesInView": [
+   "Let's start"
+  ],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "Let's start 102×38",
+   "Skip setup 105×38"
+  ],
+  "scrollScreens": 1.1,
+  "words": 76,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1"
+  ]
+ },
+ {
+  "step": "onb-values",
+  "file": "04-onb-values.png",
+  "note": "",
+  "ms": 407,
+  "h1": "Welcome (hidden)",
+  "primaries": [
+   "Next"
+  ],
+  "primariesInView": [
+   "Next"
+  ],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "Search values 672×38",
+   "Back 63×38",
+   "Next 61×38",
+   "Skip setup 105×38"
+  ],
+  "scrollScreens": 1.1,
+  "words": 195,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1",
+   "0 picked (3–5)"
+  ]
+ },
+ {
+  "step": "onb-values-picked",
+  "file": "05-onb-values-picked.png",
+  "note": "",
+  "ms": 452,
+  "h1": "Welcome (hidden)",
+  "primaries": [
+   "Next"
+  ],
+  "primariesInView": [
+   "Next"
+  ],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "Search values 672×38",
+   "Back 63×38",
+   "Next 61×38",
+   "Skip setup 105×38"
+  ],
+  "scrollScreens": 1.1,
+  "words": 203,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1",
+   "3 picked (3–5)"
+  ]
+ },
+ {
+  "step": "onb-importance",
+  "file": "06-onb-importance.png",
+  "note": "",
+  "ms": 421,
+  "h1": "Welcome (hidden)",
+  "primaries": [
+   "Next"
+  ],
+  "primariesInView": [
+   "Next"
+  ],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "weight-4a68387e-8827-4401-8a87-5fb79b222 439×24",
+   "weight-2e25f131-f953-4703-b667-2268e5c42 439×24",
+   "weight-fea2cf8a-3b46-41b2-b9b1-8bedaf968 439×24",
+   "Back 63×38",
+   "Next 61×38",
+   "Skip setup 105×38"
+  ],
+  "scrollScreens": 1.1,
+  "words": 83,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1"
+  ]
+ },
+ {
+  "step": "onb-goals",
+  "file": "07-onb-goals.png",
+  "note": "",
+  "ms": 406,
+  "h1": "Welcome (hidden)",
+  "primaries": [
+   "Next"
+  ],
+  "primariesInView": [],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "goal-4a68387e-8827-4401-8a87-5fb79b222df 16×16",
+   "goal-4a68387e-8827-4401-8a87-5fb79b222df 16×16",
+   "goal-4a68387e-8827-4401-8a87-5fb79b222df 16×16",
+   "goal-4a68387e-8827-4401-8a87-5fb79b222df 16×16",
+   "goal-4a68387e-8827-4401-8a87-5fb79b222df 16×16",
+   "goal-4a68387e-8827-4401-8a87-5fb79b222df 16×16",
+   "goal-4a68387e-8827-4401-8a87-5fb79b222df 16×16",
+   "goal-2e25f131-f953-4703-b667-2268e5c42a3 16×16",
+   "goal-2e25f131-f953-4703-b667-2268e5c42a3 16×16",
+   "goal-2e25f131-f953-4703-b667-2268e5c42a3 16×16",
+   "goal-2e25f131-f953-4703-b667-2268e5c42a3 16×16",
+   "goal-2e25f131-f953-4703-b667-2268e5c42a3 16×16",
+   "goal-2e25f131-f953-4703-b667-2268e5c42a3 16×16",
+   "goal-2e25f131-f953-4703-b667-2268e5c42a3 16×16",
+   "goal-fea2cf8a-3b46-41b2-b9b1-8bedaf9688a 16×16",
+   "goal-fea2cf8a-3b46-41b2-b9b1-8bedaf9688a 16×16",
+   "goal-fea2cf8a-3b46-41b2-b9b1-8bedaf9688a 16×16",
+   "goal-fea2cf8a-3b46-41b2-b9b1-8bedaf9688a 16×16",
+   "goal-fea2cf8a-3b46-41b2-b9b1-8bedaf9688a 16×16",
+   "goal-fea2cf8a-3b46-41b2-b9b1-8bedaf9688a 16×16",
+   "goal-fea2cf8a-3b46-41b2-b9b1-8bedaf9688a 16×16",
+   "Back 63×38",
+   "Next 61×38",
+   "Skip setup 105×38"
+  ],
+  "scrollScreens": 1.1,
+  "words": 153,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1"
+  ]
+ },
+ {
+  "step": "onb-goals-filled",
+  "file": "08-onb-goals-filled.png",
+  "note": "",
+  "ms": 398,
+  "h1": "Welcome (hidden)",
+  "primaries": [
+   "Next"
+  ],
+  "primariesInView": [],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "goal-4a68387e-8827-4401-8a87-5fb79b222df 16×16",
+   "goal-4a68387e-8827-4401-8a87-5fb79b222df 16×16",
+   "goal-4a68387e-8827-4401-8a87-5fb79b222df 16×16",
+   "goal-4a68387e-8827-4401-8a87-5fb79b222df 16×16",
+   "goal-4a68387e-8827-4401-8a87-5fb79b222df 16×16",
+   "goal-4a68387e-8827-4401-8a87-5fb79b222df 16×16",
+   "Your goal for Health 512×38",
+   "goal-4a68387e-8827-4401-8a87-5fb79b222df 16×16",
+   "goal-2e25f131-f953-4703-b667-2268e5c42a3 16×16",
+   "goal-2e25f131-f953-4703-b667-2268e5c42a3 16×16",
+   "goal-2e25f131-f953-4703-b667-2268e5c42a3 16×16",
+   "goal-2e25f131-f953-4703-b667-2268e5c42a3 16×16",
+   "goal-2e25f131-f953-4703-b667-2268e5c42a3 16×16",
+   "goal-2e25f131-f953-4703-b667-2268e5c42a3 16×16",
+   "goal-2e25f131-f953-4703-b667-2268e5c42a3 16×16",
+   "goal-fea2cf8a-3b46-41b2-b9b1-8bedaf9688a 16×16",
+   "goal-fea2cf8a-3b46-41b2-b9b1-8bedaf9688a 16×16",
+   "goal-fea2cf8a-3b46-41b2-b9b1-8bedaf9688a 16×16",
+   "goal-fea2cf8a-3b46-41b2-b9b1-8bedaf9688a 16×16",
+   "goal-fea2cf8a-3b46-41b2-b9b1-8bedaf9688a 16×16",
+   "goal-fea2cf8a-3b46-41b2-b9b1-8bedaf9688a 16×16",
+   "goal-fea2cf8a-3b46-41b2-b9b1-8bedaf9688a 16×16",
+   "Back 63×38",
+   "Next 61×38",
+   "Skip setup 105×38"
+  ],
+  "scrollScreens": 1.1,
+  "words": 153,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1"
+  ]
+ },
+ {
+  "step": "onb-actions",
+  "file": "09-onb-actions.png",
+  "note": "",
+  "ms": 413,
+  "h1": "Welcome (hidden)",
+  "primaries": [
+   "Finish"
+  ],
+  "primariesInView": [
+   "Finish"
+  ],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "action-ab399e80-80d8-4f58-9143-9b1f66619 16×16",
+   "action-ab399e80-80d8-4f58-9143-9b1f66619 16×16",
+   "action-ab399e80-80d8-4f58-9143-9b1f66619 16×16",
+   "action-85deede3-d7dd-40f4-8871-89bfd9f2c 16×16",
+   "action-85deede3-d7dd-40f4-8871-89bfd9f2c 16×16",
+   "action-85deede3-d7dd-40f4-8871-89bfd9f2c 16×16",
+   "action-53a1571b-2ec1-4c87-9728-20bdc5e9b 16×16",
+   "action-53a1571b-2ec1-4c87-9728-20bdc5e9b 16×16",
+   "action-53a1571b-2ec1-4c87-9728-20bdc5e9b 16×16",
+   "Back 63×38",
+   "Finish 71×38",
+   "Skip setup 105×38"
+  ],
+  "scrollScreens": 1.1,
+  "words": 123,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1"
+  ]
+ },
+ {
+  "step": "today-first",
+  "file": "10-today-first.png",
+  "note": "",
+  "ms": 436,
+  "h1": "Today (hidden)",
+  "primaries": [],
+  "primariesInView": [],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "Open report 94×24",
+   "Hide for 30 days 114×23"
+  ],
+  "scrollScreens": 1.1,
+  "words": 92,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1",
+   "1 goal has no clear targets.\nOpen report\nHide for 30 days"
+  ]
+ },
+ {
+  "step": "values",
+  "file": "11-values.png",
+  "note": "",
+  "ms": 456,
+  "h1": "Values (hidden)",
+  "primaries": [
+   "Add a value"
+  ],
+  "primariesInView": [
+   "Add a value"
+  ],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "Map 47×31",
+   "Add a value 114×31",
+   "Health 63×24",
+   "Actions for Health 24×31",
+   "Family 63×24",
+   "Actions for Family 24×31",
+   "Knowledge 109×24",
+   "Actions for Knowledge 24×31"
+  ],
+  "scrollScreens": 1.1,
+  "words": 58,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1"
+  ]
+ },
+ {
+  "step": "value-detail",
+  "file": "12-value-detail.png",
+  "note": "",
+  "ms": 389,
+  "h1": "Health (hidden)",
+  "primaries": [
+   "Add a goal"
+  ],
+  "primariesInView": [
+   "Add a goal"
+  ],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "Run a 5k race 208×36",
+   "Add a goal 107×31",
+   "hide-achieved-switch 32×16",
+   "Run a 5k race 658×24"
+  ],
+  "scrollScreens": 1.1,
+  "words": 47,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1"
+  ]
+ },
+ {
+  "step": "goal-detail",
+  "file": "13-goal-detail.png",
+  "note": "",
+  "ms": 385,
+  "h1": "Run a 5k race (hidden)",
+  "primaries": [],
+  "primariesInView": [],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "Run a 5k race 208×36",
+   "Back to Health 130×24",
+   "Edit goal 93×31",
+   "Mark as achieved 153×31",
+   "Delete goal 111×31",
+   "Mark Minimum reached 217×31",
+   "Options for \"Book a general check-up\" 44×31",
+   "Add action for Minimum 91×23",
+   "Mark Target reached 217×31",
+   "Add action for Target 91×23",
+   "Mark Stretch reached 217×31",
+   "Add action for Stretch 91×23",
+   "Add sub-goal 126×31"
+  ],
+  "scrollScreens": 1.1,
+  "words": 114,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1"
+  ]
+ },
+ {
+  "step": "goal-editor-details",
+  "file": "14-goal-editor-details.png",
+  "note": "",
+  "ms": 350,
+  "h1": "Run a 5k race (hidden)",
+  "primaries": [
+   "Save"
+  ],
+  "primariesInView": [
+   "Save"
+  ],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "Run a 5k race 208×36",
+   "Back to Health 130×24",
+   "Edit goal 93×31",
+   "Mark as achieved 153×31",
+   "Delete goal 111×31",
+   "Mark Minimum reached 217×31",
+   "Options for \"Book a general check-up\" 44×31",
+   "Add action for Minimum 91×23",
+   "Mark Target reached 217×31",
+   "Add action for Target 91×23",
+   "Mark Stretch reached 217×31",
+   "Add action for Stretch 91×23",
+   "Add sub-goal 126×31",
+   "Close 16×16",
+   "Details 230×40",
+   "Targets 230×40",
+   "customTitle 460×38",
+   "goal-weight 460×24",
+   "custom-switch 32×16"
+  ],
+  "scrollScreens": 1.1,
+  "words": 114,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1"
+  ]
+ },
+ {
+  "step": "goal-editor-targets",
+  "file": "15-goal-editor-targets.png",
+  "note": "",
+  "ms": 370,
+  "h1": "Run a 5k race (hidden)",
+  "primaries": [
+   "Save"
+  ],
+  "primariesInView": [
+   "Save"
+  ],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "Run a 5k race 208×36",
+   "Back to Health 130×24",
+   "Edit goal 93×31",
+   "Mark as achieved 153×31",
+   "Delete goal 111×31",
+   "Mark Minimum reached 217×31",
+   "Options for \"Book a general check-up\" 44×31",
+   "Add action for Minimum 91×23",
+   "Mark Target reached 217×31",
+   "Add action for Target 91×23",
+   "Mark Stretch reached 217×31",
+   "Add action for Stretch 91×23",
+   "Add sub-goal 126×31",
+   "Close 16×16",
+   "Details 230×40",
+   "Targets 230×40"
+  ],
+  "scrollScreens": 1.1,
+  "words": 114,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1"
+  ]
+ },
+ {
+  "step": "goal-detail-targets",
+  "file": "16-goal-detail-targets.png",
+  "note": "",
+  "ms": 399,
+  "h1": "Run a 5k race (hidden)",
+  "primaries": [],
+  "primariesInView": [],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "Run a 5k race 208×36",
+   "Back to Health 130×24",
+   "Edit goal 93×31",
+   "Mark as achieved 153×31",
+   "Delete goal 111×31",
+   "Mark Minimum reached 217×31",
+   "Options for \"Book a general check-up\" 44×31",
+   "Add action for Minimum 91×23",
+   "Mark Target reached 217×31",
+   "Add action for Target 91×23",
+   "Mark Stretch reached 217×31",
+   "Add action for Stretch 91×23",
+   "Add sub-goal 126×31"
+  ],
+  "scrollScreens": 1.1,
+  "words": 114,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1"
+  ]
+ },
+ {
+  "step": "action-editor",
+  "file": "17-action-editor.png",
+  "note": "",
+  "ms": 385,
+  "h1": "Run a 5k race (hidden)",
+  "primaries": [
+   "Save"
+  ],
+  "primariesInView": [
+   "Save"
+  ],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "Run a 5k race 208×36",
+   "Back to Health 130×24",
+   "Edit goal 93×31",
+   "Mark as achieved 153×31",
+   "Delete goal 111×31",
+   "Mark Minimum reached 217×31",
+   "Options for \"Book a general check-up\" 44×31",
+   "Add action for Minimum 91×23",
+   "Mark Target reached 217×31",
+   "Add action for Target 91×23",
+   "Mark Stretch reached 217×31",
+   "Add action for Stretch 91×23",
+   "Add sub-goal 126×31",
+   "Close 16×16",
+   "startDate 224×38",
+   "Start time 224×38",
+   "repeat-switch 32×16",
+   "summary 460×38",
+   "notify-switch 32×16"
+  ],
+  "scrollScreens": 1.1,
+  "words": 114,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1"
+  ]
+ },
+ {
+  "step": "action-editor-filled",
+  "file": "18-action-editor-filled.png",
+  "note": "",
+  "ms": 469,
+  "h1": "Run a 5k race (hidden)",
+  "primaries": [
+   "Save"
+  ],
+  "primariesInView": [
+   "Save"
+  ],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "Run a 5k race 208×36",
+   "Back to Health 130×24",
+   "Edit goal 93×31",
+   "Mark as achieved 153×31",
+   "Delete goal 111×31",
+   "Mark Minimum reached 217×31",
+   "Options for \"Book a general check-up\" 44×31",
+   "Add action for Minimum 91×23",
+   "Mark Target reached 217×31",
+   "Add action for Target 91×23",
+   "Mark Stretch reached 217×31",
+   "Add action for Stretch 91×23",
+   "Add sub-goal 126×31",
+   "Close 16×16",
+   "startDate 224×38",
+   "Start time 224×38",
+   "repeat-switch 32×16",
+   "DailyWeeklyEvery 2 weeksMonthlyYearly 460×38",
+   "endDate 224×38",
+   "End time 224×38",
+   "summary 460×38",
+   "notify-switch 32×16"
+  ],
+  "scrollScreens": 1.1,
+  "words": 114,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1"
+  ]
+ },
+ {
+  "step": "today-due",
+  "file": "19-today-due.png",
+  "note": "",
+  "ms": 516,
+  "h1": "Today (hidden)",
+  "primaries": [],
+  "primariesInView": [],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "Open report 94×24",
+   "Hide for 30 days 114×23"
+  ],
+  "scrollScreens": 1.1,
+  "words": 104,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1",
+   "1 goal has no clear targets.\nOpen report\nHide for 30 days"
+  ]
+ },
+ {
+  "step": "today-done",
+  "file": "20-today-done.png",
+  "note": "",
+  "ms": 365,
+  "h1": "Today (hidden)",
+  "primaries": [],
+  "primariesInView": [],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "Open report 94×24",
+   "Hide for 30 days 114×23"
+  ],
+  "scrollScreens": 1.1,
+  "words": 87,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1",
+   "1 goal has no clear targets.\nOpen report\nHide for 30 days"
+  ]
+ },
+ {
+  "step": "report",
+  "file": "21-report.png",
+  "note": "",
+  "ms": 1260,
+  "h1": "Report (hidden)",
+  "primaries": [
+   "Add targets",
+   "Review importance",
+   "Add targets: Run a 5k race"
+  ],
+  "primariesInView": [
+   "Add targets",
+   "Review importance",
+   "Add targets: Run a 5k race"
+  ],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "Weekly review 132×31",
+   "History 83×31",
+   "Save as PDF 119×31",
+   "Add targets 95×31",
+   "Hide for 30 days: \"1 goal has no clear t 128×31",
+   "Review importance 144×31",
+   "Hide for 30 days: \"Your priorities could 128×31",
+   "Run a 5k race 103×20",
+   "Add targets: Run a 5k race 95×31",
+   "Hide for 30 days: \"Run a 5k race: missin 128×31",
+   "Plan an action: Family 111×31",
+   "Review importance: Health 144×31",
+   "Plan an action: Knowledge 111×31",
+   "Family 49×20",
+   "Health 49×20",
+   "Knowledge 85×20"
+  ],
+  "scrollScreens": 1.1,
+  "words": 300,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1"
+  ]
+ },
+ {
+  "step": "today-returning",
+  "file": "22-today-returning.png",
+  "note": "",
+  "ms": 507,
+  "h1": "Today (hidden)",
+  "primaries": [],
+  "primariesInView": [],
+  "smallTargets": [
+   "Skip to content 1×44",
+   "A 121×20",
+   "Resend link 94×31",
+   "Open report 94×24",
+   "Hide for 30 days 114×23"
+  ],
+  "scrollScreens": 1.1,
+  "words": 87,
+  "alerts": [
+   "Please confirm your email address. We sent a link to e2e+uxwalk-mxn0oy38-17081-1",
+   "1 goal has no clear targets.\nOpen report\nHide for 30 days"
+  ]
+ }
+]

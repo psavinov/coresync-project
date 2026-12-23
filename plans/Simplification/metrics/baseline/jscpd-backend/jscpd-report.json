@@ -1,0 +1,309 @@
+{
+  "duplicates": [
+    {
+      "firstFile": {
+        "end": 68,
+        "endLoc": {
+          "column": 74,
+          "line": 68,
+          "position": 2509
+        },
+        "name": "controller/csp_report_controller.py",
+        "start": 63,
+        "startLoc": {
+          "column": 4,
+          "line": 63,
+          "position": 2243
+        }
+      },
+      "format": "python",
+      "fragment": "    try:\n        limit = max(1, min(MAX_PAGE, int(request.args.get(\"limit\", 50))))\n        offset = max(0, int(request.args.get(\"offset\", 0)))\n    except ValueError:\n        limit, offset = 50, 0\n    sort = \"count\" if request.args.get(\"sort\") == \"count\" else \"last_seen\"",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 71,
+        "endLoc": {
+          "column": 74,
+          "line": 71,
+          "position": 2417
+        },
+        "name": "controller/error_controller.py",
+        "start": 66,
+        "startLoc": {
+          "column": 4,
+          "line": 66,
+          "position": 2151
+        }
+      },
+      "tokens": 74
+    },
+    {
+      "firstFile": {
+        "end": 130,
+        "endLoc": {
+          "column": 10,
+          "line": 130,
+          "position": 5931
+        },
+        "name": "controller/goal_controller.py",
+        "start": 124,
+        "startLoc": {
+          "column": 77,
+          "line": 124,
+          "position": 5634
+        }
+      },
+      "format": "python",
+      "fragment": "    action_ids = [a[\"_id\"] for a in get_db().actions.find({\"goal_id\": goal_id, \"user_id\": user_id}, {\"_id\": 1})]\n    if action_ids:\n        reminder_skips.delete_many(get_db(), {\"action_id\": {\"$in\": action_ids}, \"user_id\": user_id})\n        reminder_schedule.remove_actions(get_db(), action_ids)\n        get_db().actions.delete_many({\"_id\": {\"$in\": action_ids}})\n\n    return Goal(**removed).to_json()",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 7,
+      "secondFile": {
+        "end": 138,
+        "endLoc": {
+          "column": 10,
+          "line": 138,
+          "position": 6281
+        },
+        "name": "controller/value_controller.py",
+        "start": 132,
+        "startLoc": {
+          "column": 79,
+          "line": 132,
+          "position": 5984
+        }
+      },
+      "tokens": 67
+    },
+    {
+      "firstFile": {
+        "end": 135,
+        "endLoc": {
+          "column": 21,
+          "line": 135,
+          "position": 5871
+        },
+        "name": "email_delivery/bounces.py",
+        "start": 127,
+        "startLoc": {
+          "column": 101,
+          "line": 127,
+          "position": 5569
+        }
+      },
+      "format": "python",
+      "fragment": "    \"\"\"Process every unseen message of an open imaplib-style connection; processed ones are deleted.\"\"\"\n    imap.select(\"INBOX\")\n    _, data = imap.search(None, \"UNSEEN\")\n    outcomes = []\n    for num in (data[0].split() if data and data[0] else []):\n        _, parts = imap.fetch(num, \"(RFC822)\")\n        raw = next((p[1] for p in parts if isinstance(p, tuple)), b\"\")\n        try:\n            outcomes.extend(process_message(db, raw))",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 9,
+      "secondFile": {
+        "end": 175,
+        "endLoc": {
+          "column": 21,
+          "line": 175,
+          "position": 8336
+        },
+        "name": "support/inbound.py",
+        "start": 167,
+        "startLoc": {
+          "column": 107,
+          "line": 167,
+          "position": 8034
+        }
+      },
+      "tokens": 88
+    },
+    {
+      "firstFile": {
+        "end": 97,
+        "endLoc": {
+          "column": 89,
+          "line": 97,
+          "position": 4254
+        },
+        "name": "jobs/inspect.py",
+        "start": 86,
+        "startLoc": {
+          "column": 8,
+          "line": 86,
+          "position": 3827
+        }
+      },
+      "format": "python",
+      "fragment": "        return None, None\n\n    def retry(self, failed_id):\n        message, queue = self._take(failed_id)\n        if message is None:\n            return None\n        self.broker.enqueue(_fresh(message))\n        return {\"actor\": message.actor_name, \"queue\": queue}\n\n    def discard(self, failed_id):\n        message, queue = self._take(failed_id)\n        return None if message is None else {\"actor\": message.actor_name, \"queue\": queue}",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 12,
+      "secondFile": {
+        "end": 163,
+        "endLoc": {
+          "column": 89,
+          "line": 163,
+          "position": 7143
+        },
+        "name": "jobs/inspect.py",
+        "start": 152,
+        "startLoc": {
+          "column": 8,
+          "line": 152,
+          "position": 6716
+        }
+      },
+      "tokens": 88
+    },
+    {
+      "firstFile": {
+        "end": 134,
+        "endLoc": {
+          "column": 3,
+          "line": 134,
+          "position": 5664
+        },
+        "name": "social/rules.py",
+        "start": 129,
+        "startLoc": {
+          "column": 18,
+          "line": 129,
+          "position": 5381
+        }
+      },
+      "format": "python",
+      "fragment": "        id=user_id, eligible=verdict.eligible, suspended=\"SOCIAL_SUSPENDED\" in verdict.codes,\n        discoverable=bool(social.get(\"discoverable\")), languages=frozenset(profile.get(\"languages\") or ()),\n        country=profile.get(\"country\"), invites_from=social.get(\"invites_from\") or \"matches\")\n\n\ndef load_pair(db, a, b, now=None):",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 171,
+        "endLoc": {
+          "column": 10,
+          "line": 171,
+          "position": 7757
+        },
+        "name": "social/rules.py",
+        "start": 168,
+        "startLoc": {
+          "column": 18,
+          "line": 168,
+          "position": 7461
+        }
+      },
+      "tokens": 62
+    },
+    {
+      "firstFile": {
+        "end": 93,
+        "endLoc": {
+          "column": 13,
+          "line": 93,
+          "position": 4191
+        },
+        "name": "suggestions/events.py",
+        "start": 88,
+        "startLoc": {
+          "column": 12,
+          "line": 88,
+          "position": 3914
+        }
+      },
+      "format": "python",
+      "fragment": "    changed = {}\n    for kind, collection in KINDS.items():\n        counts = _distinct_users(db, kind)\n        total_shown = sum(max(c.get(\"shown\", 0), c.get(\"accepted\", 0)) for c in counts.values())\n        total_accepted = sum(c.get(\"accepted\", 0) for c in counts.values())\n        prior = total_accepted / total_shown if total_shown else DEFAULT_PRIOR",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 123,
+        "endLoc": {
+          "column": 23,
+          "line": 123,
+          "position": 5784
+        },
+        "name": "suggestions/events.py",
+        "start": 118,
+        "startLoc": {
+          "column": 11,
+          "line": 118,
+          "position": 5497
+        }
+      },
+      "tokens": 76
+    }
+  ],
+  "statistics": {
+    "detectionDate": "",
+    "formats": {
+      "csv": {
+        "clones": 0,
+        "duplicatedLines": 0,
+        "duplicatedTokens": 0,
+        "lines": 5,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.0,
+        "percentageTokens": 0.0,
+        "sources": 1,
+        "tokens": 128
+      },
+      "json": {
+        "clones": 0,
+        "duplicatedLines": 0,
+        "duplicatedTokens": 0,
+        "lines": 611,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.0,
+        "percentageTokens": 0.0,
+        "sources": 9,
+        "tokens": 2637
+      },
+      "markdown": {
+        "clones": 0,
+        "duplicatedLines": 0,
+        "duplicatedTokens": 0,
+        "lines": 13,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.0,
+        "percentageTokens": 0.0,
+        "sources": 1,
+        "tokens": 251
+      },
+      "python": {
+        "clones": 6,
+        "duplicatedLines": 46,
+        "duplicatedTokens": 455,
+        "lines": 25918,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.17748283046531368,
+        "percentageTokens": 0.20401117353504283,
+        "sources": 244,
+        "tokens": 223027
+      },
+      "txt": {
+        "clones": 0,
+        "duplicatedLines": 0,
+        "duplicatedTokens": 0,
+        "lines": 112,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.0,
+        "percentageTokens": 0.0,
+        "sources": 3,
+        "tokens": 441
+      }
+    },
+    "total": {
+      "clones": 6,
+      "duplicatedLines": 46,
+      "duplicatedTokens": 455,
+      "lines": 26659,
+      "newClones": 0,
+      "newDuplicatedLines": 0,
+      "percentage": 0.17254960801230354,
+      "percentageTokens": 0.2008971936207414,
+      "sources": 258,
+      "tokens": 226484
+    }
+  }
+}

@@ -1,0 +1,10 @@
+[
+  [
+    "components/profile/SocialPrivacySettings.js",
+    "components/profile/CommunitySetup.js"
+  ],
+  [
+    "canvas/ActionEditor.js",
+    "canvas/ActionSuggestions.js"
+  ]
+]
