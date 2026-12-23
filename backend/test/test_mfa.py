@@ -1,5 +1,6 @@
 """TOTP MFA with recovery codes (I-13.04)."""
 import base64
+import hashlib
 import time
 from unittest import mock
 
@@ -77,6 +78,19 @@ def test_a_recovery_code_works_once(client, db, user):
     assert client.post("/auth/mfa", json={"mfa_token": token, "recovery_code": codes[1]}).status_code == 200
     assert body(client.get("/users/u1/mfa", headers=auth("u1")))["recovery_codes_left"] == 8
     assert db.notifications.count_documents({"i18n.code": "RECOVERY_CODE_USED"}) == 2
+
+
+def test_recovery_codes_are_bcrypt_hashes_and_older_ones_still_work(client, db, user):
+    _, codes = enrol(client)
+    records = db.users.find_one({"_id": "u1"})["mfa"]["recovery"]
+    assert all(set(r) == {"hash"} and r["hash"].startswith("$2b$10$") for r in records)
+    old = "ABCD-EFGH-JKLM"                                                   # stored before bcrypt: salted SHA-256
+    legacy = {"salt": "00ff", "hash": hashlib.sha256(b"00ff:ABCDEFGHJKLM").hexdigest()}
+    db.users.update_one({"_id": "u1"}, {"$set": {"mfa.recovery": [legacy, records[0]]}})
+    for code, status in ((old, 200), (old, 401), (codes[0], 200), (codes[0], 401)):
+        token = body(client.post("/auth/login", headers=BASIC))["mfa_token"]
+        assert client.post("/auth/mfa", json={"mfa_token": token, "recovery_code": code}).status_code == status
+    assert db.users.find_one({"_id": "u1"})["mfa"]["recovery"] == []
 
 
 def test_expired_forged_or_revoked_challenges_are_refused(client, db, user):
