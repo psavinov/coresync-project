@@ -1197,6 +1197,23 @@ export interface paths {
         patch: operations["action_update_action_notification_patch"];
         trace?: never;
     };
+    "/api/v1/users/{user_id}/actions/{action_id}/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pause an action from today (tomorrow when today is checked in already), I-04.30: until it's resumed or up to `until`. Paused days are never due and never missed. Pausing again changes the end. */
+        post: operations["action_pause_action_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users/{user_id}/actions/{action_id}/renew": {
         parameters: {
             query?: never;
@@ -1225,6 +1242,23 @@ export interface paths {
         put?: never;
         /** Undo an action archive; refused while its goal is archived (restore the goal instead). */
         post: operations["action_restore_action_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{user_id}/actions/{action_id}/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** End the action's pause (also one from "Pause everything"): it's due again from today. */
+        post: operations["action_resume_action_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1893,7 +1927,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Occurrences due in the last `days` (1–14) local days before today with no check-in, oldest first (I-02.22 weekly review: check them in or skip them in bulk). Archived actions don't count. */
+        /** Occurrences due in the last `days` (1–14) local days before today with no check-in, oldest first (I-02.22 weekly review: check them in or skip them in bulk; I-04.29: "Catch up" on Today). Archived act */
         get: operations["action_log_get_missed_occurrences_get"];
         put?: never;
         post?: never;
@@ -2019,6 +2053,23 @@ export interface paths {
         put?: never;
         /** Change password */
         post: operations["account_change_password_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{user_id}/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** "Pause everything" (I-04.30): all active actions, until resumed or up to `until`. */
+        post: operations["action_pause_account_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2191,6 +2242,23 @@ export interface paths {
         get: operations["report_get_report_recap_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{user_id}/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** End "Pause everything"; actions that were paused one by one stay paused. */
+        post: operations["action_resume_account_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2563,6 +2631,16 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AccountPause */
+        AccountPause: {
+            /** From */
+            from: string;
+            /**
+             * Until
+             * @default null
+             */
+            until?: string | null;
+        };
         /**
          * ActionCreate
          * @example {
@@ -3314,10 +3392,10 @@ export interface components {
             from: string;
             /**
              * Source
-             * @default renew
-             * @constant
+             * @default action
+             * @enum {string}
              */
-            source?: "renew";
+            source?: "action" | "account" | "renew";
             /**
              * Until
              * @default null
@@ -3709,6 +3787,8 @@ export interface components {
              * @default null
              */
             password?: string | null;
+            /** @default null */
+            paused?: components["schemas"]["AccountPause"] | null;
             /** Source */
             source: string;
             /** Subscribed To News */
@@ -3810,6 +3890,8 @@ export interface components {
             location: string | null;
             /** Name */
             name: string;
+            /** @default null */
+            paused: components["schemas"]["AccountPause"] | null;
             /** Source */
             source: string;
             /** Subscribed To News */
@@ -9526,7 +9608,10 @@ export interface operations {
     action_update_action_notification_patch: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description The item's ETag (`"<version>"`) as loaded; a newer version answers 412 PRECONDITION_FAILED and writes nothing (I-15.06, docs/api/concurrency.md). */
+                "If-Match"?: string;
+            };
             path: {
                 user_id: string;
                 action_id: string;
@@ -9593,6 +9678,126 @@ export interface operations {
                     "application/json": components["schemas"]["Error"] & {
                         /** @enum {unknown} */
                         code?: "NOT_FOUND";
+                    };
+                };
+            };
+            /** @description Error: `PRECONDITION_FAILED` */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "PRECONDITION_FAILED";
+                    };
+                };
+            };
+            /** @description Internal Server Error: `SERVER_ERROR` */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "SERVER_ERROR";
+                    };
+                };
+            };
+        };
+    };
+    action_pause_action_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The item's ETag (`"<version>"`) as loaded; a newer version answers 412 PRECONDITION_FAILED and writes nothing (I-15.06, docs/api/concurrency.md). */
+                "If-Match"?: string;
+            };
+            path: {
+                user_id: string;
+                action_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: date
+                     * @description The first active day again; without it the pause lasts until resumed.
+                     */
+                    until?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never> | unknown[];
+                };
+            };
+            /** @description Bad Request: `BAD_REQUEST`, `VALIDATION_ERROR` */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "BAD_REQUEST" | "VALIDATION_ERROR";
+                    };
+                };
+            };
+            /** @description Unauthorized: `UNAUTHORIZED` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "UNAUTHORIZED";
+                    };
+                };
+            };
+            /** @description Forbidden: `FORBIDDEN` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "FORBIDDEN";
+                    };
+                };
+            };
+            /** @description Not Found: `NOT_FOUND` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "NOT_FOUND";
+                    };
+                };
+            };
+            /** @description Error: `PRECONDITION_FAILED` */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "PRECONDITION_FAILED";
                     };
                 };
             };
@@ -9762,6 +9967,92 @@ export interface operations {
                     "application/json": components["schemas"]["Error"] & {
                         /** @enum {unknown} */
                         code?: "RESTORE_PARENT_FIRST";
+                    };
+                };
+            };
+            /** @description Internal Server Error: `SERVER_ERROR` */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "SERVER_ERROR";
+                    };
+                };
+            };
+        };
+    };
+    action_resume_action_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The item's ETag (`"<version>"`) as loaded; a newer version answers 412 PRECONDITION_FAILED and writes nothing (I-15.06, docs/api/concurrency.md). */
+                "If-Match"?: string;
+            };
+            path: {
+                user_id: string;
+                action_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never> | unknown[];
+                };
+            };
+            /** @description Unauthorized: `UNAUTHORIZED` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "UNAUTHORIZED";
+                    };
+                };
+            };
+            /** @description Forbidden: `FORBIDDEN` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "FORBIDDEN";
+                    };
+                };
+            };
+            /** @description Not Found: `NOT_FOUND` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "NOT_FOUND";
+                    };
+                };
+            };
+            /** @description Error: `PRECONDITION_FAILED` */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "PRECONDITION_FAILED";
                     };
                 };
             };
@@ -14373,6 +14664,93 @@ export interface operations {
             };
         };
     };
+    action_pause_account_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: date
+                     * @description The first active day again; without it the pause lasts until resumed.
+                     */
+                    until?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        paused: null | {
+                            /** Format: date */
+                            from: string;
+                            /** Format: date */
+                            until?: string;
+                        };
+                    };
+                };
+            };
+            /** @description Bad Request: `BAD_REQUEST`, `VALIDATION_ERROR` */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "BAD_REQUEST" | "VALIDATION_ERROR";
+                    };
+                };
+            };
+            /** @description Unauthorized: `UNAUTHORIZED` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "UNAUTHORIZED";
+                    };
+                };
+            };
+            /** @description Forbidden: `FORBIDDEN` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "FORBIDDEN";
+                    };
+                };
+            };
+            /** @description Internal Server Error: `SERVER_ERROR` */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "SERVER_ERROR";
+                    };
+                };
+            };
+        };
+    };
     email_change_cancel_email_change_delete: {
         parameters: {
             query?: never;
@@ -15334,6 +15712,71 @@ export interface operations {
                     "application/json": components["schemas"]["Error"] & {
                         /** @enum {unknown} */
                         code?: "NOT_FOUND";
+                    };
+                };
+            };
+            /** @description Internal Server Error: `SERVER_ERROR` */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "SERVER_ERROR";
+                    };
+                };
+            };
+        };
+    };
+    action_resume_account_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        paused: null | {
+                            /** Format: date */
+                            from: string;
+                            /** Format: date */
+                            until?: string;
+                        };
+                    };
+                };
+            };
+            /** @description Unauthorized: `UNAUTHORIZED` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "UNAUTHORIZED";
+                    };
+                };
+            };
+            /** @description Forbidden: `FORBIDDEN` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "FORBIDDEN";
                     };
                 };
             };

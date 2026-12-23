@@ -120,13 +120,6 @@ def test_renew_honours_if_match(client, db, headers, plan):
     assert stale.status_code == 412 and db.actions.find_one({})["end_date"] is not None
 
 
-def test_stop_reminding_an_open_ended_action_lasts(client, db, headers, plan):
-    """Its skip used to end on the start day."""
-    db.actions.insert_one(_daily())
-    assert client.patch("/users/u1/actions/a1/notifications", headers=headers, json={"mode": 2}).status_code == 200
-    assert db.reminder_skips.find_one({})["expire_at"].year == 9999
-
-
 def test_the_feed_uses_the_duration_and_leaves_paused_days_out():
     event = _event(_daily(duration_minutes=45, pauses=[{"from": "2026-01-03", "until": "2026-01-05"}]))
     assert event.decoded("dtend") - event.decoded("dtstart") == dt.timedelta(minutes=45)

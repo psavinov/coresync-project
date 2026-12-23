@@ -1,7 +1,7 @@
 from analytics import track
 from api_docs import api_doc
 from util import reminder_schedule
-from util import reminder_skips
+from util import pauses, reminder_skips
 import datetime
 import json
 
@@ -119,14 +119,17 @@ def update_action_notification(user_id, action_id):
     if action is None:
         return not_found("Action")
 
-    # BE-18: "end of today" / "end of the action's last day" in the user's timezone, stored as UTC.
+    # BE-18: "end of today" in the user's timezone, stored as UTC.
     tz = resolve_timezone(g.current_user)
-    if mode == 1:
-        expire_at = local_to_utc(end_of_day(local_now(tz)), tz)
-    else:
-        last_day = action.get("end_date") or (None if action.get("repeat") else action.get("start_date"))
-        expire_at = local_to_utc(end_of_day(last_day), tz) if last_day else END_OF_TIME
     now = utcnow()
+    if mode == 2:   # I-04.30: "stop reminding" (older clients) is a pause until the user resumes the action
+        reminder_skips.delete_many(get_db(), {"action_id": action_id, "user_id": user_id})
+        today = local_now(tz).date()
+        _save_pauses(user_id, action, pauses.started(action.get("pauses"), "action",
+                                                     pauses.start_day(get_db(), action, today), None, today))
+        return Notification(user_id=user_id, action_id=action_id, mode=mode, expire_at=END_OF_TIME, create_date=now,
+                            last_modified_date=now).to_json()
+    expire_at = local_to_utc(end_of_day(local_now(tz)), tz)
 
     updated_notification = reminder_skips.collection(get_db()).find_one_and_update(
         {"user_id": user_id, "action_id": action_id},
@@ -161,6 +164,101 @@ def update_action(user_id, action_id):
     return Action(**updated_action).to_json(), 200, {"ETag": etag(updated_action)}
 
 
+def _save_pauses(user_id, action, changed):
+    """Store an action's pauses and move its reminder; `(document, None)` or `(None, error response)`."""
+    if changed == (action.get("pauses") or []):
+        return action, None
+    update = {"pauses": changed, "last_modified_date": utcnow()}
+    before, problem = guarded_update(get_db().actions, {"_id": action["_id"], "user_id": user_id}, update, "Action")
+    if problem:
+        return None, problem
+    saved = after_update(before, update)
+    reminder_schedule.sync_action(get_db(), saved, reminder_schedule.user_timezone(g.current_user))
+    return saved, None
+
+
+def _pause_until(today):
+    """(`until` of the body as a date or None, None), or (None, error response): it must be after today."""
+    text = json_body().get("until")
+    if text is None:
+        return None, None
+    try:
+        until = datetime.date.fromisoformat(str(text))
+    except ValueError:
+        until = None
+    if until is None or until <= today:
+        return None, error(400, "`until` must be a day after today, like 2024-05-10.", code="VALIDATION_ERROR",
+                           fields=[{"field": "until", "rule": "other", "params": {}}])
+    return until, None
+
+
+PAUSE_BODY = {"type": "object", "properties": {"until": {"type": ["string", "null"], "format": "date", "description":
+              "The first active day again; without it the pause lasts until resumed."}}}
+
+
+@bp.route("/users/<user_id>/actions/<action_id>/pause", methods=["POST"])
+@returns_json
+@token_required
+@api_doc(request=PAUSE_BODY)
+def pause_action(user_id, action_id):
+    """Pause an action from today (tomorrow when today is checked in already), I-04.30: until it's resumed or up to
+    `until`. Paused days are never due and never missed. Pausing again changes the end."""
+    action = get_db().actions.find_one({"_id": action_id, "user_id": user_id, **ACTIVE})
+    if action is None:
+        return not_found("Action")
+    today = local_now(resolve_timezone(g.current_user)).date()
+    until, problem = _pause_until(today)
+    if problem:
+        return problem
+    saved, problem = _save_pauses(user_id, action, pauses.started(
+        action.get("pauses"), "action", pauses.start_day(get_db(), action, today), until, today))
+    return problem or (Action(**saved).to_json(), 200, {"ETag": etag(saved)})
+
+
+@bp.route("/users/<user_id>/actions/<action_id>/resume", methods=["POST"])
+@returns_json
+@token_required
+def resume_action(user_id, action_id):
+    """End the action's pause (also one from "Pause everything"): it's due again from today."""
+    action = get_db().actions.find_one({"_id": action_id, "user_id": user_id, **ACTIVE})
+    if action is None:
+        return not_found("Action")
+    today = local_now(resolve_timezone(g.current_user)).date()
+    saved, problem = _save_pauses(user_id, action, pauses.ended(action.get("pauses"), today))
+    return problem or (Action(**saved).to_json(), 200, {"ETag": etag(saved)})
+
+
+ACCOUNT_PAUSE = {"type": "object", "required": ["paused"], "properties": {"paused": {"anyOf": [
+    {"type": "null"}, {"type": "object", "required": ["from"], "properties": {
+        "from": {"type": "string", "format": "date"}, "until": {"type": "string", "format": "date"}}}]}}}
+
+
+@bp.route("/users/<user_id>/pause", methods=["POST"])
+@returns_json
+@token_required
+@api_doc(request=PAUSE_BODY, response={200: ACCOUNT_PAUSE})
+def pause_account(user_id):
+    """"Pause everything" (I-04.30): all active actions, until resumed or up to `until`."""
+    today = local_now(resolve_timezone(g.current_user)).date()
+    until, problem = _pause_until(today)
+    if problem:
+        return problem
+    paused = pauses.pause_everything(get_db(), g.current_user, today, until)
+    reminder_schedule.resync_user(get_db(), user_id, reminder_schedule.user_timezone(g.current_user))
+    return json.dumps({"paused": paused})
+
+
+@bp.route("/users/<user_id>/resume", methods=["POST"])
+@returns_json
+@token_required
+@api_doc(response={200: ACCOUNT_PAUSE})
+def resume_account(user_id):
+    """End "Pause everything"; actions that were paused one by one stay paused."""
+    pauses.resume_everything(get_db(), g.current_user, local_now(resolve_timezone(g.current_user)).date())
+    reminder_schedule.resync_user(get_db(), user_id, reminder_schedule.user_timezone(g.current_user))
+    return json.dumps({"paused": None})
+
+
 @bp.route("/users/<user_id>/actions/<action_id>/renew", methods=["POST"])
 @returns_json
 @token_required
@@ -175,11 +273,11 @@ def renew_action(user_id, action_id):
     last = action["end_date"].date() if action.get("repeat") and action.get("end_date") else None
     if last is None or last >= today:
         return Action(**action).to_json(), 200, {"ETag": etag(action)}
-    pauses = list(action.get("pauses") or [])
+    gaps = list(action.get("pauses") or [])
     resumes = last + datetime.timedelta(days=1)
     if resumes < today:
-        pauses.append({"from": resumes.isoformat(), "until": today.isoformat(), "source": "renew"})
-    update = {"end_date": None, "duration_minutes": action_minutes(action), "pauses": pauses, "last_modified_date": utcnow()}
+        gaps.append({"from": resumes.isoformat(), "until": today.isoformat(), "source": "renew"})
+    update = {"end_date": None, "duration_minutes": action_minutes(action), "pauses": gaps, "last_modified_date": utcnow()}
     before, problem = guarded_update(get_db().actions, query, update, "Action")
     if problem:
         return problem

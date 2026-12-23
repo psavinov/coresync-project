@@ -226,3 +226,10 @@ in to AI suggestions and adds a value "Coaching demo"; `--clear` removes it agai
 - Steps: 1. Open Today › "Catch up" › "Move to today". 2. With another one: "Move to tomorrow".
 - Expected: One-offs of the last 7 days are listed with their date. 1. "“<action>” is now due today." and it's in "Due
   today" at its old time. 2. "… is now due tomorrow."; it leaves the list. Neither counts as missed in the report.
+
+### TOD-038 · Pause everything
+- User: Free with several daily actions, one of them paused on its own (ACT-014)
+- Steps: 1. Settings › Notifications › "Pause everything" › "Until a date", next week › Pause. 2. Open Today. 3. Click
+  "Resume" in the banner.
+- Expected: 2. "Everything is paused until <date>." with "Resume"; nothing is due, no reminders or morning summary come.
+  3. "Welcome back. Your actions are due again from today."; all are due again except the one paused on its own.

@@ -341,12 +341,6 @@ def test_notification_mode_is_validated(client, db, headers, payload):
     assert client.patch("/users/u1/actions/a1/notifications", headers=headers, json=payload).status_code == 400
 
 
-def test_stop_notification_without_dates_never_expires(client, db, headers):
-    db.actions.insert_one(action_doc(start_date=None, end_date=None))
-    client.patch("/users/u1/actions/a1/notifications", headers=headers, json={"mode": 2})
-    assert db.reminder_skips.find_one({"action_id": "a1"})["expire_at"].year == 9999
-
-
 def test_deleting_action_removes_its_notifications(client, db, headers):
     db.actions.insert_one(action_doc())
     db.reminder_skips.insert_one({"_id": "n1", "user_id": "u1", "action_id": "a1", "mode": 1,

@@ -1,4 +1,4 @@
-"""Reminder skips ("hide for today" / "stop reminding"), formerly the `notifications` collection (I-08.01).
+"""Reminder skips ("hide for today"; "stop reminding" is a pause since I-04.30, util/pauses.py), formerly the `notifications` collection (I-08.01).
 
 The collection was renamed to free `notifications` for the real inbox (plans/08). Migration 0015 renames it; until
 one day after that deploy, reads and deletes also look at the old name so a skip written by a not-yet-updated

@@ -34,3 +34,30 @@ test('TOD-037 · A missed one-off moves to today or tomorrow', async ({ page }) 
   await expect(page.getByText('“Call bank” is now due tomorrow.')).toBeVisible();
   await expect(page.getByText('Call bank', { exact: true })).toHaveCount(0);
 });
+
+test('ACT-014 / TOD-038 · Pause one action, pause everything, resume', async ({ page }) => {
+  const u = await persona({ data: true });
+  for (const summary of ['Walk', 'Read']) {
+    await action(u, { summary, repeat: true, repeat_rule: 'daily', start_date: `${isoDay(0)}T07:00:00` });
+  }
+  await openApp(page, u);
+  await page.goto(`/app/goals/${u.seed[0].goal._id}`);
+  await page.getByRole('button', { name: 'Options for "Walk"' }).click();
+  await page.getByRole('button', { name: 'Pause', exact: true }).click();
+  await page.getByRole('dialog', { name: 'Pause “Walk”' }).getByRole('button', { name: 'Pause' }).click();
+  await expect(page.getByText('“Walk” is paused.')).toBeVisible();
+
+  await page.goto('/settings/notifications');
+  const all = page.getByRole('region', { name: 'Pause everything' });
+  await all.getByLabel('Until a date').check();
+  await all.getByLabel('Due again from').fill(isoDay(7));
+  await all.getByRole('button', { name: 'Pause' }).click();
+  await expect(all.getByText(/^Everything is paused until/)).toBeVisible();
+
+  await page.goto('/app');
+  await expect(page.getByText(/^Everything is paused until/)).toBeVisible();
+  await expect(page.getByText('Nothing is due today.')).toBeVisible();
+  await page.getByRole('button', { name: 'Resume' }).click();
+  await expect(page.getByRole('button', { name: 'Mark Read done', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Mark Walk done', exact: true })).toHaveCount(0);   // paused on its own
+});

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import Alert from 'react-bootstrap/Alert';
 import Form from 'react-bootstrap/Form';
 import { useAuth } from '../context/AuthContext';
+import PauseEverything from '../canvas/PauseEverything';
 import { getNotificationPreferencesAPICall, updateNotificationPreferencesAPICall } from '../util/api/inbox.api';
 
 /** The types a user can tune, in display order (backend notifications/model.py TYPES). */
@@ -132,6 +133,8 @@ export default function NotificationSettings() {
 
       {state.error && <Alert variant="danger" className="mt-3 mb-0">{state.error}</Alert>}
       {state.saved && <div role="status" className="mt-3 small text-success">{t('privacy.saved')}</div>}
+
+      <PauseEverything />
     </div>
   );
 }

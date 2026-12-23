@@ -94,6 +94,11 @@ export function endedOn(action, today = new Date()) {
   return last && formatIsoDay(last) < formatIsoDay(today) ? last : null;
 }
 
+/** The pause (`{from, until?}`) that runs today or is still ahead, else null (I-04.30; backend: util/pauses.py). */
+export function openPause(pauses, today = new Date()) {
+  return (pauses || []).find((pause) => pause && (!pause.until || pause.until > formatIsoDay(today))) || null;
+}
+
 /** Same day as `value`, at the "HH:mm" time (seconds/ms zeroed). Never mutates `value`. */
 export function atTime(value, time) {
   const [hours, minutes] = String(time || '00:00').split(':').map((part) => parseInt(part, 10) || 0);

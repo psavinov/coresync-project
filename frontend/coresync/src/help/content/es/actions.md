@@ -12,6 +12,10 @@ Una acción que se repite sigue hasta que la detengas. Si le pones fecha de fin,
 
 Cuando llega una repetición, regístrala: **hecha** u **omitida**. Los registros alimentan tu cumplimiento y el esfuerzo de tu puntuación de alineación. Las repeticiones sin responder de la última semana se pueden completar en la revisión semanal. Las de ayer, y las acciones de una sola vez de los últimos 7 días, también esperan en **Ponte al día**, en Hoy; una acción de una sola vez puede pasar a hoy o a mañana.
 
+## Pausas
+
+¿Vacaciones, un bache de salud o demasiado trabajo? Pon una acción **en pausa** desde su menú en la página de la meta, o todo a la vez en Ajustes › Notificaciones: hasta una fecha o hasta que la reanudes. Los días en pausa no hay nada pendiente ni avisos, y nunca cuentan como perdidos.
+
 ## Cómo escribir una buena acción
 
 - Empieza por el objetivo que apoya y añade los detalles que necesites.

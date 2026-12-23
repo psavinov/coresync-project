@@ -10,6 +10,7 @@ import datetime as dt
 from report import rules
 from report.occurrences import _day
 from report.rhythm import never_done
+from util.date_util import is_paused
 
 TARGET_LEVELS = ("min", "mid", "max")
 
@@ -65,7 +66,8 @@ def build(values, goals, actions, logs, today):
         gid = goal_of_action.get(log["action_id"])
         if gid:
             last_log[gid] = max(last_log.get(gid, _day(log["occurrence_date"])), _day(log["occurrence_date"]))
-    stale = [g["_id"] for g in open_goals if g["_id"] in with_actions
+    running = {a.get("goal_id") for a in actions if not is_paused(a, today)}      # I-04.30: a paused goal isn't stale
+    stale = [g["_id"] for g in open_goals if g["_id"] in running
              and (_day(g.get("create_date")) or today) <= stale_before
              and last_log.get(g["_id"], stale_before) <= stale_before]
     if stale:

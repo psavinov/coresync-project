@@ -4,7 +4,7 @@ import { useConfirm } from '../components/feedback/FeedbackProvider';
 import { versionTag } from '../util/api/client';
 import { addValueAPICall, archiveValueAPICall, getValuesAPICall, reorderValuesAPICall, restoreValueAPICall, updateValueAPICall } from '../util/api/value.api';
 import { addGoalAPICall, archiveGoalAPICall, getGoalsAPICall, reorderGoalsAPICall, restoreGoalAPICall, updateGoalAPICall } from '../util/api/goal.api';
-import { addActionAPICall, addActionsBatchAPICall, archiveActionAPICall, deleteActionAPICall, getActionsAPICall, renewActionAPICall, restoreActionAPICall, updateActionAPICall } from '../util/api/action.api';
+import { addActionAPICall, addActionsBatchAPICall, archiveActionAPICall, deleteActionAPICall, getActionsAPICall, pauseActionAPICall, renewActionAPICall, restoreActionAPICall, resumeActionAPICall, updateActionAPICall } from '../util/api/action.api';
 
 const CanvasContext = createContext();
 
@@ -232,13 +232,20 @@ export const CanvasProvider = ({ children }) => {
       (error) => { done(); change.rollback(); offerReload(error, userId, token); errorCallback(error); }, { ifMatch });
   }, [optimisticUpdate, offerReload, guard]);
 
-  // I-04.28: not optimistic (the server works out the pause); its answer replaces the action.
-  const renewAction = useCallback((userId, actionId, token, successCallback, errorCallback) => {
-    renewActionAPICall(userId, actionId, token, (response) => {
-      setActions((list) => list.map((item) => (item._id === actionId ? response : item)));
-      successCallback?.(response);
-    }, errorCallback);
+  // I-04.28, I-04.30: not optimistic (the server works out the paused days); its answer replaces the action.
+  const replacing = useCallback((actionId, successCallback) => (response) => {
+    setActions((list) => list.map((item) => (item._id === actionId ? response : item)));
+    successCallback?.(response);
   }, []);
+  const renewAction = useCallback((userId, actionId, token, successCallback, errorCallback) => {
+    renewActionAPICall(userId, actionId, token, replacing(actionId, successCallback), errorCallback);
+  }, [replacing]);
+  const pauseAction = useCallback((userId, actionId, until, token, successCallback, errorCallback) => {
+    pauseActionAPICall(userId, actionId, until, token, replacing(actionId, successCallback), errorCallback);
+  }, [replacing]);
+  const resumeAction = useCallback((userId, actionId, token, successCallback, errorCallback) => {
+    resumeActionAPICall(userId, actionId, token, replacing(actionId, successCallback), errorCallback);
+  }, [replacing]);
 
   const deleteAction = useCallback((userId, actionId, token, successCallback, errorCallback) => {
     const change = optimisticRemove(setActions, (item) => item._id !== actionId);
@@ -276,12 +283,12 @@ export const CanvasProvider = ({ children }) => {
     values, goals, actions, loaded,
     getValues, addValue, updateValue, deleteValue, reorderValues,
     getGoals, addGoal, updateGoal, deleteGoal, reorderGoals,
-    getActions, addAction, addActions, updateAction, renewAction, deleteAction
+    getActions, addAction, addActions, updateAction, renewAction, pauseAction, resumeAction, deleteAction
   }), [
     values, goals, actions, loaded,
     getValues, addValue, updateValue, deleteValue, reorderValues,
     getGoals, addGoal, updateGoal, deleteGoal, reorderGoals,
-    getActions, addAction, addActions, updateAction, renewAction, deleteAction
+    getActions, addAction, addActions, updateAction, renewAction, pauseAction, resumeAction, deleteAction
   ]);
 
   return (

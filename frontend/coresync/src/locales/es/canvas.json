@@ -293,14 +293,7 @@
   "reminder": {
     "pause": "Saltar el aviso de hoy",
     "paused": "Hoy no habrá más avisos de «{{summary}}».",
-    "stop": "No recordar más",
-    "stopped": "Los avisos de «{{summary}}» están desactivados.",
-    "failed": "No pudimos cambiar el aviso. Inténtalo de nuevo.",
-    "stop_confirm": {
-      "title": "¿Desactivar estos avisos?",
-      "body": "Ya no recibirás avisos de «{{summary}}».",
-      "confirm": "Desactivar avisos"
-    }
+    "failed": "No pudimos cambiar el aviso. Inténtalo de nuevo."
   },
   "map": {
     "title": "Mapa",
@@ -464,5 +457,27 @@
     "moved_today": "«{{summary}}» queda para hoy.",
     "moved_tomorrow": "«{{summary}}» queda para mañana.",
     "move_failed": "No pudimos mover la acción. Inténtalo de nuevo."
+  },
+  "pause": {
+    "action": "Pausar",
+    "resume": "Reanudar",
+    "title": "Pausar «{{summary}}»",
+    "help": "Los días en pausa no hay nada pendiente ni avisos, y no cuentan en tu informe.",
+    "how_long": "¿Durante cuánto tiempo?",
+    "open": "Hasta que la reanude",
+    "dated": "Hasta una fecha",
+    "until": "Vuelve a tocar desde",
+    "until_required": "Elige un día posterior a hoy.",
+    "state": "En pausa",
+    "state_until": "En pausa hasta el {{date}}",
+    "paused": "«{{summary}}» está en pausa.",
+    "resumed": "«{{summary}}» vuelve a tocar desde hoy.",
+    "failed": "No pudimos cambiar la pausa. Inténtalo de nuevo.",
+    "all_banner": "Todo está en pausa.",
+    "all_banner_until": "Todo está en pausa hasta el {{date}}.",
+    "all_title": "Pausar todo",
+    "all_help": "No habrá nada pendiente hasta que reanudes; las acciones que pausaste una a una seguirán en pausa después.",
+    "all_paused": "Todo queda en pausa.",
+    "all_resumed": "Hola de nuevo. Tus acciones vuelven a tocar desde hoy."
   }
 }

@@ -25,7 +25,7 @@ def default_code(status):
     return STATUS_CODES.get(status) or ("SERVER_ERROR" if status >= 500 else "BAD_REQUEST")
 
 # Server-controlled fields a client must never set on create.
-PROTECTED_CREATE_FIELDS = ("_id", "id", "user_id", "create_date", "last_modified_date", "version", "pauses")
+PROTECTED_CREATE_FIELDS = ("_id", "id", "user_id", "create_date", "last_modified_date", "version", "pauses", "paused")
 
 
 def error(status, message, name=None, code=None, **extra):

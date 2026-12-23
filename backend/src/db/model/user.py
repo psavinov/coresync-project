@@ -1,9 +1,18 @@
 from datetime import datetime
 from typing import Optional
-from pydantic import Field
+from pydantic import BaseModel, Field
 from db.model.base import BaseMongoModel, new_id
-from db.model.types import AgeRange, Email, Gender, Language, Name, ShortText, Theme, Timezone
+from db.model.types import AgeRange, Email, Gender, Language, LocalDay, Name, ShortText, Theme, Timezone
 from util.time_util import utcnow
+
+
+class AccountPause(BaseModel):
+    from_: LocalDay = Field(..., alias="from")
+    until: Optional[LocalDay] = None
+
+    class Config:
+        populate_by_name = True
+
 
 class User(BaseMongoModel):
     id: str = Field(default_factory=new_id, alias="_id")
@@ -27,6 +36,7 @@ class User(BaseMongoModel):
     analytics_consent: bool = Field(default=False)   # set only through consents (I-14.05)
     ai_opt_in: bool = Field(default=False)           # set only through consents (kind ai_suggestions, I-16.05)
     token: Optional[str] = None
+    paused: Optional[AccountPause] = None            # set only by "Pause everything" (I-04.30, util/pauses.py)
 
     class Config:
         populate_by_name = True

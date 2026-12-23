@@ -8,12 +8,13 @@ import Icon from '../components/common/Icon';
 import { useAuth } from '../context/AuthContext';
 import { useConfirm, useToast } from '../components/feedback/FeedbackProvider';
 import { getActionLogsAPICall } from '../util/api/actionLog.api';
-import { actionTimes, endedOn, formatDisplayDate, formatDisplayDateTime, formatIsoDay, toDate } from '../util/dates';
+import { actionTimes, endedOn, formatDisplayDate, formatDisplayDateTime, formatIsoDay, openPause, toDate } from '../util/dates';
 import { setNotificationModeAPICall } from '../util/api/notification.api';
 import ActionEditor from './ActionEditor';
 import { normalizeRepeatRule } from './repeatRules';
 import GoalEditor from './GoalEditor';
 import { RenewButton } from './EndedActions';
+import PauseDialog, { pauseText } from './PauseForm';
 import { LevelSuggestions, groupByLevel, useActionSuggestions } from './ActionSuggestions';
 import UpgradePrompt from '../components/common/UpgradePrompt';
 import { useEntitlement } from '../context/useEntitlement';
@@ -74,15 +75,16 @@ export function weeklyDone(logs, actionId, today = new Date()) {
 
 function Schedule({ action }) {
   const { t } = useTranslation('canvas');
-  if (!action.repeat) return <>{formatDisplayDateTime(action.start_date)}</>;
+  const paused = openPause(action.pauses);
+  if (!action.repeat) return <>{[formatDisplayDateTime(action.start_date), paused && pauseText(t, paused)].filter(Boolean).join(DOT)}</>;
   const ended = endedOn(action);       // I-04.28
   const parts = [t(`action.repeat.${normalizeRepeatRule(action.repeat_rule)}`), actionTimes(action),   // B-069
-    ended && t('ended.on', { date: formatDisplayDate(ended) })];
+    ended ? t('ended.on', { date: formatDisplayDate(ended) }) : paused && pauseText(t, paused)];
   return <>{parts.filter(Boolean).join(DOT)}</>;
 }
 
-/** Per-action menu: edit, delete (with Undo), and the reminder controls that left the bell in I-08.15. */
-function ActionMenu({ action, onEdit, onDelete, onPause, onStop, onMove }) {
+/** Per-action menu: edit, delete (with Undo), skip today's reminder, pause / resume (I-04.30). */
+function ActionMenu({ action, onEdit, onDelete, onSkipReminder, onPause, onResume, onMove }) {
   const { t } = useTranslation('canvas');
   return (
     <Dropdown align="end" className="d-inline-block ms-auto">
@@ -96,12 +98,10 @@ function ActionMenu({ action, onEdit, onDelete, onPause, onStop, onMove }) {
             {t('detail.move_to', { level: t(`target.${level}`) })}
           </Dropdown.Item>
         ))}
-        {action.notify && (
-          <>
-            <Dropdown.Item as="button" onClick={() => onPause(action)}>{t('reminder.pause')}</Dropdown.Item>
-            <Dropdown.Item as="button" onClick={() => onStop(action)}>{t('reminder.stop')}</Dropdown.Item>
-          </>
-        )}
+        {action.notify && <Dropdown.Item as="button" onClick={() => onSkipReminder(action)}>{t('reminder.pause')}</Dropdown.Item>}
+        {openPause(action.pauses)
+          ? <Dropdown.Item as="button" onClick={() => onResume(action)}>{t('pause.resume')}</Dropdown.Item>
+          : action.repeat && !endedOn(action) && <Dropdown.Item as="button" onClick={() => onPause(action)}>{t('pause.action')}</Dropdown.Item>}
         <Dropdown.Item as="button" className="text-danger" onClick={() => onDelete(action)}>{t('common:action.delete')}</Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown>
@@ -112,10 +112,10 @@ function ActionMenu({ action, onEdit, onDelete, onPause, onStop, onMove }) {
  * Top of /app/goals/:goalId (I-04.09): the targets ladder (Minimum → Target → Stretch, stored as `goal.reached`),
  * a deadline countdown, and each level's actions with their schedule and the last 4 weeks of check-ins.
  * I-04.27 moved the legacy goal card's editing here: edit / achieve / delete the goal, add sub-goals, and add, edit,
- * delete or pause the reminders of each level's actions. One editor surface at a time (I-04.11).
+ * delete or pause each level's actions. One editor surface at a time (I-04.11).
  */
 const GoalDetail = memo(function GoalDetail({
-  goal, value, goals = [], actions, updateGoal, addGoal, deleteGoal, addAction, updateAction, renewAction, deleteAction,
+  goal, value, goals = [], actions, updateGoal, addGoal, deleteGoal, addAction, updateAction, renewAction, pauseAction, resumeAction, deleteAction,
   reloadGoals = () => {}, addActions = null,
 }) {
   const { t } = useTranslation('canvas');
@@ -198,25 +198,21 @@ const GoalDetail = memo(function GoalDetail({
       (error) => toast.error(error, t('detail.move_failed')));
   };
 
-  const pauseReminder = (action) => {
+  const skipReminder = (action) => {
     setNotificationModeAPICall(userId, action._id, 1, token,
       () => toast.success(t('reminder.paused', { summary: action.summary })),
       (error) => toast.error(error, t('reminder.failed')));
   };
 
-  const stopReminder = async (action) => {
-    const ok = await confirm({
-      title: t('reminder.stop_confirm.title'),
-      message: t('reminder.stop_confirm.body', { summary: action.summary }),
-      confirmLabel: t('reminder.stop_confirm.confirm'),
-      cancelLabel: t('common:action.cancel'),
-      danger: true,
-    });
-    if (!ok) return;
-    setNotificationModeAPICall(userId, action._id, 2, token,
-      () => toast.success(t('reminder.stopped', { summary: action.summary })),
-      (error) => toast.error(error, t('reminder.failed')));
-  };
+  // I-04.30: a pause takes the action out of Today, reminders, the calendar feed and the report for those days.
+  const [pausing, setPausing] = useState(null);
+  const pause = (action) => (until) => pauseAction(userId, action._id, until, token, () => {
+    setPausing(null);
+    toast.success(t('pause.paused', { summary: action.summary }));
+  }, (error) => toast.error(error, t('pause.failed')));
+  const resume = (action) => resumeAction(userId, action._id, token,
+    () => toast.success(t('pause.resumed', { summary: action.summary })),
+    (error) => toast.error(error, t('pause.failed')));
 
   const closeEditor = (open) => { if (!open) setEditor(null); };
 
@@ -289,7 +285,8 @@ const GoalDetail = memo(function GoalDetail({
                       <li key={action._id} className="mb-2">
                         <span className="d-flex align-items-start gap-1">
                           <span className={styles.stepText}>{action.summary}</span>
-                          <ActionMenu action={action} onDelete={removeAction} onPause={pauseReminder} onStop={stopReminder} onMove={moveAction}
+                          <ActionMenu action={action} onDelete={removeAction} onSkipReminder={skipReminder} onPause={setPausing} onResume={resume}
+                            onMove={moveAction}
                             onEdit={(item) => setEditor({ kind: 'action', type: level, action: item })} />
                         </span>
                         <small className="text-muted d-block"><Schedule action={action} /></small>
@@ -342,6 +339,7 @@ const GoalDetail = memo(function GoalDetail({
           selectedGoal={editor.kind === 'goal' ? goal : null} parentGoalId={editor.kind === 'sub' ? goal._id : null}
           initialSection={editor.section} setSelectedGoal={() => {}} />
       )}
+      {pausing && <PauseDialog action={pausing} onPause={pause(pausing)} onClose={() => setPausing(null)} />}
       {editor?.kind === 'action' && value && (
         <ActionEditor value={value} goal={goal} type={editor.type} action={editor.action || null} setOpen={closeEditor}
           initialRepeatRule={editor.repeatRule}

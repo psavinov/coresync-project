@@ -286,14 +286,7 @@
   "reminder": {
     "pause": "Skip today's reminder",
     "paused": "No more reminders for \"{{summary}}\" today.",
-    "stop": "Stop reminders",
-    "stopped": "Reminders for \"{{summary}}\" are off.",
-    "failed": "We couldn't change the reminder. Please try again.",
-    "stop_confirm": {
-      "title": "Stop these reminders?",
-      "body": "You won't get any more reminders for \"{{summary}}\".",
-      "confirm": "Stop reminders"
-    }
+    "failed": "We couldn't change the reminder. Please try again."
   },
   "map": {
     "title": "Map",
@@ -457,5 +450,27 @@
     "moved_today": "“{{summary}}” is now due today.",
     "moved_tomorrow": "“{{summary}}” is now due tomorrow.",
     "move_failed": "We couldn't move the action. Please try again."
+  },
+  "pause": {
+    "action": "Pause",
+    "resume": "Resume",
+    "title": "Pause “{{summary}}”",
+    "help": "Paused days aren't due, bring no reminders and don't count in your report.",
+    "how_long": "For how long?",
+    "open": "Until I resume",
+    "dated": "Until a date",
+    "until": "Due again from",
+    "until_required": "Choose a day after today.",
+    "state": "Paused",
+    "state_until": "Paused until {{date}}",
+    "paused": "“{{summary}}” is paused.",
+    "resumed": "“{{summary}}” is due again from today.",
+    "failed": "We couldn't change the pause. Please try again.",
+    "all_banner": "Everything is paused.",
+    "all_banner_until": "Everything is paused until {{date}}.",
+    "all_title": "Pause everything",
+    "all_help": "Nothing is due until you resume; actions you paused one by one stay paused after that.",
+    "all_paused": "Everything is paused.",
+    "all_resumed": "Welcome back. Your actions are due again from today."
   }
 }

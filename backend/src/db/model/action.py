@@ -21,7 +21,7 @@ class Pause(BaseModel):
     (missing: until resumed). Written by the server only."""
     from_: LocalDay = Field(..., alias="from")
     until: Optional[LocalDay] = None
-    source: Literal["renew"] = "renew"
+    source: Literal["action", "account", "renew"] = "action"   # who paused, see util/pauses.py
 
     class Config:
         populate_by_name = True

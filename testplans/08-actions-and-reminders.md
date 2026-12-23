@@ -69,11 +69,13 @@ Actions live on a goal's page (`/app/goals/<id>`), at a target level: Minimum, T
 - Steps: 1. Action menu › "Skip today's reminder".
 - Expected: "No more reminders for "<action>" today."
 
-### ACT-014 · Stop reminders
-- User: Free
-- Steps: 1. Action menu › "Stop reminders". 2. Confirm.
-- Expected: "Stop these reminders?" dialog; after confirming "Reminders for "<action>" are off." No further reminder
-  emails.
+### ACT-014 · Pause and resume an action
+- User: Free (a daily action)
+- Steps: 1. Action menu › "Pause" › "Until I resume" › Pause. 2. Open Today and the report. 3. Action menu › "Resume".
+  4. Pause again with "Until a date"; try today's date, then one next week.
+- Expected: 1. "“<action>” is paused."; the goal page shows "Paused". 2. It isn't due, sends no reminder and its paused
+  days don't lower follow-through. 3. "“<action>” is due again from today."; the paused days still don't count as
+  missed. 4. Today: "Choose a day after today."; next week: "Paused until <date>". One-off actions have no "Pause".
 
 ### ACT-015 · No Google Calendar option (retired; ACT-016 is gone)
 - User: a Google-connected account (any plan)

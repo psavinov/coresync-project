@@ -29,6 +29,7 @@ import TodayCoach from '../components/ai/TodayCoach';
 import SkipReason from './SkipReason';
 import QuickAdd from './QuickAdd';
 import EndedActions from './EndedActions';
+import { PausedBanner } from './PauseEverything';
 import CatchUp, { CATCH_UP_DAYS, catchUpItems } from './CatchUp';
 
 const STREAK_LOOKBACK_DAYS = 60;
@@ -145,7 +146,7 @@ const TodayView = memo(function TodayView({ values, goals, actions = [], addActi
     load();
     if (!userId) return;
     getReportV2APICall(userId, tokenRef.current, (data) => setInsight(data?.insights?.top?.[0] || null), () => setInsight(null));
-  }, [load, userId]);
+  }, [load, userId, profile?.paused]);   // I-04.30: pausing or resuming everything changes what's due
 
   const queueCheckIn = useCallback((action, status, date) => {
     queue(action._id, date, status).then(() => {
@@ -233,6 +234,8 @@ const TodayView = memo(function TodayView({ values, goals, actions = [], addActi
           </span>
         )}
       </div>
+
+      <PausedBanner />
 
       {reviewSlot && (
         <Notice variant="neutral" icon="calendar" role="complementary" aria-label={t('today.review_label')}

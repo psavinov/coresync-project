@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import GoalDetail, { deadlineState, editorFromSearch, nextReached, weeklyDone } from '../../canvas/GoalDetail';
@@ -171,7 +171,7 @@ describe('GoalDetail (I-04.09)', () => {
     expect(undo).toHaveBeenCalled();
   });
 
-  test('reminders can be skipped for today or stopped after confirmation; only for actions that remind', async () => {
+  test('today\u2019s reminder can be skipped; only for actions that remind', async () => {
     notificationApi.setNotificationModeAPICall.mockImplementation((u, id, mode, tk, ok) => ok({}));
     renderDetail();
     expect(openMenu('Visit').queryByRole('button', { name: "Skip today's reminder" })).toBeNull();
@@ -179,14 +179,46 @@ describe('GoalDetail (I-04.09)', () => {
     userEvent.click(await openMenu('Call mom').findByRole('button', { name: "Skip today's reminder" }));
     expect(notificationApi.setNotificationModeAPICall).toHaveBeenLastCalledWith('u1', 'a1', 1, PROFILE.token, expect.any(Function), expect.any(Function));
     expect(await screen.findByText('No more reminders for "Call mom" today.')).toBeInTheDocument();
-    userEvent.click(await openMenu('Call mom').findByRole('button', { name: 'Stop reminders' }));
-    const dialog = await screen.findByRole('dialog', { name: 'Stop these reminders?' });
-    userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
-    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Stop these reminders?' })).toBeNull());
-    expect(notificationApi.setNotificationModeAPICall).toHaveBeenCalledTimes(1);
-    userEvent.click(await openMenu('Call mom').findByRole('button', { name: 'Stop reminders' }));
-    userEvent.click(within(await screen.findByRole('dialog', { name: 'Stop these reminders?' })).getByRole('button', { name: 'Stop reminders' }));
-    await waitFor(() => expect(notificationApi.setNotificationModeAPICall).toHaveBeenLastCalledWith('u1', 'a1', 2, PROFILE.token, expect.any(Function), expect.any(Function)));
+  });
+
+  describe('Pause (I-04.30)', () => {
+    test('until resumed, or up to a day after today; one-offs have no pause', async () => {
+      const pauseAction = vi.fn((u, id, until, tk, ok) => ok({}));
+      renderDetail(GOAL, vi.fn(), { pauseAction });
+      expect(openMenu('Visit').queryByRole('button', { name: 'Pause' })).toBeNull();
+      userEvent.keyboard('{Escape}');
+      userEvent.click(await openMenu('Call mom').findByRole('button', { name: 'Pause' }));
+      const dialog = await screen.findByRole('dialog', { name: 'Pause “Call mom”' });
+      expect(await axeViolations(dialog)).toEqual([]);
+      userEvent.click(within(dialog).getByRole('button', { name: 'Pause' }));
+      expect(pauseAction).toHaveBeenLastCalledWith('u1', 'a1', null, PROFILE.token, expect.any(Function), expect.any(Function));
+      expect(await screen.findByText('“Call mom” is paused.')).toBeInTheDocument();
+      await waitFor(() => expect(surfaces()).toHaveLength(0));
+
+      userEvent.click(await openMenu('Call mom').findByRole('button', { name: 'Pause' }));
+      const again = await screen.findByRole('dialog', { name: 'Pause “Call mom”' });
+      userEvent.click(within(again).getByLabelText('Until a date'));
+      const until = within(again).getByLabelText('Due again from');
+      fireEvent.change(until, { target: { value: day(0) } });
+      userEvent.click(within(again).getByRole('button', { name: 'Pause' }));
+      expect(within(again).getByText('Choose a day after today.')).toBeInTheDocument();
+      expect(pauseAction).toHaveBeenCalledTimes(1);
+      fireEvent.change(until, { target: { value: '2999-01-02' } });
+      userEvent.click(within(again).getByRole('button', { name: 'Pause' }));
+      expect(pauseAction.mock.calls[1][2]).toBe('2999-01-02');
+    });
+
+    test('a paused action says so and can be resumed; a failure is told', async () => {
+      const resumeAction = vi.fn((u, id, tk, ok) => ok({}));
+      const paused = { ...ACTIONS[0], pauses: [{ from: '2024-05-01', until: '2024-05-02' }, { from: day(3), until: '2999-01-02' }] };
+      renderDetail(GOAL, vi.fn(), { resumeAction, actions: [paused] });
+      expect(screen.getByText('Weekly · 09:00–10:00 · Paused until 01/02/2999')).toBeInTheDocument();
+      userEvent.click(await openMenu('Call mom').findByRole('button', { name: 'Resume' }));
+      expect(await screen.findByText('“Call mom” is due again from today.')).toBeInTheDocument();
+      resumeAction.mockImplementation((u, id, tk, ok, fail) => fail({ status: 500 }));
+      userEvent.click(await openMenu('Call mom').findByRole('button', { name: 'Resume' }));
+      expect(await screen.findByText(/couldn't change the pause/)).toBeInTheDocument();
+    });
   });
 
   test('an action moves to another target level from its menu (I-04.13)', async () => {

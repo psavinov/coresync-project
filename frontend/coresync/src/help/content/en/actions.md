@@ -12,6 +12,10 @@ A repeating action goes on until you stop it. If you give it an end date, it end
 
 When an occurrence comes up, check in: **done** or **skipped**. Check-ins feed your follow-through and the effort side of your alignment score. Missed occurrences from the last week can be answered in the weekly review. Yesterday's, and one-time actions from the last 7 days, also wait under **Catch up** on Today; a one-time action can move to today or tomorrow instead.
 
+## Pausing
+
+On holiday, ill or busy? **Pause** an action from its menu on the goal page, or everything in Settings › Notifications: until a date, or until you resume. Paused days aren't due, bring no reminders and never count as missed.
+
 ## Writing a good action
 
 - Start with the target it supports, then add any details you need.

@@ -85,21 +85,22 @@ def test_pause_today_expires_end_of_today(client, db, headers):
 
 
 @freeze_time("2024-05-10 12:00:00")
-def test_stop_expires_at_action_end_date(client, db, headers):
+def test_stop_pauses_the_action_until_resumed(client, db, headers):
+    """I-04.30: "stop reminding" is a pause; the answer keeps its old shape."""
     db.actions.insert_one(action_doc(end_date=datetime.datetime(2024, 6, 1, 10)))
-    _set_mode(client, headers, 2)
-    stored = db.reminder_skips.find_one({"action_id": "a1"})
-    assert stored["expire_at"] == datetime.datetime(2024, 6, 1, 23, 59, 59, 999000)  # Mongo stores ms precision
+    data = body(_set_mode(client, headers, 2))
+    assert data["mode"] == 2 and data["action_id"] == "a1" and data["expire_at"].startswith("9999-")
+    assert db.actions.find_one({})["pauses"] == [{"from": "2024-05-10", "source": "action"}]
 
 
 @freeze_time("2024-05-10 12:00:00")
-def test_changing_mode_twice_updates_same_document(client, db, headers):
+def test_hiding_twice_keeps_one_skip_and_stopping_clears_it(client, db, headers):
     db.actions.insert_one(action_doc(end_date=datetime.datetime(2024, 6, 1, 10)))
     _set_mode(client, headers, 1)
-    first_id = db.reminder_skips.find_one({"action_id": "a1"})["_id"]
+    _set_mode(client, headers, 1)
+    assert db.reminder_skips.count_documents({"action_id": "a1"}) == 1
     assert _set_mode(client, headers, 2).status_code == 200
-    docs = list(db.reminder_skips.find({"action_id": "a1"}))
-    assert len(docs) == 1 and docs[0]["_id"] == first_id and docs[0]["mode"] == 2
+    assert db.reminder_skips.count_documents({}) == 0        # so nothing hides the action once it's resumed
 
 
 def test_set_mode_for_missing_action_404(client, headers):

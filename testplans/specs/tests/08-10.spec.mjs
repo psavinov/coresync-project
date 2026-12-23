@@ -107,7 +107,7 @@ test('ACT-010/011 · Ladder', async ({ page }) => {
   await expect(main(page).getByRole('button', { name: 'Minimum reached', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('ACT-012..014 · Reminder email, skip today, stop', async ({ page }) => {
+test('ACT-012/013 · Reminder email, skip today', async ({ page }) => {
   test.setTimeout(480_000);
   const u = await goalPage(page);
   // B-068: reminder emails are opt-in, in Settings › Notifications.
@@ -133,10 +133,7 @@ test('ACT-012..014 · Reminder email, skip today, stop', async ({ page }) => {
   await page.getByRole('button', { name: "Skip today's reminder" }).click();
   await expect(toast(page)).toContainText('No more reminders for "Remind me" today.');
   await main(page).getByRole('button', { name: 'Options for "Remind me"' }).click();
-  await page.getByRole('button', { name: 'Stop reminders' }).click();
-  await expect(page.getByRole('dialog')).toContainText('Stop these reminders?');
-  await page.getByRole('dialog').getByRole('button', { name: /Stop/ }).last().click();
-  await expect(toast(page)).toContainText('Reminders for "Remind me" are off.');
+  await expect(page.getByRole('button', { name: 'Pause', exact: true })).toHaveCount(0);   // a one-off: nothing to pause
 });
 
 test('ACT-017..019 · Suggested actions (Advanced)', async ({ page }) => {

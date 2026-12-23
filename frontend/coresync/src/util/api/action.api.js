@@ -44,6 +44,36 @@ export function renewActionAPICall(userId, actionId, token, successCallback, err
 }
 
 /**
+ * I-04.30: pause one action from today, up to `until` ("YYYY-MM-DD", the first active day again) or until resumed.
+ * @param {string} userId @param {string} actionId @param {string | null} until @param {string} token
+ * @param {Done} [successCallback] @param {Fail} [errorCallback]
+ */
+export function pauseActionAPICall(userId, actionId, until, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('post', '/api/v1/users/{user_id}/actions/{action_id}/pause', { path: { user_id: userId, action_id: actionId }, body: { until }, token }),
+    successCallback, errorCallback);
+}
+
+/** @param {string} userId @param {string} actionId @param {string} token @param {Done} [successCallback] @param {Fail} [errorCallback] */
+export function resumeActionAPICall(userId, actionId, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('post', '/api/v1/users/{user_id}/actions/{action_id}/resume', { path: { user_id: userId, action_id: actionId }, token }),
+    successCallback, errorCallback);
+}
+
+/**
+ * "Pause everything": answers `{paused: {from, until?}}`.
+ * @param {string} userId @param {string | null} until @param {string} token @param {Done} [successCallback] @param {Fail} [errorCallback]
+ */
+export function pauseEverythingAPICall(userId, until, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('post', '/api/v1/users/{user_id}/pause', { path: { user_id: userId }, body: { until }, token }),
+    successCallback, errorCallback);
+}
+
+/** @param {string} userId @param {string} token @param {Done} [successCallback] @param {Fail} [errorCallback] */
+export function resumeEverythingAPICall(userId, token, successCallback, errorCallback) {
+  return withCallbacks(apiCall('post', '/api/v1/users/{user_id}/resume', { path: { user_id: userId }, token }), successCallback, errorCallback);
+}
+
+/**
  * Every action (the canvas needs them all): `?all=true` of the paginated list (I-15.04), unwrapped to an array.
  * @param {string} userId @param {string} token @param {Done} [successCallback] @param {Fail} [errorCallback]
  */

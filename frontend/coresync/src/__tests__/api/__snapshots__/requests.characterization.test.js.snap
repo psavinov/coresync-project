@@ -139,6 +139,67 @@ exports[`API layer requests (characterization) > action.api.js › getActionsAPI
 }
 `;
 
+exports[`API layer requests (characterization) > action.api.js › pauseActionAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "until": "until-2",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/actions/actionId-1/pause",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "actionId",
+    "until",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > action.api.js › pauseEverythingAPICall 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "until": "until-1",
+      },
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "Content-Type": "application/json",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/pause",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "until",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
 exports[`API layer requests (characterization) > action.api.js › renewActionAPICall 1`] = `
 {
   "calls": [
@@ -184,6 +245,57 @@ exports[`API layer requests (characterization) > action.api.js › restoreAction
   "params": [
     "userId",
     "actionId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > action.api.js › resumeActionAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/actions/actionId-1/resume",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
+    "actionId",
+    "token",
+    "successCallback",
+    "errorCallback",
+  ],
+}
+`;
+
+exports[`API layer requests (characterization) > action.api.js › resumeEverythingAPICall 1`] = `
+{
+  "calls": [
+    {
+      "credentials": "include",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en",
+        "Authorization": "Bearer tok",
+        "X-CoreSync-Client": "web",
+      },
+      "method": "POST",
+      "url": "http://api.test/api/v1/users/userId-0/resume",
+    },
+  ],
+  "outcome": "object",
+  "params": [
+    "userId",
     "token",
     "successCallback",
     "errorCallback",
