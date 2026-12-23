@@ -1,0 +1,48 @@
+# English string inventory (I-01.02)
+
+Generated from the JSX text, string props (label, placeholder, aria-label, title…) and messages in `frontend/coresync/src`. Every string below has a key in `src/locales/en/*.json`; tick a file when its strings use `t()` (I-01.07 landing/auth, I-01.08 canvas/editors, I-01.09 settings/bell/report). Test-only and dev-only files (setupTests, IconPreview, thrown developer errors) are excluded.
+
+- [x] `canvas/ActionEditor.js` (27 strings) → `canvas`
+- [x] `canvas/ActionsDisplay.js` (17 strings) → `canvas`
+- [x] `canvas/CanvasToolbar.js` (6 strings) → `canvas`
+- [x] `canvas/GoalCard.js` (27 strings) → `canvas`
+- [x] `canvas/GoalEditor.js` (26 strings) → `canvas`
+- [x] `canvas/GoalsDisplay.js` (3 strings) → `canvas`
+- [x] `canvas/MyCoreSync.js` (1 strings) → `canvas`
+- [x] `canvas/ReportDisplay.js` (32 strings) → `report`
+- [x] `canvas/ToolbarBreadcrumb.js` (3 strings) → `canvas`
+- [x] `canvas/ValueCard.js` (7 strings) → `canvas`
+- [x] `canvas/ValueEditor.js` (22 strings) → `canvas`
+- [x] `canvas/ValuesDisplay.js` (3 strings) → `canvas`
+- [x] `components/About.js` (4 strings) → `landing`
+- [x] `components/AccountSecurity.js` (15 strings) → `settings`
+- [x] `components/Contact.js` (9 strings) → `landing`
+- [x] `components/EmailVerification.js` (6 strings) → `auth`
+- [x] `components/Header.js` (12 strings) → `common`
+- [x] `components/Login.js` (12 strings) → `auth`
+- [x] `components/Main.js` (4 strings) → `landing`
+- [x] `components/PasswordReset.js` (15 strings) → `auth`
+- [x] `components/PrivacySettings.js` (4 strings) → `settings`
+- [x] `components/ProfileBar.js` (4 strings) → `auth`
+- [x] `components/ReConsent.js` (8 strings) → `auth`
+- [x] `components/Settings.js` (37 strings) → `settings`
+- [x] `components/Signup.js` (26 strings) → `auth`
+- [x] `components/common/BotCheck.js` (1 strings) → `auth`
+- [x] `components/common/ColorPicker.js` (7 strings) → `canvas`
+- [x] `components/common/FieldHelp.js` (2 strings) → `common`
+- [x] `components/common/FormErrors.js` (1 strings) → `common`
+- [x] `components/common/PasswordStrengthMeter.js` (1 strings) → `auth`
+- [x] `components/feedback/FeedbackProvider.js` (6 strings) → `common`
+- [x] `components/shell/BottomTabBar.js` (1 strings) → `common`
+- [x] `components/shell/SkipLink.js` (1 strings) → `common`
+- [x] `components/shell/ValuesSidebar.js` (5 strings) → `common`
+- [x] `components/shell/navItems.js` (2 strings) → `common`
+- [x] `routes/NotFound.js` (3 strings) → `common`
+- [x] `routes/RequireAuth.js` (1 strings) → `common`
+- [x] `routes/routeTitles.js` (1 strings) → `common`
+- [x] `theme/ThemeSwitcher.js` (1 strings) → `common`
+- [x] `util/api/client.js` (2 strings) → `errors`
+- [x] `util/constants/popularActionQuotes.js` (19 strings) → `quotes`
+- [x] `util/constants/popularGoalQuotes.js` (18 strings) → `quotes`
+- [x] `util/constants/popularValueQuotes.js` (18 strings) → `quotes`
+- [x] `util/passwordStrength.js` (2 strings) → `auth`
