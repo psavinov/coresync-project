@@ -5,6 +5,7 @@ import { versionTag } from '../util/api/client';
 import { addValueAPICall, archiveValueAPICall, getValuesAPICall, reorderValuesAPICall, restoreValueAPICall, updateValueAPICall } from '../util/api/value.api';
 import { addGoalAPICall, archiveGoalAPICall, getGoalsAPICall, reorderGoalsAPICall, restoreGoalAPICall, updateGoalAPICall } from '../util/api/goal.api';
 import { addActionAPICall, addActionsBatchAPICall, archiveActionAPICall, deleteActionAPICall, getActionsAPICall, pauseActionAPICall, renewActionAPICall, restoreActionAPICall, resumeActionAPICall, updateActionAPICall } from '../util/api/action.api';
+import { reminderSet } from '../util/push';
 
 const CanvasContext = createContext();
 
@@ -195,13 +196,13 @@ export const CanvasProvider = ({ children }) => {
       (error) => { changes.forEach((c) => c.rollback()); errorCallback(error); });
   }, [undoWith, optimisticRemove]);
 
-  /** Action-related routines */
+  /** Action-related routines (a reminder on a saved action may offer browser notifications once, I-11.15) */
   const getActions = useMemo(() => load(getActionsAPICall, setActions, 'actions'), [load]);
 
   const addAction = useCallback((userId, actionData, token, successCallback, errorCallback) => {
     const change = optimisticCreate(setActions, actionData);
     addActionAPICall(userId, actionData, token,
-      (response) => { change.commit(response); successCallback(response); },
+      (response) => { change.commit(response); if (response?.notify) reminderSet(); successCallback(response); },
       (error) => { change.rollback(); errorCallback(error); });
   }, [optimisticCreate]);
 
@@ -228,7 +229,7 @@ export const CanvasProvider = ({ children }) => {
     const { ifMatch, done } = guard(actionsRef.current, actionId);   // I-15.06
     const change = optimisticUpdate(setActions, actionId, actionData);
     updateActionAPICall(userId, actionId, token, actionData,
-      (response) => { done(); change.commit(response); successCallback(response); },
+      (response) => { done(); change.commit(response); if (response?.notify) reminderSet(); successCallback(response); },
       (error) => { done(); change.rollback(); offerReload(error, userId, token); errorCallback(error); }, { ifMatch });
   }, [optimisticUpdate, offerReload, guard]);
 

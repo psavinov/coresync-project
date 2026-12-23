@@ -157,5 +157,6 @@
   "PLACES_NOT_IMPORTED": "La búsqueda de ciudades no está disponible ahora. Inténtalo más tarde.",
   "INVITE_REQUIRED": "CoreSync está en beta privada: necesitas un código de invitación para registrarte.",
   "INVITE_INVALID": "Este código de invitación no es válido o ya se ha agotado.",
-  "SOCIAL_OFF": "La comunidad aún no está disponible."
+  "SOCIAL_OFF": "La comunidad aún no está disponible.",
+  "PUSH_UNAVAILABLE": "Las notificaciones del navegador no están disponibles ahora."
 }

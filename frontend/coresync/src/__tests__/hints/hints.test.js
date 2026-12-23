@@ -36,7 +36,7 @@ describe('tip rules (UX-Hints §4)', () => {
   });
 
   test('banners share one slot, by priority', () => {
-    expect(BANNER_PRIORITY).toEqual(['verify', 'survey', 'review', 'insight', 'install']);   // DS-21
+    expect(BANNER_PRIORITY).toEqual(['verify', 'survey', 'review', 'insight', 'push', 'install']);   // DS-21
     expect(bannerWinner(new Set(['survey', 'verify']))).toBe('verify');
     expect(bannerWinner(new Set(['install', 'review']))).toBe('review');
     expect(bannerWinner(new Set())).toBeNull();

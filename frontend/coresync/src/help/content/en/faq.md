@@ -23,3 +23,7 @@ Five minutes once a week: deal with overdue goals, answer missed actions and pic
 ## Is my data private?
 
 Your plan is private by default. Product analytics only identify you if you turn it on in **Settings › Privacy**, and even then with a rotating pseudonym, never your name or texts.
+
+## Can reminders reach me when CoreSync is closed?
+
+Yes. Turn on **Notifications in this browser** in Settings › Notifications and choose which ones in the “Browser” column. Do it once on each device. On an iPhone or iPad, first add CoreSync to the Home Screen (Share › Add to Home Screen) and open it from there. Quiet hours apply, and logging out stops them on that device. If you don't see the switch, browser notifications aren't available yet; emails work in the meantime.

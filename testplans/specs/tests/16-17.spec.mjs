@@ -286,3 +286,35 @@ test('SUR-001 · NPS survey is fully visible and answers (B-093)', async ({ page
   await panel.getByRole('button', { name: '9 out of 10' }).click();
   await expect(page.getByText('Thank you for your feedback!')).toBeVisible();
 });
+
+test('NOT-017 · No server key: no browser notification switch or column', async ({ page }) => {
+  await openApp(page, await persona());
+  await page.goto('/settings/notifications');
+  await expect(main(page).getByRole('columnheader', { name: 'Email' })).toBeVisible();
+  await expect(main(page).getByLabel('Notifications in this browser')).toHaveCount(0);
+  await expect(main(page).getByRole('columnheader', { name: 'Browser' })).toHaveCount(0);
+});
+
+test('NOT-013/015 · With a key: offered after the first reminder, dialog only on a tap, per-type switches', async ({ page }) => {
+  const u = await persona({ data: true });
+  await page.route('**/api/v1/push/config', (route) => route.fulfill({ json: { enabled: true, public_key: 'AQID' } }));
+  await page.addInitScript(() => {
+    window.asked = 0;
+    Object.defineProperty(Notification, 'permission', { get: () => 'default' });
+    Notification.requestPermission = async () => { window.asked += 1; return 'denied'; };
+  });
+  await openApp(page, u);
+  const offer = page.getByRole('region', { name: 'Browser notifications' });
+  await expect(offer).toHaveCount(0);
+  await page.evaluate(() => { localStorage.setItem('coresync.pushOffer', 'due'); });      // what saving a reminder does
+  await page.reload();
+  await expect(offer).toBeVisible();
+  expect(await page.evaluate(() => window.asked)).toBe(0);
+  await offer.getByRole('button', { name: 'Turn on' }).click();
+  await expect(page.getByText(/Your browser didn't allow notifications/)).toBeVisible();
+  expect(await page.evaluate(() => window.asked)).toBe(1);
+  await page.goto('/settings/notifications');
+  await expect(main(page).getByLabel('Notifications in this browser')).toBeVisible();
+  await main(page).getByLabel('Chat messages in the browser').click();
+  await expect.poll(async () => (await api('GET', `/users/${u.id}/notification-preferences`, { token: u.token })).types['message.received'].push).toBe(false);
+});

@@ -10,6 +10,7 @@ These make the service you asked for work. They don't need consent and aren't us
 - `coreSyncHasSession` (local storage): remembers that this browser has a session, so the app knows to restore it. Contains no secret.
 - `coreSyncProfile` (session storage, until the tab closes): a copy of your profile for the open tab.
 - `coresync.offlineProfile` (local storage): your account id and name, so check-ins work offline in the installed app.
+- `coresync.push`, `coresync.pushOffer` (local storage): whether you turned on notifications in this browser, and whether we already asked.
 - `coresync.lang`, `coresync.theme`, `coresync.motion`, `coresync.sidebar` and similar preferences (local storage): your language, theme and layout choices.
 - Drafts and small app states (local storage), for example an unfinished weekly review or a dismissed tip, so they aren't lost.
 - `coresync.cookieConsent` (local storage): the choice you made in this notice, with its date and version.

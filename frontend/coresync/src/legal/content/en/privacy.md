@@ -39,6 +39,7 @@ Values, goals and notes may reveal special categories of data (Art. 9 GDPR). The
 
 - **Service providers** who process data for us under contract: hosting and infrastructure, email delivery and, if used, file storage. They may only use it to provide their service to us.
 - **Google**, only when you choose it: Google Sign-in when you choose to sign in with Google, and Google Maps on the contact section if you allow external media.
+- **Your browser's push service** (Google for Chrome and Android, Mozilla for Firefox, Apple for Safari, Microsoft for Edge on Windows), only if you turn on notifications in a browser: it delivers them to your device. The text is encrypted for your browser, so the service can't read it; it sees that a message was sent, when, and to which browser.
 - **Stripe** (Stripe Payments Europe, Ltd., Ireland), only if you buy a paid plan: it processes the payment and keeps the invoices. We send it your email address, name, language and an internal account number; you give it your payment details and billing address. Stripe is also a controller in its own right for fraud prevention and its legal duties as a payment institution; see [Stripe's privacy policy](https://stripe.com/privacy).
 - **Destinations you set up yourself:** webhooks and calendar feeds receive the data you chose to send there.
 - **Other community members**, only what your profile settings show.
@@ -46,7 +47,7 @@ Values, goals and notes may reveal special categories of data (Art. 9 GDPR). The
 
 ## Transfers outside the EU
 
-We keep data in the European Economic Area where we can. Google LLC and Stripe, Inc. (which supports Stripe's European entity) are in the United States; transfers to them rely on the EU–US Data Privacy Framework or the European Commission's standard contractual clauses.
+We keep data in the European Economic Area where we can. Google LLC, Stripe, Inc. (which supports Stripe's European entity) and the browser push services of Google, Mozilla, Apple and Microsoft are in the United States; transfers to them rely on the EU–US Data Privacy Framework or the European Commission's standard contractual clauses.
 
 ## How long we keep it
 

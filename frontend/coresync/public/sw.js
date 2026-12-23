@@ -4,6 +4,8 @@
  * - Built assets (/assets/*, hashed, immutable): cache first.
  * - The API reads that Today needs: network first, cached copy when offline. Only GETs, only these paths, only on
  *   the API origin given at registration (`sw.js?api=<origin>`). Writes always go to the network.
+ * - `push` (I-11.15): shows the notification the server sent (text already in the user's language). A tap opens its page
+ *   in an open app window, or a new one.
  * - `postMessage({type: 'clear-data'})` (on logout) deletes the cached API data, so a shared device keeps nothing.
  */
 const VERSION = 'v1';
@@ -64,4 +66,30 @@ self.addEventListener('fetch', (event) => {
     // keyed without the Authorization header: the user id is in the path, and logout clears this cache
     event.respondWith(networkFirst(request, DATA, url.href));
   }
+});
+
+self.addEventListener('push', (event) => {
+  let message = {};
+  try { message = event.data.json(); } catch (error) { /* shown without text: browsers require a notification per push */ }
+  event.waitUntil(self.registration.showNotification(message.title || 'CoreSync', {
+    body: message.body || '', icon: '/icon-192.png', tag: message.id, data: { url: message.url },
+  }));
+});
+
+/** Only pages of this app: anything else opens Today. */
+function appPath(url) {
+  const target = new URL(typeof url === 'string' ? url : '/app', self.location.origin);
+  return target.origin === self.location.origin ? target.pathname + target.search : '/app';
+}
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = appPath(event.notification.data?.url);
+  event.waitUntil(self.clients.matchAll({ type: 'window' }).then(async (windows) => {
+    // the app's own pages listen (PushOffer.js) and route without a reload, so nothing typed is lost
+    const open = windows.find((client) => new URL(client.url).pathname.startsWith('/app'));
+    if (!open) return self.clients.openWindow(url);
+    await open.focus();
+    return open.postMessage({ type: 'open-url', url });
+  }));
 });

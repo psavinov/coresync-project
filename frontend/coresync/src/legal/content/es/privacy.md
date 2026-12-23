@@ -39,6 +39,7 @@ Los valores, objetivos y notas pueden revelar categorías especiales de datos (a
 
 - **Proveedores de servicios** que tratan datos por encargo nuestro, con contrato: alojamiento e infraestructura, envío de emails y, si se usa, almacenamiento de archivos. Solo pueden usarlos para prestarnos su servicio.
 - **Google**, solo cuando tú lo eliges: el inicio de sesión con Google si eliges entrar con Google, y Google Maps en la sección de contacto si permites el contenido externo.
+- **El servicio push de tu navegador** (Google para Chrome y Android, Mozilla para Firefox, Apple para Safari, Microsoft para Edge en Windows), solo si activas las notificaciones en un navegador: las entrega en tu dispositivo. El texto va cifrado para tu navegador, así que el servicio no puede leerlo; ve que se envió un mensaje, cuándo y a qué navegador.
 - **Stripe** (Stripe Payments Europe, Ltd., Irlanda), solo si compras un plan de pago: procesa el pago y guarda las facturas. Le enviamos tu email, tu nombre, tu idioma y un número interno de cuenta; tú le das tus datos de pago y tu dirección de facturación. Stripe es además responsable por su cuenta para la prevención del fraude y sus obligaciones legales como entidad de pago; consulta la [política de privacidad de Stripe](https://stripe.com/es/privacy).
 - **Destinos que tú mismo configuras:** los webhooks y los calendarios suscritos reciben los datos que decidiste enviar allí.
 - **Otros miembros de la comunidad**, solo lo que muestran los ajustes de tu perfil.
@@ -46,7 +47,7 @@ Los valores, objetivos y notas pueden revelar categorías especiales de datos (a
 
 ## Transferencias fuera de la UE
 
-Siempre que podemos, guardamos los datos en el Espacio Económico Europeo. Google LLC y Stripe, Inc. (que da soporte a la entidad europea de Stripe) están en Estados Unidos; las transferencias a estas empresas se basan en el Marco de Privacidad de Datos UE–EE. UU. o en las cláusulas contractuales tipo de la Comisión Europea.
+Siempre que podemos, guardamos los datos en el Espacio Económico Europeo. Google LLC, Stripe, Inc. (que da soporte a la entidad europea de Stripe) y los servicios push de Google, Mozilla, Apple y Microsoft están en Estados Unidos; las transferencias a estas empresas se basan en el Marco de Privacidad de Datos UE–EE. UU. o en las cláusulas contractuales tipo de la Comisión Europea.
 
 ## Cuánto tiempo los conservamos
 

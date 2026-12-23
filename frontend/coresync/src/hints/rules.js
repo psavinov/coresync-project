@@ -21,7 +21,7 @@ export function mayShow(id, { prefs, session, shows, visible, blocked, banner, s
 }
 
 /** Non-critical banners (T3) share one slot: the highest priority of those that want to show. */
-export const BANNER_PRIORITY = ['verify', 'survey', 'review', 'insight', 'install'];   // DS-21: email confirm first
+export const BANNER_PRIORITY = ['verify', 'survey', 'review', 'insight', 'push', 'install'];   // DS-21: email confirm first
 
 export function bannerWinner(wanting) {
   return BANNER_PRIORITY.find((id) => wanting.has(id)) || null;

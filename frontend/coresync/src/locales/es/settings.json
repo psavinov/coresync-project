@@ -364,12 +364,19 @@
       "security_alert": "Alertas de seguridad"
     },
     "quiet": "Horas de silencio",
-    "quiet_help": "Los correos «al momento» esperan a que terminen las horas de silencio. Todo sigue llegando a tu bandeja.",
+    "quiet_help": "Los correos «al momento» y las notificaciones del navegador esperan a que terminen las horas de silencio. Todo sigue llegando a tu bandeja.",
     "quiet_start": "Desde",
     "quiet_end": "Hasta",
     "morning": "Resumen matutino",
     "morning_help": "Una notificación cada mañana con las acciones del día, en lugar de un recordatorio por acción.",
-    "morning_time": "Hora"
+    "morning_time": "Hora",
+    "push_here": "Notificaciones en este navegador",
+    "push_help": "Llegan aunque CoreSync esté cerrado; elige cuáles en la columna «Navegador».",
+    "push_install": "En un iPhone o iPad, primero añade CoreSync a la pantalla de inicio (Compartir › Añadir a pantalla de inicio) y ábrelo desde ahí.",
+    "push_blocked": "Las notificaciones de este sitio están bloqueadas en tu navegador; permítelas primero en sus ajustes.",
+    "push_unsupported": "Este navegador no admite notificaciones.",
+    "browser": "Navegador",
+    "browser_label": "{{name}} en el navegador"
   },
   "subscription": {
     "title": "Suscripción",

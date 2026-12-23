@@ -51,7 +51,7 @@ x-prod-env: &prod-env
   ERROR_ALERT_EMAIL: ${ERROR_ALERT_EMAIL:-}   # empty = no new-error emails (the local default is a .local address)
 
 # Every other app setting (P1 of docs/deployment-options.md §0.2) comes from one env file, never committed (mode 0600):
-# MFA_/CHAT_/WEBHOOK_ENCRYPTION_KEY, COOKIE_DOMAIN, WEBAUTHN_RP_ID/ORIGINS, EMAIL_FROM, SMTP_USERNAME/PASSWORD,
+# MFA_/CHAT_/WEBHOOK_ENCRYPTION_KEY, VAPID_PRIVATE_KEY, COOKIE_DOMAIN, WEBAUTHN_RP_ID/ORIGINS, EMAIL_FROM, SMTP_USERNAME/PASSWORD,
 # BOUNCE_IMAP_*, SUPPORT_IMAP_*, SUPPORT_AUTHSERV_ID, STORAGE_*, ADMIN_IP_ALLOWLIST, APP_VERSION, … Template with every
 # variable: backend/.env.example. Variables already set in `environment` (the base file and x-prod-env above) win over
 # this file: set those through Compose interpolation instead. Empty values are ignored by the app.

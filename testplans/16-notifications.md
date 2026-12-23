@@ -69,3 +69,38 @@ The bell in the header (inbox), live pop-up messages, and emails (Mailpit).
 - User: any
 - Steps: 1. In Mailpit view the HTML of several emails; check with dark mode.
 - Expected: Logo, text and buttons are readable; nothing broken.
+
+### NOT-013 · Browser notifications: the offer
+- User: Free, Chrome or Firefox, a server with `VAPID_PRIVATE_KEY` set (https or localhost)
+- Steps: 1. Open the app as a new user and look around. 2. Turn on a reminder for an action and save. 3. "Turn on" in
+  the banner, allow in the browser's dialog. 4. As another user: "Not now", then set another reminder.
+- Expected: 1. No browser dialog and no banner. 2. A banner: "Get this reminder even when CoreSync is closed?"; still no
+  dialog. 3. The dialog opens only now; then "Notifications are on in this browser." 4. The banner never returns.
+  Denied in the dialog: "Your browser didn't allow notifications…".
+
+### NOT-014 · A reminder arrives with the app closed
+- User: the one with notifications on
+- Steps: 1. Have a reminder due in a few minutes and close every CoreSync tab. 2. Tap the notification. 3. Repeat with
+  the app open on another page with text typed in a form. 4. Read the reminder in the app within 2 minutes of its time.
+- Expected: 1. About 2 minutes after the time, "Reminder: <action>" in your language. 2. Today opens. 3. The open window
+  comes to the front and goes to Today; an unsaved form asks first. 4. No browser notification.
+
+### NOT-015 · Settings: this browser, and which ones
+- User: Free
+- Steps: 1. Settings › Notifications. 2. Turn on "Notifications in this browser". 3. Switch off "Action reminders" in the
+  "Browser" column. 4. Quiet hours over the time of a chat message. 5. Turn the switch off. 6. Log out with it on.
+- Expected: The switch follows the browser's answer; blocked, unsupported and iPhone browsers say what to do. 3. No
+  reminders in the browser, still in the inbox. 4. It arrives when quiet hours end. 5 and 6. Nothing arrives any more;
+  after logging in again it works without asking.
+
+### NOT-016 · iPhone and iPad
+- User: Free, Safari on iOS 16.4 or newer
+- Steps: 1. Set a reminder in Safari. 2. Add CoreSync to the Home Screen, open it there, Settings › Notifications, turn
+  the switch on.
+- Expected: 1. The banner explains adding CoreSync to the Home Screen; no "Turn on". 2. iOS asks, then a reminder arrives
+  on the lock screen.
+
+### NOT-017 · Without a server key nothing is offered
+- User: any, a server without `VAPID_PRIVATE_KEY`
+- Steps: 1. Set a reminder. 2. Settings › Notifications.
+- Expected: No banner, no switch, no "Browser" column.

@@ -167,7 +167,7 @@ def test_signup_records_terms_privacy_and_marketing(client, db):
     assert set(records) == {"terms", "privacy", "marketing"}
     assert all(r["source"] == "signup" and r["granted"] for r in records.values())
     user = db.users.find_one({"_id": data["_id"]})
-    assert user["accepted_versions"] == {"terms": "2026-12", "privacy": "2026-12-15"}   # SF-039/SF-041: published
+    assert user["accepted_versions"] == {"terms": "2026-12", "privacy": "2026-12-23"}   # SF-039/SF-041: published
     assert "accepted_versions" not in data           # internal; the client only sees consent_required
 
 
@@ -198,7 +198,7 @@ def test_the_privacy_policy_naming_stripe_is_accepted_again(client, db):
 
 def test_bumping_a_version_prompts_every_user_once(client, db, app):
     from conftest import insert_user
-    current = {"terms": "2026-12", "privacy": "2026-12-15"}
+    current = {"terms": "2026-12", "privacy": "2026-12-23"}
     insert_user(db, "a", "a@example.com", accepted_versions=dict(current))
     insert_user(db, "b", "b@example.com", accepted_versions=dict(current))
     assert login(client, "a@example.com")["consent_required"] == []

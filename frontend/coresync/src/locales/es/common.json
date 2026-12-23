@@ -563,5 +563,15 @@
     "stale_body": "Recarga para obtener la última versión.",
     "reload": "Recargar",
     "home": "Ir a la página de inicio"
+  },
+  "push": {
+    "label": "Notificaciones del navegador",
+    "offer": "¿Quieres recibir los recordatorios aunque CoreSync esté cerrado?",
+    "install_first": "Para recibir recordatorios en este dispositivo, primero añade CoreSync a la pantalla de inicio: toca Compartir y luego «Añadir a pantalla de inicio». Ábrelo desde ahí y actívalos en Ajustes › Notificaciones.",
+    "turn_on": "Activar",
+    "got_it": "Entendido",
+    "on": "Las notificaciones están activadas en este navegador.",
+    "refused": "Tu navegador no permitió las notificaciones. Puedes cambiarlo en sus ajustes para este sitio.",
+    "failed": "No pudimos cambiar las notificaciones en este navegador. Inténtalo de nuevo."
   }
 }

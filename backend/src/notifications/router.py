@@ -20,6 +20,7 @@ from email_delivery import bounces, unsubscribe
 from notifications import preferences, repository
 from util import deliveries
 from util.time_util import UTC, parse_timezone, utcnow
+from web_push import service as web_push
 
 log = logging.getLogger(__name__)
 
@@ -94,7 +95,12 @@ def _send_email(db, notification, user):
         return_path=bounces.verp_address(user["_id"]))
 
 
-SENDERS = {"email": _send_email}     # push (Web Push) plugs in here with I-04.24
+def _send_push(db, notification, user):
+    # I-11.15: browsers; the native apps' FCM/APNs senders join it here
+    return f"web:{web_push.send(db, notification, user)}"
+
+
+SENDERS = {"email": _send_email, "push": _send_push}
 
 
 def route(db, notification_id, now=None):
@@ -110,7 +116,7 @@ def route(db, notification_id, now=None):
     pushes = db.deliveries.count_documents({"user_id": notification["user_id"], "channel": "push", "status": "sent",
                                             "sent_at": {"$gte": now - dt.timedelta(minutes=1)}})
     decisions = decide(notification, prefs, user, local_now, seen=_seen(notification, now),
-                       has_push_device=bool(user.get("push_subscriptions")), recent_pushes=pushes)
+                       has_push_device=web_push.has_subscription(db, notification["user_id"]), recent_pushes=pushes)
     for channel, decision in decisions.items():
         record, _ = deliveries.ensure(db, notification_id, channel, notification["user_id"], now)
         if record["status"] in (deliveries.SENT, deliveries.DEAD, deliveries.SUPPRESSED):
@@ -134,9 +140,11 @@ def attempt(db, notification, user, channel, now=None):
         return None
     sender = SENDERS.get(channel)
     if sender is None:
-        return deliveries.mark_suppressed(db, notification["_id"], channel, "no_sender", now)
+        return deliveries.mark_suppressed(db, notification["_id"], channel, "no_sender", now, attempted=True)
     try:
         provider_id = sender(db, notification, user)
+    except web_push.NoSubscription:                               # every browser unsubscribed meanwhile
+        return deliveries.mark_suppressed(db, notification["_id"], channel, "no_device", now, attempted=True)
     except Exception as exc:                               # SMTP down, bad address…: retry later
         log.warning("delivery of a %s notification by %s failed: %s", notification["type"], channel, exc)
         return deliveries.mark_failed(db, notification["_id"], channel, exc, now)

@@ -45,6 +45,8 @@ ENV_VARS = {
     "app_feature_hints": "APP_FEATURE_HINTS",
     "app_maintenance_message": "APP_MAINTENANCE_MESSAGE",
     "webhooks_allow_http": "WEBHOOKS_ALLOW_HTTP",         # I-15.13: local development only
+    "vapid_private_key": "VAPID_PRIVATE_KEY",         # I-11.15: Web Push; unset = off (`python -m scripts.vapid_keys`)
+    "vapid_subject": "VAPID_SUBJECT",                 # mailto: or https: contact for the push services; default SUPPORT_EMAIL
     "webhook_encryption_key": "WEBHOOK_ENCRYPTION_KEY",   # I-15.13: seals signing secrets (default: SECRET_KEY)
     "webhook_encryption_key_previous": "WEBHOOK_ENCRYPTION_KEY_PREVIOUS",   # SF-025: still decrypts while rotating
     "ai_provider": "AI_PROVIDER",                         # I-16.01: rules (default, in-house engine)
@@ -215,6 +217,18 @@ def _validate_app_versions(config):
             raise ConfigError(f"APP_MIN_VERSION_{platform.upper()} is above APP_LATEST_VERSION_{platform.upper()}.")
 
 
+def _validate_vapid(config):
+    """I-11.15: a broken Web Push key stops the start, not the first reminder."""
+    if config.get("vapid_private_key"):
+        from web_push.crypto import load_private_key
+        try:
+            load_private_key(config["vapid_private_key"])
+        except ValueError:
+            raise ConfigError("VAPID_PRIVATE_KEY must be what `python -m scripts.vapid_keys` prints.")
+    if config.get("vapid_subject") and not str(config["vapid_subject"]).startswith(("mailto:", "https://")):
+        raise ConfigError("VAPID_SUBJECT must start with mailto: or https://.")
+
+
 def _validate(config):
     _validate_app_versions(config)
     from auth.beta_invites import InviteCodesError, parse_codes
@@ -225,6 +239,7 @@ def _validate(config):
     dev = config["dev_mode"]
 
     _validate_encryption_keys(config)
+    _validate_vapid(config)
     if _parse_bool(config.get("webhooks_allow_http", False)) and not dev:
         raise ConfigError("WEBHOOKS_ALLOW_HTTP is for local development only (DEV_MODE).")
 

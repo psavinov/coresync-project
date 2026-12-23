@@ -19,6 +19,7 @@ PUBLIC = {
     "health.version": "running build, for testers' reports and deploy checks (BR-04)",
     "events.events_health": "events liveness",
     "app_config.app_config": "public client config",
+    "devices.push_config": "I-11.15: whether Web Push is on, and its public key",
     "api_docs.docs": "API docs, on only when api_docs is enabled",
     "api_docs.openapi": "API schema, on only when api_docs is enabled",
     "auth.bot_challenge": "ALTCHA challenge before sign-up/login",

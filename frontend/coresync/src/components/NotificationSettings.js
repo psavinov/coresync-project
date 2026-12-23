@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Alert from 'react-bootstrap/Alert';
 import Form from 'react-bootstrap/Form';
 import { useAuth } from '../context/AuthContext';
 import PauseEverything from '../canvas/PauseEverything';
+import PushSettings from './PushSettings';
 import { getNotificationPreferencesAPICall, updateNotificationPreferencesAPICall } from '../util/api/inbox.api';
 
 /** The types a user can tune, in display order (backend notifications/model.py TYPES). */
@@ -20,12 +21,14 @@ const key = (type) => type.replace('.', '_');
  * Settings › Notifications (B-068, I-08.05): per type "In the app" and "Email" (off / at once / daily / weekly
  * digest), quiet hours and the morning summary, over `GET/PATCH /users/:id/notification-preferences`. Each change
  * is saved at once, like the other save-as-you-go tabs. Email stays off by default: the user opts in here.
- * Push isn't offered: there is no web push yet, only the native apps' devices.
+ * Browser notifications (I-11.15): a switch for this browser and a "Browser" column, when the server has a key.
  */
 export default function NotificationSettings() {
   const { t } = useTranslation('settings');
   const { profile } = useAuth();
   const [prefs, setPrefs] = useState(null);
+  const [push, setPush] = useState(false);
+  const onPush = useCallback((available) => setPush(available), []);
   const [state, setState] = useState({ saving: false, saved: false, error: null });
 
   useEffect(() => {
@@ -58,6 +61,7 @@ export default function NotificationSettings() {
   return (
     <div>
       <p className="small text-muted">{t('notifications.intro')}</p>
+      <PushSettings onAvailable={onPush} />
       <div className="table-responsive">
         <table className="table table-sm align-middle">
           <caption className="visually-hidden">{t('notifications.table_caption')}</caption>
@@ -65,6 +69,7 @@ export default function NotificationSettings() {
             <tr>
               <th scope="col">{t('notifications.type')}</th>
               <th scope="col" className="text-center">{t('notifications.in_app')}</th>
+              {push && <th scope="col" className="text-center">{t('notifications.browser')}</th>}
               <th scope="col">{t('notifications.email')}</th>
             </tr>
           </thead>
@@ -84,6 +89,13 @@ export default function NotificationSettings() {
                       aria-label={t('notifications.in_app_label', { name })} checked={!!channels.in_app}
                       disabled={locked || state.saving} onChange={(e) => setChannel(type, 'in_app', e.target.checked)} />
                   </td>
+                  {push && (
+                    <td className="text-center">
+                      <Form.Check type="switch" id={`notif-${key(type)}-push`} className="d-inline-block"
+                        aria-label={t('notifications.browser_label', { name })} checked={!!channels.push}
+                        disabled={state.saving} onChange={(e) => setChannel(type, 'push', e.target.checked)} />
+                    </td>
+                  )}
                   <td>
                     <Form.Select size="sm" id={`notif-${key(type)}-email`} aria-label={t('notifications.email_label', { name })}
                       value={locked ? 'instant' : channels.email || 'off'} disabled={locked || state.saving}

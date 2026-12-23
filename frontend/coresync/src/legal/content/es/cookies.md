@@ -10,6 +10,7 @@ Hacen que funcione el servicio que has pedido. No requieren consentimiento y no 
 - `coreSyncHasSession` (local storage): recuerda que este navegador tiene una sesión para que la app la restaure. No contiene ningún secreto.
 - `coreSyncProfile` (session storage, hasta cerrar la pestaña): una copia de tu perfil para la pestaña abierta.
 - `coresync.offlineProfile` (local storage): el identificador de tu cuenta y tu nombre, para que los registros funcionen sin conexión en la app instalada.
+- `coresync.push`, `coresync.pushOffer` (local storage): si activaste las notificaciones en este navegador y si ya te lo preguntamos.
 - `coresync.lang`, `coresync.theme`, `coresync.motion`, `coresync.sidebar` y preferencias similares (local storage): el idioma, el tema y la disposición que elegiste.
 - Borradores y pequeños estados de la app (local storage), por ejemplo una revisión semanal sin terminar o un consejo descartado, para que no se pierdan.
 - `coresync.cookieConsent` (local storage): la elección que hiciste en este aviso, con su fecha y versión.

@@ -552,5 +552,15 @@
     "stale_body": "Reload to get the latest version.",
     "reload": "Reload",
     "home": "Go to the home page"
+  },
+  "push": {
+    "label": "Browser notifications",
+    "offer": "Get this reminder even when CoreSync is closed?",
+    "install_first": "To get reminders on this device, first add CoreSync to your Home Screen: tap Share, then “Add to Home Screen”. Open it from there and turn them on in Settings › Notifications.",
+    "turn_on": "Turn on",
+    "got_it": "Got it",
+    "on": "Notifications are on in this browser.",
+    "refused": "Your browser didn't allow notifications. You can change that in its settings for this site.",
+    "failed": "We couldn't change notifications in this browser. Please try again."
   }
 }

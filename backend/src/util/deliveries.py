@@ -84,10 +84,12 @@ def mark_failed(db, notification_id, channel, error, now=None):
                                               return_document=ReturnDocument.AFTER)
 
 
-def mark_suppressed(db, notification_id, channel, reason, now=None):
+def mark_suppressed(db, notification_id, channel, reason, now=None, attempted=False):
+    """Never send it. `attempted`: called by the send attempt that holds the record (nobody left to send to)."""
     now = now or utcnow()
+    states = [PENDING, FAILED, SENDING] if attempted else [PENDING, FAILED]
     return db[COLLECTION].find_one_and_update(
-        {**_key(notification_id, channel), "status": {"$in": [PENDING, FAILED]}},
+        {**_key(notification_id, channel), "status": {"$in": states}},
         {"$set": {"status": SUPPRESSED, "last_error": reason, "next_attempt_at": None, "updated_at": now}},
         return_document=ReturnDocument.AFTER)
 

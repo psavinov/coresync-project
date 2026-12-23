@@ -646,6 +646,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/push/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether browser notifications are available, and the `applicationServerKey` to subscribe with. */
+        get: operations["devices_push_config_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/signup/options": {
         parameters: {
             query?: never;
@@ -3066,6 +3083,8 @@ export interface components {
              * @default null
              */
             app_version?: string | null;
+            /** @default null */
+            keys?: components["schemas"]["SubscriptionKeys"] | null;
             /**
              * Locale
              * @default null
@@ -3075,7 +3094,7 @@ export interface components {
              * Platform
              * @enum {string}
              */
-            platform: "ios" | "android";
+            platform: "ios" | "android" | "web";
             /** Token */
             token: string;
         };
@@ -3796,6 +3815,16 @@ export interface components {
              */
             safety_tips_seen?: boolean;
             show?: components["schemas"]["ShowFlags"];
+        };
+        /**
+         * SubscriptionKeys
+         * @description `PushSubscription.toJSON().keys`.
+         */
+        SubscriptionKeys: {
+            /** Auth */
+            auth: string;
+            /** P256Dh */
+            p256dh: string;
         };
         /**
          * User
@@ -6595,6 +6624,38 @@ export interface operations {
                         /** @enum {unknown} */
                         code?: "RATE_LIMITED";
                     };
+                };
+            };
+            /** @description Internal Server Error: `SERVER_ERROR` */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "SERVER_ERROR";
+                    };
+                };
+            };
+        };
+    };
+    devices_push_config_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never> | unknown[];
                 };
             };
             /** @description Internal Server Error: `SERVER_ERROR` */
@@ -11694,6 +11755,18 @@ export interface operations {
                     "application/json": components["schemas"]["Error"] & {
                         /** @enum {unknown} */
                         code?: "FORBIDDEN";
+                    };
+                };
+            };
+            /** @description Conflict: `PUSH_UNAVAILABLE` */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"] & {
+                        /** @enum {unknown} */
+                        code?: "PUSH_UNAVAILABLE";
                     };
                 };
             };
