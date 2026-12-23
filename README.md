@@ -48,6 +48,8 @@ refuses Google credentials.
 
 | Topic | Docs |
 |-------|------|
+| How it works and how to run it | [docs](docs/README.md) |
+| What was planned, done and pending | [plans](plans/README.md) |
 | API changes | [CHANGELOG](backend/api-contract/CHANGELOG.md) |
 | Frontend, wording and translations | [frontend README](frontend/coresync/README.md) |
 | Content | [suggestion catalogue](content/suggestions/README.md), [email templates](backend/email-templates/README.md), [migrations](backend/src/migrations/README.md) |
