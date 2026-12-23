@@ -53,13 +53,13 @@ A few principles explain many of the choices in these docs:
 | Folder | Contents |
 |--------|----------|
 | [ai/](ai/README.md) | The AI coach backend: pipeline, rules engine, safety, quotas, evaluation |
-| `analytics/` | [Feature flags](analytics/feature-flags.md), [admin KPI dashboard](analytics/kpi-dashboard.md), [optional Umami and Metabase](analytics/self-hosted.md) |
-| `api/` | Conventions: [spec](api/openapi.md), [versioning](api/versioning.md), [pagination](api/pagination.md), [ETags](api/concurrency.md), [idempotency](api/idempotency.md), [error codes](api/error-codes.md). Features: [app config](api/app-config.md), [calendar feed](api/calendar-feed.md), [devices](api/devices.md), [import](api/import.md), [native sign-in](api/mobile-auth.md), [webhooks](api/webhooks.md) |
-| `i18n/` | [Glossary and tone guide](i18n/glossary.md) (EN, RU, ES), [English string inventory](i18n/en-inventory.md) |
+| [`analytics/`](analytics/README.md) | [Feature flags](analytics/feature-flags.md), [admin KPI dashboard](analytics/kpi-dashboard.md), [optional Umami and Metabase](analytics/self-hosted.md) |
+| [`api/`](api/README.md) | Conventions: [spec](api/openapi.md), [versioning](api/versioning.md), [pagination](api/pagination.md), [ETags](api/concurrency.md), [idempotency](api/idempotency.md), [error codes](api/error-codes.md). Features: [app config](api/app-config.md), [calendar feed](api/calendar-feed.md), [devices](api/devices.md), [import](api/import.md), [native sign-in](api/mobile-auth.md), [webhooks](api/webhooks.md) |
+| [`i18n/`](i18n/README.md) | [Glossary and tone guide](i18n/glossary.md) (EN, RU, ES), [English string inventory](i18n/en-inventory.md) |
 | [observability/](observability/README.md) | Metrics, [alerts](observability/alerts.md), [dashboards](observability/dashboards.md) with screenshots, Grafana and Prometheus in production, [adding a metric](observability/adding-a-metric.md) |
-| `privacy/` | [Retention schedule](privacy/retention.md), [business metrics and their privacy design](privacy/business-metrics.md), [retired profile fields](privacy/retired-fields.md) |
+| [`privacy/`](privacy/README.md) | [Retention schedule](privacy/retention.md), [business metrics and their privacy design](privacy/business-metrics.md), [retired profile fields](privacy/retired-fields.md) |
 | [runbooks/](runbooks/README.md) | Step-by-step operations: deploy and roll back, backups, secrets, incidents, one page per type of alert |
-| `security/` | [Threat model](security/threat-model.md), [OWASP ASVS L2 self-assessment](security/asvs-l2.md), [roles and entitlements](security/rbac.md), [dependency updates](security/dependency-updates.md), [ZAP scan triage](security/zap-triage.md) |
+| [`security/`](security/README.md) | [Threat model](security/threat-model.md), [OWASP ASVS L2 self-assessment](security/asvs-l2.md), [roles and entitlements](security/rbac.md), [dependency updates](security/dependency-updates.md), [ZAP scan triage](security/zap-triage.md) |
 
 ## Reading notes
 

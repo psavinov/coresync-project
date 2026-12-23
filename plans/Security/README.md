@@ -42,7 +42,7 @@ OWASP ASVS 5.0 L2 (existing sheet `docs/security/asvs-l2.md`), OWASP WSTG, OWASP
 
 - Test only the **local stack** (or a staging stack the owner names), never production or third-party systems beyond their test modes (Stripe test mode, Google test client).
 - Use seeded test accounts per role (anon, user A, user B, premium, moderator, admin). No real user data in tests, fixtures or notes.
-- **Never paste secret values or real personal data** into findings or scan outputs: redact (`sk_live_…REDACTED`). `plans/` is in git, so anything written here is shared with everyone who can read the repository.
+- **Never paste secret values or real personal data** into findings or scan outputs: redact (`sk_live_…REDACTED`). [`plans/`](../README.md) is in git, so anything written here is shared with everyone who can read the repository.
 - No DoS/load testing beyond simple rate-limit checks.
 - A secret found in git history counts as exposed: rotate it.
 

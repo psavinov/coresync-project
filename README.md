@@ -10,12 +10,16 @@ Russian, Spanish.
 | Part | Stack | Where |
 |------|-------|-------|
 | SPA | React 18, Vite, react-i18next, Bootstrap 5 (Sass), Vitest, Playwright | [`frontend/coresync`](frontend/coresync/README.md) |
-| API | Python 3.12, Flask, gunicorn, pydantic, OpenAPI 3.1 at `/api/v1/openapi.json` | `backend/src` |
-| Live notifications | separate gevent SSE service (`events_app.py`), Redis pub/sub fan-out | `backend/src/events` |
-| Jobs | Dramatiq worker (with a local multilingual embeddings model) and a scheduler | `backend/src/jobs` |
-| Data | MongoDB 7 (migrations in `backend/src/migrations`), Redis 7 | |
-| Mail | SMTP (own Postfix + OpenDKIM image in `mail/`, or any relay), IMAP for bounces and the support mailbox | `backend/src/email_delivery` |
-| Ops | Docker Compose, nginx edge (`proxy/`), Prometheus + Grafana (`monitoring/`), optional Umami + Metabase | `docker-compose.yml` |
+| API | Python 3.12, Flask, gunicorn, pydantic, OpenAPI 3.1 at `/api/v1/openapi.json` | [`backend/src`](backend/src/README.md) |
+| Live notifications | separate gevent SSE service (`events_app.py`), Redis pub/sub fan-out | [`backend/src/events`](backend/src/events/README.md) |
+| Jobs | Dramatiq worker (with a local multilingual embeddings model) and a scheduler | [`backend/src/jobs`](backend/src/jobs/README.md) |
+| Data | MongoDB 7 (migrations in [`backend/src/migrations`](backend/src/migrations/README.md)), Redis 7 | |
+| Mail | SMTP (own Postfix + OpenDKIM image in [`mail/`](mail/README.md), or any relay), IMAP for bounces and the support mailbox | [`backend/src/email_delivery`](backend/src/email_delivery/README.md) |
+| Ops | Docker Compose, nginx edge ([`proxy/`](proxy/README.md)), Prometheus + Grafana ([`monitoring/`](monitoring/README.md)), optional Umami + Metabase | `docker-compose.yml` |
+
+Other folders: [`backend/`](backend/README.md) (overview), [`content/`](content/README.md) (suggestion catalogue and quotes),
+[`scripts/`](scripts/README.md) (backups, scans, load tests), [`testplans/`](testplans/README.md) (manual test plans and their specs),
+[`analytics/`](analytics/README.md) (database access for Metabase).
 
 ## Quick start
 
