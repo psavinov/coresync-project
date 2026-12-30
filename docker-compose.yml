@@ -420,7 +420,7 @@ services:
     security_opt: ["no-new-privileges:true"]
     mem_limit: 64m
   cadvisor:
-    image: ghcr.io/google/cadvisor:v0.53.0@sha256:c3770bd6fc6c6a9cb2b47143e6b3cc3fdd9d20a8453dffbb7e09a145e7e0c4e4
+    image: ghcr.io/google/cadvisor:v0.62.0@sha256:9147ad910480c9e00cc47cd5519b9477de2e91c643faa9f85f1226cb3a23d8f3
     profiles: [monitoring]
     command: ["--docker=tcp://docker-socket-proxy:2375", "--docker_only=true", "--store_container_labels=false",
               "--housekeeping_interval=15s", "--enable_metrics=cpu,memory,disk,oom_event",
