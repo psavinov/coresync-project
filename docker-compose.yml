@@ -381,7 +381,7 @@ services:
   # Host metrics, only the collectors we need. Textfile directory: backup.sh / restore.sh write freshness metrics there
   # (NODE_TEXTFILE_DIR=./build/node-textfile); node_exporter mounts it read-only.
   node-exporter:
-    image: prom/node-exporter:v1.10.2@sha256:3ac34ce007accad95afed72149e0d2b927b7e42fd1c866149b945b84737c62c3
+    image: prom/node-exporter:v1.13.1@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe
     profiles: [monitoring]
     command: ["--path.rootfs=/host", "--collector.disable-defaults",
               "--collector.cpu", "--collector.meminfo", "--collector.filesystem", "--collector.loadavg",
